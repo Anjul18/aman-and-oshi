@@ -27,7 +27,180 @@ body {
     overflow-x: hidden;
 }
 
-/* PALACE OPENING */
+/* =================================
+   ROYAL DIGITAL ENVELOPE
+================================= */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at center, #791d35, #300710 75%);
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    color: #ffe2a0;
+}
+
+.envelope-subtitle {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #e9c477;
+    margin-bottom: 22px;
+}
+
+.envelope-heading {
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: normal;
+    margin-bottom: 12px;
+    color: #ffe6b0;
+}
+
+.envelope-description {
+    font-size: 16px;
+    color: #f8e4ce;
+    margin-bottom: 45px;
+    line-height: 1.8;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 185px;
+    margin: 0 auto 40px;
+    background: linear-gradient(145deg, #a52d4c, #64152b);
+    border: 2px solid #e9c477;
+    border-radius: 5px;
+    box-shadow:
+        0 0 25px rgba(233,196,119,.35),
+        0 20px 45px rgba(0,0,0,.4);
+    perspective: 1000px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #e9c477;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #d64b65, #801c39);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform 1.2s ease;
+    z-index: 5;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #9b2947, #571020);
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 4;
+}
+
+.envelope-left {
+    position: absolute;
+    inset: 0;
+    background: #7b1833;
+    clip-path: polygon(0 0, 50% 50%, 0 100%);
+    z-index: 3;
+}
+
+.envelope-right {
+    position: absolute;
+    inset: 0;
+    background: #8c2040;
+    clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9ad, #c58a38 75%);
+    border: 2px solid #ffe8b0;
+    color: #64152b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    box-shadow: 0 0 15px rgba(255,226,160,.6);
+    z-index: 6;
+    transition: opacity .4s ease;
+}
+
+.envelope-screen.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-screen.opening .envelope-seal {
+    opacity: 0;
+}
+
+.envelope-button {
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #ffe2a0, #c58a38);
+    color: #64152b;
+    border: 2px solid #fff0c0;
+    border-radius: 35px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(229,183,94,.5);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.envelope-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #e5b75e;
+}
+
+.envelope-screen.opening .envelope-button {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-footer {
+    margin-top: 35px;
+    color: #d6ad62;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   PALACE OPENING
+================================= */
 
 .palace {
     position: fixed;
@@ -109,7 +282,9 @@ body {
     pointer-events: none;
 }
 
-/* MAIN INVITATION */
+/* =================================
+   MAIN INVITATION
+================================= */
 
 .invitation {
     width: 100%;
@@ -145,7 +320,9 @@ body {
     line-height: 1.8;
 }
 
-/* ROYAL WELCOME */
+/* =================================
+   ROYAL WELCOME
+================================= */
 
 .royal-welcome {
     position: relative;
@@ -216,7 +393,9 @@ body {
     margin: 35px auto;
 }
 
-/* COUNTDOWN */
+/* =================================
+   COUNTDOWN
+================================= */
 
 .countdown-heading {
     font-size: 28px;
@@ -253,7 +432,9 @@ body {
     color: #e7c17a;
 }
 
-/* WEDDING DETAILS */
+/* =================================
+   WEDDING DETAILS
+================================= */
 
 .wedding-details {
     margin-top: 65px;
@@ -278,19 +459,15 @@ body {
     display: inline-block;
     margin-top: 25px;
     padding: 16px 30px;
-
     background: linear-gradient(135deg, #ffe2a0, #c58a38);
     color: #64152b;
-
     border: 2px solid #ffe2a0;
     border-radius: 35px;
-
     text-decoration: none;
     font-family: Georgia, serif;
     font-size: 15px;
     font-weight: bold;
     letter-spacing: 1px;
-
     box-shadow: 0 5px 20px rgba(0,0,0,.4);
     transition: transform .3s, box-shadow .3s;
 }
@@ -300,7 +477,9 @@ body {
     box-shadow: 0 0 25px #e9c477;
 }
 
-/* FLOWER CONTAINER */
+/* =================================
+   FLOWER CONTAINER
+================================= */
 
 #flowers {
     position: fixed;
@@ -340,7 +519,9 @@ body {
     display: block;
 }
 
-/* MUSIC BUTTON */
+/* =================================
+   MUSIC BUTTON
+================================= */
 
 #musicButton {
     position: fixed;
@@ -390,7 +571,9 @@ body {
     height: 100%;
 }
 
-/* FLOWER DESIGN */
+/* =================================
+   FLOWER DESIGN
+================================= */
 
 .flower {
     position: absolute;
@@ -449,9 +632,30 @@ body {
 
 }
 
-/* MOBILE RESPONSIVE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 600px) {
+
+    .envelope {
+        width: 245px;
+        height: 165px;
+    }
+
+    .envelope-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .envelope-description {
+        font-size: 14px;
+    }
+
+    .envelope-button {
+        font-size: 12px;
+        padding: 14px 22px;
+    }
 
     .open-button {
         font-size: 13px;
@@ -545,7 +749,64 @@ body {
 
 <body>
 
-<!-- MAIN INVITATION -->
+<!-- =================================
+     ROYAL DIGITAL ENVELOPE
+================================= -->
+
+<div class="envelope-screen" id="envelopeScreen">
+
+    <div class="envelope-content">
+
+        <p class="envelope-subtitle">
+            A SPECIAL INVITATION FROM
+        </p>
+
+        <h1 class="envelope-heading">
+            Aman & Oshi
+        </h1>
+
+        <p class="envelope-description">
+            A beautiful celebration of love,
+            family and togetherness awaits you.
+        </p>
+
+        <div class="envelope">
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-left"></div>
+
+            <div class="envelope-right"></div>
+
+            <div class="envelope-bottom"></div>
+
+            <div class="envelope-seal">
+                A
+            </div>
+
+        </div>
+
+        <button
+            class="envelope-button"
+            id="envelopeButton"
+            onclick="openEnvelope()">
+
+            OPEN YOUR INVITATION ✨
+
+        </button>
+
+        <p class="envelope-footer">
+            WITH LOVE FROM THE MISHRA & DWIVEDI FAMILIES
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     MAIN INVITATION
+================================= -->
 
 <section class="invitation" id="invitation">
 
@@ -662,9 +923,13 @@ body {
 
 </section>
 
-<!-- FLOWERS -->
+
+<!-- =================================
+     FLOWERS
+================================= -->
 
 <div id="flowers"></div>
+
 
 <!-- FLOWER BUTTON -->
 
@@ -677,6 +942,7 @@ body {
 
 </button>
 
+
 <!-- MUSIC BUTTON -->
 
 <button
@@ -688,6 +954,7 @@ body {
 
 </button>
 
+
 <!-- VISIBLE YOUTUBE PLAYER -->
 
 <div id="youtubePlayerContainer">
@@ -696,7 +963,10 @@ body {
 
 </div>
 
-<!-- PALACE GATEWAY -->
+
+<!-- =================================
+     PALACE GATEWAY
+================================= -->
 
 <div class="palace" id="palace">
 
@@ -720,7 +990,33 @@ body {
 
 </div>
 
+
 <script>
+
+/* =================================
+   ROYAL ENVELOPE OPENING
+================================= */
+
+let envelopeOpened = false;
+
+function openEnvelope() {
+
+    if (envelopeOpened) return;
+
+    envelopeOpened = true;
+
+    const envelopeScreen = document.getElementById("envelopeScreen");
+
+    envelopeScreen.classList.add("opening");
+
+    setTimeout(function() {
+
+        envelopeScreen.classList.add("hide");
+
+    }, 1300);
+
+}
+
 
 /* =================================
    YOUTUBE MUSIC PLAYER
@@ -843,7 +1139,7 @@ function toggleMusic() {
 
 
 /* =================================
-   OPEN INVITATION
+   OPEN PALACE INVITATION
 ================================= */
 
 let opened = false;
