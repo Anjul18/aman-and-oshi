@@ -1,0 +1,209 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Royal Wedding Invitation | Mishra & Dwivedi</title>
+
+<meta name="description" content="A beautiful traditional Hindu wedding invitation from the Mishra and Dwivedi families.">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #390808;
+        color: #f9df9b;
+        font-family: Georgia, serif;
+        overflow-x: hidden;
+    }
+
+    .invitation {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        position: relative;
+        background:
+            radial-gradient(circle at center, #792323 0%, #480b0b 55%, #210303 100%);
+    }
+
+    .invitation::before {
+        content: "";
+        position: absolute;
+        inset: 15px;
+        border: 2px solid #d5a64b;
+        outline: 1px solid #d5a64b;
+        outline-offset: 5px;
+        pointer-events: none;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 650px;
+        text-align: center;
+        padding: 55px 25px;
+        border: 1px solid #d5a64b;
+        background: rgba(40, 0, 0, 0.35);
+        position: relative;
+        animation: appear 2s ease;
+    }
+
+    .om {
+        font-size: 35px;
+        color: #ffd477;
+        margin-bottom: 20px;
+    }
+
+    .ganesha {
+        font-size: 65px;
+        margin-bottom: 20px;
+        animation: glow 3s infinite alternate;
+    }
+
+    .divider {
+        color: #e7bd68;
+        font-size: 23px;
+        margin: 20px 0;
+    }
+
+    h1 {
+        font-size: clamp(30px, 6vw, 48px);
+        color: #f8d98c;
+        line-height: 1.4;
+        margin: 15px 0;
+    }
+
+    .welcome {
+        font-size: 17px;
+        line-height: 1.9;
+        color: #f5dfbb;
+        margin: 20px auto;
+        max-width: 480px;
+    }
+
+    .family {
+        font-size: 23px;
+        color: #ffdb8a;
+        letter-spacing: 2px;
+    }
+
+    .open-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 35px;
+        background: linear-gradient(135deg, #e8c16e, #b77a25);
+        color: #450b0b;
+        border: 1px solid #ffe4a0;
+        font-size: 16px;
+        letter-spacing: 2px;
+        cursor: pointer;
+        font-family: Georgia, serif;
+        transition: 0.4s;
+    }
+
+    .open-btn:hover {
+        transform: scale(1.07);
+        box-shadow: 0 0 25px #e9bd62;
+    }
+
+    .footer {
+        margin-top: 35px;
+        font-size: 13px;
+        color: #d7b879;
+        letter-spacing: 2px;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 5px #e8b85b;
+        }
+        to {
+            text-shadow: 0 0 30px #ffcc66;
+        }
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media(max-width: 480px) {
+        .card {
+            padding: 40px 15px;
+        }
+
+        .welcome {
+            font-size: 15px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<main class="invitation">
+
+    <section class="card">
+
+        <div class="om">॥ ॐ ॥</div>
+
+        <div class="ganesha">🕉️</div>
+
+        <div class="divider">✦ ❖ ✦</div>
+
+        <p class="family">MISHRA & DWIVEDI FAMILIES</p>
+
+        <h1>
+            A Royal Celebration<br>
+            Of Love & Togetherness
+        </h1>
+
+        <div class="divider">❀ ❖ ❀</div>
+
+        <p class="welcome">
+            With immense joy and love, the Mishra and
+            Dwivedi families warmly welcome you!
+
+            Your gracious presence, heartfelt blessings
+            and good wishes will make our celebration
+            truly special.
+        </p>
+
+        <button class="open-btn" onclick="openInvitation()">
+            OPEN INVITATION ✨
+        </button>
+
+        <p class="footer">
+            WITH LOVE & BLESSINGS
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+    function openInvitation() {
+        alert("Welcome to our Royal Wedding Celebration!");
+    }
+</script>
+```
+
+\</body> \</html>
