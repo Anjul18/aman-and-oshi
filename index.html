@@ -1,637 +1,1043 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<title>Aman & Oshi | Royal Wedding Invitation\</title>
-\<meta name="description" content="Join Aman and Oshi for their royal wedding celebration on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
+<title>Aman & Oshi | Royal Wedding Invitation</title>
 
-\<style>
-\* {
-&#x20;   margin: 0;
-&#x20;   padding: 0;
-&#x20;   box-sizing: border-box;
+<meta name="description" content="You are cordially invited to celebrate the wedding of Aman and Oshi on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
+
+<style>
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-\:root {
-&#x20;   \--gold: #e8c477;
-&#x20;   \--dark-red: #390e20;
-&#x20;   \--pink: #a83250;
+:root {
+    --gold: #e8c477;
+    --pink: #a83250;
+    --dark: #180b13;
 }
 
 body {
-&#x20;   background: #180b13;
-&#x20;   color: #fff;
-&#x20;   font-family: Georgia, serif;
-&#x20;   overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
 }
 
 button {
-&#x20;   cursor: pointer;
-&#x20;   border: 2px solid var(--gold);
-&#x20;   padding: 13px 28px;
-&#x20;   border-radius: 40px;
-&#x20;   background: linear-gradient(135deg, #f8e0a1, #bd8539);
-&#x20;   color: #421526;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-weight: bold;
-&#x20;   font-size: 16px;
-&#x20;   transition: .3s;
+    cursor: pointer;
+    border: 2px solid var(--gold);
+    padding: 13px 28px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #f8e0a1, #bd8539);
+    color: #421526;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
 }
 
-button\:hover {
-&#x20;   transform: scale(1.06);
-&#x20;   box-shadow: 0 0 20px #f8d98c99;
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #f8d98c99;
 }
 
-.hidden {
-&#x20;   display: none !important;
+button:disabled {
+    cursor: default;
 }
 
-/\* ENVELOPE \*/
+/* ==============================
+   ENVELOPE
+============================== */
 
-\#envelopeScreen {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   z-index: 1000;
-&#x20;   display: flex;
-&#x20;   justify-content: center;
-&#x20;   align-items: center;
-&#x20;   background: radial-gradient(circle, #782b48, #160711);
-&#x20;   transition: opacity 1.2s, visibility 1.2s;
+#envelopeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle, #782b48, #160711);
+
+    transition: opacity 1.2s, visibility 1.2s;
 }
 
-\#envelopeScreen.hide {
-&#x20;   opacity: 0;
-&#x20;   visibility: hidden;
-&#x20;   pointer-events: none;
+#envelopeScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .envelope {
-&#x20;   width: min(350px, 88vw);
-&#x20;   height: 235px;
-&#x20;   position: relative;
-&#x20;   background: #a52e4e;
-&#x20;   border: 3px solid var(--gold);
-&#x20;   display: flex;
-&#x20;   justify-content: center;
-&#x20;   align-items: center;
-&#x20;   text-align: center;
-&#x20;   box-shadow: 0 0 45px #e8b95c77;
-&#x20;   overflow: hidden;
+    width: min(350px, 88vw);
+    height: 235px;
+
+    position: relative;
+
+    background: #a52e4e;
+    border: 3px solid var(--gold);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    box-shadow: 0 0 45px #e8b95c77;
+
+    overflow: hidden;
 }
 
 .envelope::before {
-&#x20;   content: "";
-&#x20;   position: absolute;
-&#x20;   top: 0;
-&#x20;   left: 0;
-&#x20;   width: 0;
-&#x20;   height: 0;
-&#x20;   border-left: 175px solid transparent;
-&#x20;   border-right: 175px solid transparent;
-&#x20;   border-top: 125px solid #d34c65;
-&#x20;   transform-origin: top;
-&#x20;   transition: transform 1s;
-&#x20;   z-index: 2;
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 125px solid #d34c65;
+
+    transform-origin: top;
+    transition: transform 1s;
+
+    z-index: 2;
 }
 
 .envelope.opening::before {
-&#x20;   transform: rotateX(180deg);
+    transform: rotateX(180deg);
 }
 
 .envelope-content {
-&#x20;   position: relative;
-&#x20;   z-index: 3;
+    position: relative;
+    z-index: 3;
+    padding: 15px;
 }
 
 .envelope h1 {
-&#x20;   color: #ffe6a2;
-&#x20;   margin-bottom: 12px;
-&#x20;   font-size: 30px;
+    color: #ffe6a2;
+    margin-bottom: 12px;
+    font-size: 30px;
 }
 
 .envelope p {
-&#x20;   margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
-/\* PALACE \*/
+/* ==============================
+   PALACE GATES
+============================== */
 
-\#palace {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   z-index: 500;
-&#x20;   display: flex;
-&#x20;   flex-direction: column;
-&#x20;   align-items: center;
-&#x20;   justify-content: center;
-&#x20;   background:
-&#x20;       linear-gradient(#1c0912aa, #1c0912dd),
-&#x20;       url("Golden Palace Wedding Gateway.png") center/cover no-repeat,
-&#x20;       radial-gradient(circle, #713149, #1a0912);
-&#x20;   transition: opacity 1s, visibility 1s;
+#palace {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(#1c091255, #1c091288),
+        url("Golden Palace Wedding Gateway.png") center/cover no-repeat,
+        #270c19;
+
+    transition: opacity 1s, visibility 1s;
 }
 
-\#palace.hide {
-&#x20;   opacity: 0;
-&#x20;   visibility: hidden;
-&#x20;   pointer-events: none;
+#palace.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .palace-title {
-&#x20;   color: var(--gold);
-&#x20;   text-align: center;
-&#x20;   font-size: clamp(25px, 5vw, 43px);
-&#x20;   margin: 20px;
-&#x20;   text-shadow: 0 0 20px #e8bd67;
+    color: var(--gold);
+    text-align: center;
+
+    font-size: clamp(25px, 5vw, 43px);
+
+    margin: 20px;
+
+    text-shadow: 0 0 20px #e8bd67;
 }
 
-\#doors {
-&#x20;   width: min(450px, 90vw);
-&#x20;   height: min(480px, 58vh);
-&#x20;   min-height: 300px;
-&#x20;   display: flex;
-&#x20;   overflow: hidden;
-&#x20;   border: 5px solid var(--gold);
-&#x20;   border-radius: 180px 180px 0 0;
-&#x20;   box-shadow: 0 0 40px #e5b75b88;
-&#x20;   background: #210b14;
+#doors {
+    width: min(450px, 90vw);
+    height: min(480px, 58vh);
+    min-height: 300px;
+
+    display: flex;
+    overflow: hidden;
+
+    border: 5px solid var(--gold);
+    border-radius: 180px 180px 0 0;
+
+    box-shadow: 0 0 40px #e5b75b88;
+
+    background: #210b14 url("Golden Palace Wedding Gateway.png") center/cover;
 }
 
 .door {
-&#x20;   width: 50%;
-&#x20;   height: 100%;
-&#x20;   position: relative;
-&#x20;   border: 3px solid #d5a84e;
-&#x20;   background:
-&#x20;       radial-gradient(circle, #c17a45 2%, transparent 4%),
-&#x20;       linear-gradient(90deg, #50172a, #a44346, #50172a);
-&#x20;   transition: transform 3s cubic-bezier(.7, 0, .2, 1);
+    width: 50%;
+    height: 100%;
+
+    position: relative;
+
+    border: 3px solid #d5a84e;
+
+    background:
+        linear-gradient(90deg, #50172a, #a44346, #50172a);
+
+    transition: transform 3s cubic-bezier(.7, 0, .2, 1);
 }
 
 .door::before {
-&#x20;   content: "✦";
-&#x20;   position: absolute;
-&#x20;   top: 25%;
-&#x20;   left: 50%;
-&#x20;   transform: translateX(-50%);
-&#x20;   font-size: 65px;
-&#x20;   color: var(--gold);
+    content: "✦";
+
+    position: absolute;
+    top: 25%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 65px;
+    color: var(--gold);
 }
 
 .door::after {
-&#x20;   content: "❀";
-&#x20;   position: absolute;
-&#x20;   top: 48%;
-&#x20;   left: 50%;
-&#x20;   transform: translateX(-50%);
-&#x20;   font-size: 70px;
-&#x20;   color: var(--gold);
+    content: "❀";
+
+    position: absolute;
+    top: 48%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 70px;
+    color: var(--gold);
 }
 
 .handle {
-&#x20;   position: absolute;
-&#x20;   top: 65%;
-&#x20;   width: 16px;
-&#x20;   height: 16px;
-&#x20;   border-radius: 50%;
-&#x20;   background: var(--gold);
+    position: absolute;
+    top: 65%;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: var(--gold);
 }
 
 .left-door .handle {
-&#x20;   right: 10px;
+    right: 10px;
 }
 
 .right-door .handle {
-&#x20;   left: 10px;
+    left: 10px;
 }
 
-\#doors.open .left-door {
-&#x20;   transform: translateX(-100%);
+#doors.open .left-door {
+    transform: translateX(-100%);
 }
 
-\#doors.open .right-door {
-&#x20;   transform: translateX(100%);
+#doors.open .right-door {
+    transform: translateX(100%);
 }
 
-\#openButton {
-&#x20;   margin-top: 25px;
+#openButton {
+    margin-top: 25px;
 }
 
-/\* ROYAL ENTRANCE \*/
+/* ==============================
+   ROYAL ENTRANCE
+============================== */
 
-\#royalEntrance {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   z-index: 400;
-&#x20;   display: flex;
-&#x20;   align-items: center;
-&#x20;   justify-content: center;
-&#x20;   overflow: hidden;
-&#x20;   visibility: hidden;
-&#x20;   opacity: 0;
-&#x20;   background:
-&#x20;       linear-gradient(#200914bb, #200914dd),
-&#x20;       url("Golden Palace Wedding Gateway.png") center/cover no-repeat,
-&#x20;       \#270c19;
-&#x20;   transition: opacity 1s;
+#royalEntrance {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+
+    overflow: hidden;
+
+    visibility: hidden;
+    opacity: 0;
+
+    background:
+        linear-gradient(#20091455, #20091488),
+        url("Golden Palace Wedding Gateway.png") center/cover no-repeat,
+        #270c19;
+
+    transition: opacity 1s, visibility 1s;
 }
 
-\#royalEntrance.active {
-&#x20;   visibility: visible;
-&#x20;   opacity: 1;
+#royalEntrance.active {
+    visibility: visible;
+    opacity: 1;
 }
 
 .entrance-stage {
-&#x20;   position: relative;
-&#x20;   width: 100%;
-&#x20;   height: 100%;
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
 
 .character {
-&#x20;   position: absolute;
-&#x20;   bottom: 8%;
-&#x20;   width: clamp(110px, 23vw, 230px);
-&#x20;   height: clamp(200px, 50vh, 480px);
-&#x20;   object-fit: contain;
-&#x20;   filter: drop-shadow(0 0 15px #000);
+    position: absolute;
+    bottom: 5%;
+
+    width: clamp(110px, 23vw, 230px);
+    height: clamp(200px, 55vh, 480px);
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 15px #000);
 }
 
 .dancer-left {
-&#x20;   left: -35%;
+    left: -35%;
 }
 
 .dancer-right {
-&#x20;   right: -35%;
+    right: -35%;
 }
 
 .groom {
-&#x20;   left: -35%;
+    left: -40%;
 }
 
 .bride {
-&#x20;   right: -35%;
+    right: -40%;
 }
 
-\#royalEntrance.dancers .dancer-left {
-&#x20;   animation: dancerLeft 4s forwards;
+/* DANCERS */
+
+#royalEntrance.dancers .dancer-left {
+    animation: dancerLeft 4s ease-in-out forwards;
 }
 
-\#royalEntrance.dancers .dancer-right {
-&#x20;   animation: dancerRight 4s forwards;
-}
-
-\#royalEntrance.couple .groom {
-&#x20;   animation: groomEnter 4s forwards;
-}
-
-\#royalEntrance.couple .bride {
-&#x20;   animation: brideEnter 4s forwards;
+#royalEntrance.dancers .dancer-right {
+    animation: dancerRight 4s ease-in-out forwards;
 }
 
 @keyframes dancerLeft {
-&#x20;   0% { left: -35%; transform: rotate(-8deg); }
-&#x20;   50% { transform: rotate(8deg); }
-&#x20;   100% { left: 15%; transform: rotate(0); }
+    0% {
+        left: -35%;
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+
+    100% {
+        left: 13%;
+        transform: rotate(0);
+    }
 }
 
 @keyframes dancerRight {
-&#x20;   0% { right: -35%; transform: rotate(8deg); }
-&#x20;   50% { transform: rotate(-8deg); }
-&#x20;   100% { right: 15%; transform: rotate(0); }
+    0% {
+        right: -35%;
+        transform: rotate(8deg);
+    }
+
+    50% {
+        transform: rotate(-8deg);
+    }
+
+    100% {
+        right: 13%;
+        transform: rotate(0);
+    }
+}
+
+/* BRIDE AND GROOM */
+
+#royalEntrance.couple .groom {
+    animation: groomEnter 4s ease-in-out forwards;
+}
+
+#royalEntrance.couple .bride {
+    animation: brideEnter 4s ease-in-out forwards;
 }
 
 @keyframes groomEnter {
-&#x20;   from { left: -35%; }
-&#x20;   to { left: 28%; }
+    from {
+        left: -40%;
+    }
+
+    to {
+        left: 28%;
+    }
 }
 
 @keyframes brideEnter {
-&#x20;   from { right: -35%; }
-&#x20;   to { right: 28%; }
+    from {
+        right: -40%;
+    }
+
+    to {
+        right: 28%;
+    }
 }
 
 .entrance-title {
-&#x20;   position: absolute;
-&#x20;   top: 12%;
-&#x20;   width: 100%;
-&#x20;   text-align: center;
-&#x20;   color: var(--gold);
-&#x20;   font-size: clamp(25px, 5vw, 45px);
-&#x20;   text-shadow: 0 0 20px #e8bd67;
+    position: absolute;
+    top: 12%;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: var(--gold);
+
+    font-size: clamp(25px, 5vw, 45px);
+
+    text-shadow: 0 0 20px #e8bd67;
 }
 
-/\* INVITATION \*/
+/* ==============================
+   INVITATION
+============================== */
 
-\#invitation {
-&#x20;   min-height: 100vh;
-&#x20;   padding: 40px 15px;
-&#x20;   text-align: center;
-&#x20;   opacity: 0;
-&#x20;   visibility: hidden;
-&#x20;   transition: opacity 1.5s;
-&#x20;   background:
-&#x20;       radial-gradient(circle at top, #64213c, #180b13 70%);
+#invitation {
+    min-height: 100vh;
+
+    padding: 40px 15px;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.5s, visibility 1.5s;
+
+    background:
+        radial-gradient(circle at top, #64213c, #180b13 70%);
 }
 
-\#invitation.show {
-&#x20;   opacity: 1;
-&#x20;   visibility: visible;
+#invitation.show {
+    opacity: 1;
+    visibility: visible;
 }
 
 .invitation-content {
-&#x20;   max-width: 1000px;
-&#x20;   margin: auto;
+    max-width: 1000px;
+    margin: auto;
 }
 
 .invitation-content img {
-&#x20;   width: 100%;
-&#x20;   height: auto;
-&#x20;   display: block;
-&#x20;   border: 4px solid var(--gold);
-&#x20;   border-radius: 10px;
-&#x20;   box-shadow: 0 0 35px #e6bd6b55;
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    border: 4px solid var(--gold);
+    border-radius: 10px;
+
+    box-shadow: 0 0 35px #e6bd6b55;
 }
 
 .welcome {
-&#x20;   padding: 35px 10px;
-&#x20;   color: var(--gold);
+    padding: 35px 10px;
+    color: var(--gold);
 }
 
 .welcome h1 {
-&#x20;   font-size: clamp(30px, 6vw, 55px);
-&#x20;   margin-bottom: 15px;
+    font-size: clamp(30px, 6vw, 55px);
+    margin-bottom: 15px;
 }
 
 .welcome p {
-&#x20;   font-size: 18px;
-&#x20;   line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.8;
 }
 
-/\* COUNTDOWN \*/
+/* ==============================
+   COUNTDOWN
+============================== */
 
 .countdown {
-&#x20;   padding: 35px 10px;
+    padding: 35px 10px;
 }
 
 .countdown h2 {
-&#x20;   color: var(--gold);
-&#x20;   margin-bottom: 25px;
-&#x20;   font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 25px;
+    font-size: 28px;
 }
 
 .timer {
-&#x20;   display: flex;
-&#x20;   justify-content: center;
-&#x20;   flex-wrap: wrap;
-&#x20;   gap: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .time-box {
-&#x20;   min-width: 85px;
-&#x20;   padding: 18px 12px;
-&#x20;   background: #50172a;
-&#x20;   border: 1px solid var(--gold);
-&#x20;   border-radius: 10px;
+    min-width: 85px;
+    padding: 18px 12px;
+
+    background: #50172a;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
 }
 
 .time-box span {
-&#x20;   display: block;
-&#x20;   font-size: 30px;
-&#x20;   color: var(--gold);
+    display: block;
+    font-size: 30px;
+    color: var(--gold);
 }
 
 .time-box small {
-&#x20;   font-size: 13px;
+    font-size: 13px;
 }
 
-/\* LOCATION \*/
+/* ==============================
+   LOCATION
+============================== */
 
 .location {
-&#x20;   padding: 30px 10px 50px;
-&#x20;   line-height: 1.8;
+    padding: 30px 10px 50px;
+    line-height: 1.8;
 }
 
 .location h2 {
-&#x20;   color: var(--gold);
-&#x20;   margin-bottom: 15px;
+    color: var(--gold);
+    margin-bottom: 15px;
 }
 
 .location a {
-&#x20;   display: inline-block;
-&#x20;   margin-top: 18px;
-&#x20;   color: #3a1721;
-&#x20;   background: var(--gold);
-&#x20;   padding: 12px 25px;
-&#x20;   border-radius: 30px;
-&#x20;   text-decoration: none;
+    display: inline-block;
+    margin-top: 18px;
+
+    color: #3a1721;
+    background: var(--gold);
+
+    padding: 12px 25px;
+    border-radius: 30px;
+
+    text-decoration: none;
 }
 
-/\* MUSIC \*/
+/* ==============================
+   FLOWERS
+============================== */
 
-.music-controls {
-&#x20;   position: fixed;
-&#x20;   right: 18px;
-&#x20;   bottom: 18px;
-&#x20;   z-index: 950;
-&#x20;   display: flex;
-&#x20;   gap: 10px;
-}
+#flowers {
+    position: fixed;
+    inset: 0;
 
-.music-controls button {
-&#x20;   padding: 12px 17px;
-}
+    pointer-events: none;
+    z-index: 900;
 
-/\* FLOWERS \*/
-
-\#flowers {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   pointer-events: none;
-&#x20;   z-index: 900;
-&#x20;   overflow: hidden;
+    overflow: hidden;
 }
 
 .flower {
-&#x20;   position: absolute;
-&#x20;   top: -40px;
-&#x20;   animation: fall linear forwards;
+    position: absolute;
+    top: -40px;
+
+    animation: fall linear forwards;
 }
 
 @keyframes fall {
-&#x20;   to {
-&#x20;       transform: translateY(110vh) rotate(600deg);
-&#x20;       opacity: 0;
-&#x20;   }
+    to {
+        transform: translateY(110vh) rotate(600deg);
+        opacity: 0;
+    }
 }
 
-/\* RESPONSIVE \*/
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
 
 @media(max-width: 600px) {
-&#x20;   .character {
-&#x20;       width: 30vw;
-&#x20;       height: 40vh;
-&#x20;   }
 
-&#x20;   .time-box {
-&#x20;       min-width: 70px;
-&#x20;   }
+    .character {
+        width: 30vw;
+        height: 40vh;
+    }
 
-&#x20;   .time-box span {
-&#x20;       font-size: 24px;
-&#x20;   }
+    .time-box {
+        min-width: 70px;
+    }
 
-&#x20;   .entrance-title {
-&#x20;       top: 15%;
-&#x20;   }
+    .time-box span {
+        font-size: 24px;
+    }
+
+    .entrance-title {
+        top: 15%;
+    }
+
 }
 
 @media(prefers-reduced-motion: reduce) {
-&#x20;   \*, \*::before, \*::after {
-&#x20;       animation-duration: 0.01ms !important;
-&#x20;       transition-duration: 0.01ms !important;
-&#x20;   }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
-\</style>
 
-\</head>
+</style>
+</head>
 
-\<body>
+<body>
 
-\<!-- ENVELOPE -->
+<!-- ==============================
+     ENVELOPE
+============================== -->
 
-\<section id="envelopeScreen">
-&#x20;   \<div class="envelope" id="envelope">
-&#x20;       \<div class="envelope-content">
-&#x20;           \<h1>Aman & Oshi\</h1>
-&#x20;           \<p>You're Invited to Our Wedding\</p>
-&#x20;           \<button id="envelopeButton">Open Invitation\</button>
-&#x20;       \</div>
-&#x20;   \</div>
-\</section>
+<section id="envelopeScreen">
 
-\<!-- PALACE -->
+    <div class="envelope" id="envelope">
 
-\<section id="palace" class="hide">
-&#x20;   \<h1 class="palace-title">Welcome to Our Royal Wedding\</h1>
+        <div class="envelope-content">
 
-```
-<div id="doors">
-    <div class="door left-door">
-        <div class="handle"></div>
-    </div>
-    <div class="door right-door">
-        <div class="handle"></div>
-    </div>
-</div>
+            <h1>Aman & Oshi</h1>
 
-<button id="openButton">Enter the Celebration ✨</button>
-```
+            <p>You're Invited to Our Wedding</p>
 
-\</section>
+            <button id="envelopeButton" type="button">
+                Open Invitation
+            </button>
 
-\<!-- ROYAL ENTRANCE -->
-
-\<section id="royalEntrance">
-&#x20;   \<div class="entrance-stage">
-
-```
-    <h1 class="entrance-title">A Royal Celebration Begins</h1>
-
-    <img src="dancer-left.png" class="character dancer-left" alt="Rajasthani dancer">
-
-    <img src="dancer-right.png" class="character dancer-right" alt="Rajasthani dancer">
-
-    <img src="groom.png" class="character groom" alt="Groom">
-
-    <img src="bride.png" class="character bride" alt="Bride">
-
-</div>
-```
-
-\</section>
-
-\<!-- MAIN INVITATION -->
-
-\<section id="invitation">
-
-```
-<div class="invitation-content">
-
-    <img
-        src="Royal Rose Palace Wedding Invitation main.png"
-        alt="Aman and Oshi Royal Wedding Invitation"
-        id="invitationImage"
-    >
-
-    <div class="welcome">
-        <h1>Welcome to the Wedding of Aman & Oshi</h1>
-        <p>
-            Two hearts, one beautiful journey.<br>
-            Your presence will make our celebration unforgettable.
-        </p>
-    </div>
-
-    <div class="countdown">
-        <h2>Countdown to the Royal Wedding</h2>
-
-        <div class="timer">
-            <div class="time-box">
-                <span id="days">00</span>
-                <small>Days</small>
-            </div>
-
-            <div class="time-box">
-                <span id="hours">00</span>
-                <small>Hours</small>
-            </div>
-
-            <div class="time-box">
-                <span id="minutes">00</span>
-                <small>Minutes</small>
-            </div>
-
-            <div class="time-box">
-                <span id="seconds">00</span>
-                <small>Seconds</small>
-            </div>
         </div>
+
     </div>
 
-    <div class="location">
-        <h2>Wedding Venue</h2>
-        <p>Sadashiv Banquet Hall</p>
-        <p>Shivrajpur, Kanpur, Uttar Pradesh</p>
-        <p>28 January 2027 | Functions begin at 5:00 PM</p>
+</section>
 
-        <a
-            href="https://www.google.com/maps/search/?api=1&query=Sadashiv+Banquet+Hall+Shivrajpur+Kanpur"
-            target="_blank"
-            rel="noopener"
+
+<!-- ==============================
+     PALACE GATES
+============================== -->
+
+<section id="palace" class="hide">
+
+    <h1 class="palace-title">
+        Welcome to Our Royal Wedding
+    </h1>
+
+    <div id="doors">
+
+        <div class="door left-door">
+            <div class="handle"></div>
+        </div>
+
+        <div class="door right-door">
+            <div class="handle"></div>
+        </div>
+
+    </div>
+
+    <button id="openButton" type="button">
+        Enter the Celebration ✨
+    </button>
+
+</section>
+
+
+<!-- ==============================
+     ROYAL ENTRANCE
+============================== -->
+
+<section id="royalEntrance">
+
+    <div class="entrance-stage">
+
+        <h1 class="entrance-title">
+            A Royal Celebration Begins
+        </h1>
+
+        <img
+            src="dancer-left.png"
+            class="character dancer-left"
+            alt="Rajasthani dancer"
         >
-            View Location
-        </a>
+
+        <img
+            src="dancer-right.png"
+            class="character dancer-right"
+            alt="Rajasthani dancer"
+        >
+
+        <img
+            src="groom.png.png"
+            class="character groom"
+            alt="Groom Aman"
+        >
+
+        <img
+            src="bride.png"
+            class="character bride"
+            alt="Bride Oshi"
+        >
+
     </div>
 
-</div>
-```
+</section>
 
-\</section>
 
-\<!-- FLOWERS -->
+<!-- ==============================
+     MAIN INVITATION
+============================== -->
 
-\<div id="flowers">\</div>
+<section id="invitation">
 
-\<!-- MUSIC CONTROLS -->
+    <div class="invitation-content">
 
-\<div class="music-controls hidden" id="musicControls">
-&#x20;   \<button id="musicButton">♫ Music\</button>
-\</div>
+        <img
+            src="Royal Rose Palace Wedding Invitation main.png"
+            alt="Aman and Oshi Royal Wedding Invitation"
+            id="invitationImage"
+        >
 
-\<audio id="weddingMusic" loop preload="none">     \<source src="wedding-music.mp3" type="audio/mpeg"> \</audio>
+        <div class="welcome">
 
-\<script> document.addEventListener("DOMContentLoaded", function () {      const envelopeScreen = document.getElementById("envelopeScreen");     const envelope = document.getElementById("envelope");     const envelopeButton = document.getElementById("envelopeButton");      const palace = document.getElementById("palace");     const doors = document.getElementById("doors");     const openButton = document.getElementById("openButton");      const royalEntrance = document.getElementById("royalEntrance");     const invitation = document.getElementById("invitation");      const music = document.getElementById("weddingMusic");     const musicButton = document.getElementById("musicButton");     const musicControls = document.getElementById("musicControls");      const flowers = document.getElementById("flowers");      let envelopeOpened = false;     let gatesOpened = false;     let musicStarted = false;      // ENVELOPE      envelopeButton.addEventListener("click", function () {          if (envelopeOpened) return;         envelopeOpened = true;          envelope.classList.add("opening");          setTimeout(function () {             envelopeScreen.classList.add("hide");             palace.classList.remove("hide");         }, 1100);      });      // PALACE GATES      openButton.addEventListener("click", function () {          if (gatesOpened) return;         gatesOpened = true;          doors.classList.add("open");         openButton.disabled = true;         openButton.textContent = "Welcome!";          musicControls.classList.remove("hidden");          music.play().then(function () {             musicStarted = true;             musicButton.textContent = "♫ Pause Music";         }).catch(function () {             musicButton.textContent = "♫ Play Music";         });          setTimeout(function () {              palace.classList.add("hide");             royalEntrance.classList.add("active", "dancers");              // DANCERS ENTER              setTimeout(function () {                  royalEntrance.classList.remove("dancers");                 royalEntrance.classList.add("couple");                  // BRIDE AND GROOM ENTER                  setTimeout(function () {                      royalEntrance.classList.remove("active");                      setTimeout(function () {                         royalEntrance.classList.remove("couple");                         invitation.classList.add("show");                         startFlowers();                     }, 1000);                  }, 4500);              }, 4500);          }, 3000);      });      // MUSIC BUTTON      musicButton.addEventListener("click", function () {          if (music.paused) {              music.play().then(function () {                 musicStarted = true;                 musicButton.textContent = "♫ Pause Music";             }).catch(function () {                 musicButton.textContent = "♫ Music unavailable";             });          } else {              music.pause();             musicButton.textContent = "♫ Play Music";          }      });      // FLOWER SHOWER      function startFlowers() {          const flowerTypes = ["🌸", "🌺", "🌼", "🌷", "💮"];          const interval = setInterval(function () {              const flower = document.createElement("div");              flower.className = "flower";             flower.textContent =                 flowerTypes[Math.floor(Math.random() \* flowerTypes.length)];              flower.style.left = Math.random() \* 100 + "vw";             flower.style.fontSize = (16 + Math.random() \* 20) + "px";             flower.style.animationDuration = (5 + Math.random() \* 5) + "s";              flowers.appendChild(flower);              setTimeout(function () {                 flower.remove();             }, 11000);          }, 350);          setTimeout(function () {             clearInterval(interval);         }, 15000);      }      // COUNTDOWN      function updateCountdown() {          const weddingDate = new Date("2027-01-28T17:00:00+05:30");         const now = new Date();          let difference = weddingDate - now;          if (difference < 0) {             difference = 0;         }          const days = Math.floor(difference / (1000 \* 60 \* 60 \* 24));         const hours = Math.floor((difference / (1000 \* 60 \* 60)) % 24);         const minutes = Math.floor((difference / (1000 \* 60)) % 60);         const seconds = Math.floor((difference / 1000) % 60);          document.getElementById("days").textContent = days;         document.getElementById("hours").textContent = hours;         document.getElementById("minutes").textContent = minutes;         document.getElementById("seconds").textContent = seconds;      }      updateCountdown();     setInterval(updateCountdown, 1000);  }); \</script>
+            <h1>Welcome to the Wedding of Aman & Oshi</h1>
 
-\</body> \</html>
+            <p>
+                Two hearts, one beautiful journey.<br>
+                Your presence will make our celebration unforgettable.
+            </p>
+
+        </div>
+
+        <div class="countdown">
+
+            <h2>Countdown to the Royal Wedding</h2>
+
+            <div class="timer">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="location">
+
+            <h2>Wedding Venue</h2>
+
+            <p>Sadashiv Banquet Hall</p>
+
+            <p>Shivrajpur, Kanpur, Uttar Pradesh</p>
+
+            <p>28 January 2027 | Functions begin at 5:00 PM</p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=Sadashiv+Banquet+Hall+Shivrajpur+Kanpur"
+                target="_blank"
+                rel="noopener"
+            >
+                View Location
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLOWERS -->
+
+<div id="flowers"></div>
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const envelope = document.getElementById("envelope");
+    const envelopeButton = document.getElementById("envelopeButton");
+
+    const palace = document.getElementById("palace");
+    const doors = document.getElementById("doors");
+    const openButton = document.getElementById("openButton");
+
+    const royalEntrance = document.getElementById("royalEntrance");
+    const invitation = document.getElementById("invitation");
+
+    const flowers = document.getElementById("flowers");
+
+    let envelopeOpened = false;
+    let gatesOpened = false;
+
+
+    /* ==============================
+       OPEN ENVELOPE
+    ============================== */
+
+    envelopeButton.addEventListener("click", function () {
+
+        if (envelopeOpened) return;
+
+        envelopeOpened = true;
+
+        envelope.classList.add("opening");
+
+        setTimeout(function () {
+
+            envelopeScreen.classList.add("hide");
+
+            palace.classList.remove("hide");
+
+        }, 1100);
+
+    });
+
+
+    /* ==============================
+       OPEN PALACE GATES
+    ============================== */
+
+    openButton.addEventListener("click", function () {
+
+        if (gatesOpened) return;
+
+        gatesOpened = true;
+
+        doors.classList.add("open");
+
+        openButton.disabled = true;
+
+        openButton.textContent = "Welcome!";
+
+        /*
+           Wait for the gates to open.
+        */
+
+        setTimeout(function () {
+
+            palace.classList.add("hide");
+
+            royalEntrance.classList.add("active");
+
+            /*
+               DANCERS ENTER
+            */
+
+            royalEntrance.classList.add("dancers");
+
+            setTimeout(function () {
+
+                royalEntrance.classList.remove("dancers");
+
+                /*
+                   Hide dancers after their performance.
+                */
+
+                document.querySelectorAll(".dancer-left, .dancer-right")
+                    .forEach(function (dancer) {
+                        dancer.style.visibility = "hidden";
+                    });
+
+                /*
+                   BRIDE AND GROOM ENTER
+                */
+
+                royalEntrance.classList.add("couple");
+
+                setTimeout(function () {
+
+                    /*
+                       Reveal the invitation.
+                    */
+
+                    royalEntrance.classList.remove("active");
+
+                    setTimeout(function () {
+
+                        royalEntrance.classList.remove("couple");
+
+                        invitation.classList.add("show");
+
+                        startFlowers();
+
+                    }, 1000);
+
+                }, 4300);
+
+            }, 4300);
+
+        }, 3000);
+
+    });
+
+
+    /* ==============================
+       FLOWER SHOWER
+    ============================== */
+
+    function startFlowers() {
+
+        const flowerTypes = [
+            "🌸",
+            "🌺",
+            "🌼",
+            "🌷",
+            "💮"
+        ];
+
+        const interval = setInterval(function () {
+
+            const flower = document.createElement("div");
+
+            flower.className = "flower";
+
+            flower.textContent =
+                flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+
+            flower.style.left = Math.random() * 100 + "vw";
+
+            flower.style.fontSize =
+                (16 + Math.random() * 20) + "px";
+
+            flower.style.animationDuration =
+                (5 + Math.random() * 5) + "s";
+
+            flowers.appendChild(flower);
+
+            setTimeout(function () {
+
+                flower.remove();
+
+            }, 11000);
+
+        }, 350);
+
+        setTimeout(function () {
+
+            clearInterval(interval);
+
+        }, 15000);
+
+    }
+
+
+    /* ==============================
+       COUNTDOWN
+    ============================== */
+
+    function updateCountdown() {
+
+        const weddingDate = new Date(
+            "2027-01-28T17:00:00+05:30"
+        );
+
+        const now = new Date();
+
+        let difference = weddingDate - now;
+
+        if (difference < 0) {
+            difference = 0;
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        document.getElementById("days").textContent = days;
+
+        document.getElementById("hours").textContent = hours;
+
+        document.getElementById("minutes").textContent = minutes;
+
+        document.getElementById("seconds").textContent = seconds;
+
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+
+    /* ==============================
+       IMAGE ERROR CHECK
+    ============================== */
+
+    document.querySelectorAll(".character, #invitationImage")
+        .forEach(function (image) {
+
+            image.addEventListener("error", function () {
+
+                console.error(
+                    "Image could not load:",
+                    image.getAttribute("src")
+                );
+
+            });
+
+        });
+
+
+    console.log("Aman & Oshi wedding invitation loaded successfully.");
+
+});
+
+</script>
+
+</body>
+</html>
