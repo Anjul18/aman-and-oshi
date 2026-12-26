@@ -1,184 +1,320 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
-\<head>
-&#x20;   \<meta charset="UTF-8">
-&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<title>Royal Wedding Invitation | Mishra & Dwivedi</title>
-
-<meta name="description" content="A beautiful traditional Hindu wedding invitation from the Mishra and Dwivedi families.">
+<title>Royal Wedding | Mishra & Dwivedi</title>
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
 
-    body {
-        min-height: 100vh;
-        background: #390808;
-        color: #f9df9b;
-        font-family: Georgia, serif;
-        overflow-x: hidden;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    .invitation {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 25px;
-        position: relative;
-        background:
-            radial-gradient(circle at center, #792323 0%, #480b0b 55%, #210303 100%);
-    }
+body {
+    background: #350707;
+    font-family: Georgia, serif;
+    color: #f8df9b;
+    overflow-x: hidden;
+}
 
-    .invitation::before {
-        content: "";
-        position: absolute;
-        inset: 15px;
-        border: 2px solid #d5a64b;
-        outline: 1px solid #d5a64b;
-        outline-offset: 5px;
-        pointer-events: none;
-    }
+/* MAIN SCREEN */
 
-    .card {
-        width: 100%;
-        max-width: 650px;
-        text-align: center;
-        padding: 55px 25px;
-        border: 1px solid #d5a64b;
-        background: rgba(40, 0, 0, 0.35);
-        position: relative;
-        animation: appear 2s ease;
-    }
+.palace {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+    radial-gradient(circle, #8b2920, #430808 70%, #200303);
+    overflow: hidden;
+}
 
-    .om {
-        font-size: 35px;
-        color: #ffd477;
-        margin-bottom: 20px;
-    }
+/* GOLDEN BORDER */
 
-    .ganesha {
-        font-size: 65px;
-        margin-bottom: 20px;
-        animation: glow 3s infinite alternate;
-    }
+.palace::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px solid #d9ac53;
+    outline: 1px solid #d9ac53;
+    outline-offset: 5px;
+    z-index: 5;
+    pointer-events: none;
+}
 
-    .divider {
-        color: #e7bd68;
-        font-size: 23px;
-        margin: 20px 0;
-    }
+/* WELCOME CONTENT */
 
-    h1 {
-        font-size: clamp(30px, 6vw, 48px);
-        color: #f8d98c;
-        line-height: 1.4;
-        margin: 15px 0;
-    }
+.welcome {
+    text-align: center;
+    padding: 30px;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.welcome.show {
+    opacity: 1;
+}
+
+.welcome h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #ffdc8a;
+    line-height: 1.4;
+    margin: 25px 0;
+}
+
+.welcome p {
+    font-size: 18px;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.family {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #ffe0a0;
+}
+
+.om {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.divider {
+    color: #e9bd64;
+    font-size: 30px;
+    margin: 20px;
+}
+
+/* DOOR SYSTEM */
+
+.doors {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 10;
+    transition: visibility 0s 2.5s;
+}
+
+.doors.open {
+    visibility: hidden;
+}
+
+/* INDIVIDUAL DOORS */
+
+.door {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    background:
+    linear-gradient(90deg, #360505, #841b12, #4b0909);
+    border: 8px solid #b88735;
+    box-shadow: inset 0 0 35px #170202;
+    transition: transform 2.5s cubic-bezier(.75,0,.25,1);
+}
+
+/* LEFT DOOR */
+
+.left-door {
+    border-right: 4px solid #e2bd69;
+}
+
+/* RIGHT DOOR */
+
+.right-door {
+    border-left: 4px solid #e2bd69;
+}
+
+/* DOOR OPENING */
+
+.doors.open .left-door {
+    transform: translateX(-100%);
+}
+
+.doors.open .right-door {
+    transform: translateX(100%);
+}
+
+/* GOLDEN DECORATION */
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px double #edc36c;
+    box-shadow:
+    inset 0 0 20px #c08a35,
+    0 0 15px #d9a84d;
+}
+
+.door::after {
+    content: "❀";
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(35px, 7vw, 75px);
+    color: #f5d27f;
+    text-shadow: 0 0 15px #f4c35c;
+}
+
+/* ORNAMENTAL PATTERN */
+
+.door-pattern {
+    position: absolute;
+    inset: 25%;
+    border: 2px solid #e5bb67;
+    border-radius: 150px 150px 20px 20px;
+    box-shadow:
+    inset 0 0 20px #c18a36,
+    0 0 15px #c18a36;
+}
+
+.door-pattern::before {
+    content: "✦";
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffdc89;
+    font-size: clamp(30px, 5vw, 60px);
+}
+
+.door-pattern::after {
+    content: "❖";
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(25px, 4vw, 45px);
+    color: #f5d27f;
+}
+
+/* DOOR HANDLES */
+
+.handle {
+    position: absolute;
+    top: 50%;
+    width: 15px;
+    height: 75px;
+    background: linear-gradient(#ffdf91, #a76c1d);
+    border: 2px solid #f6d68d;
+    border-radius: 10px;
+}
+
+.left-door .handle {
+    right: 12px;
+}
+
+.right-door .handle {
+    left: 12px;
+}
+
+/* OPEN INVITATION BUTTON */
+
+.open-button {
+    position: absolute;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 18px 35px;
+    border: 2px solid #ffe4a0;
+    background: linear-gradient(135deg, #e9c36e, #a96d20);
+    color: #450707;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0 30px #d5a64b;
+    transition: opacity .5s;
+}
+
+.open-button:hover {
+    box-shadow: 0 0 45px #ffe09a;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.open-button.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #d9b76f;
+    letter-spacing: 3px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
 
     .welcome {
-        font-size: 17px;
-        line-height: 1.9;
-        color: #f5dfbb;
-        margin: 20px auto;
-        max-width: 480px;
+        padding: 20px;
+    }
+
+    .welcome p {
+        font-size: 15px;
     }
 
     .family {
-        font-size: 23px;
-        color: #ffdb8a;
-        letter-spacing: 2px;
+        font-size: 17px;
     }
 
-    .open-btn {
-        display: inline-block;
-        margin-top: 30px;
-        padding: 15px 35px;
-        background: linear-gradient(135deg, #e8c16e, #b77a25);
-        color: #450b0b;
-        border: 1px solid #ffe4a0;
-        font-size: 16px;
-        letter-spacing: 2px;
-        cursor: pointer;
-        font-family: Georgia, serif;
-        transition: 0.4s;
+    .door {
+        border-width: 5px;
     }
 
-    .open-btn:hover {
-        transform: scale(1.07);
-        box-shadow: 0 0 25px #e9bd62;
+    .door-pattern {
+        inset: 20%;
     }
 
-    .footer {
-        margin-top: 35px;
+    .open-button {
         font-size: 13px;
-        color: #d7b879;
-        letter-spacing: 2px;
+        padding: 15px 22px;
     }
+}
 
-    @keyframes glow {
-        from {
-            text-shadow: 0 0 5px #e8b85b;
-        }
-        to {
-            text-shadow: 0 0 30px #ffcc66;
-        }
-    }
-
-    @keyframes appear {
-        from {
-            opacity: 0;
-            transform: translateY(25px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media(max-width: 480px) {
-        .card {
-            padding: 40px 15px;
-        }
-
-        .welcome {
-            font-size: 15px;
-        }
-    }
 </style>
-```
+</head>
 
-\</head>
+<body>
 
-\<body>
+<main class="palace">
 
-```
-<main class="invitation">
+    <!-- WELCOME CONTENT -->
 
-    <section class="card">
+    <section class="welcome" id="welcome">
 
         <div class="om">॥ ॐ ॥</div>
 
-        <div class="ganesha">🕉️</div>
+        <div class="divider">❀ ✦ ❀</div>
 
-        <div class="divider">✦ ❖ ✦</div>
-
-        <p class="family">MISHRA & DWIVEDI FAMILIES</p>
+        <p class="family">
+            MISHRA & DWIVEDI FAMILIES
+        </p>
 
         <h1>
             A Royal Celebration<br>
             Of Love & Togetherness
         </h1>
 
-        <div class="divider">❀ ❖ ❀</div>
+        <div class="divider">❖ ❀ ❖</div>
 
-        <p class="welcome">
+        <p>
             With immense joy and love, the Mishra and
             Dwivedi families warmly welcome you!
 
@@ -187,23 +323,72 @@
             truly special.
         </p>
 
-        <button class="open-btn" onclick="openInvitation()">
-            OPEN INVITATION ✨
-        </button>
-
-        <p class="footer">
+        <div class="footer">
             WITH LOVE & BLESSINGS
-        </p>
+        </div>
 
     </section>
 
+
+    <!-- PALACE DOORS -->
+
+    <div class="doors" id="doors">
+
+        <div class="door left-door">
+
+            <div class="door-pattern"></div>
+
+            <div class="handle"></div>
+
+        </div>
+
+        <div class="door right-door">
+
+            <div class="door-pattern"></div>
+
+            <div class="handle"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OPEN BUTTON -->
+
+    <button class="open-button"
+        id="openButton"
+        onclick="openPalace()">
+
+        OPEN INVITATION ✨
+
+    </button>
+
 </main>
 
-<script>
-    function openInvitation() {
-        alert("Welcome to our Royal Wedding Celebration!");
-    }
-</script>
-```
 
-\</body> \</html>
+<script>
+
+function openPalace() {
+
+    const doors = document.getElementById("doors");
+
+    const button = document.getElementById("openButton");
+
+    const welcome = document.getElementById("welcome");
+
+    button.classList.add("hide");
+
+    doors.classList.add("open");
+
+    setTimeout(function() {
+
+        welcome.classList.add("show");
+
+    }, 1300);
+
+}
+
+</script>
+
+</body>
+</html>
