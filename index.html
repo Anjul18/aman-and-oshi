@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Aman & Oshi | Royal Wedding Invitation</title>
+
+<meta name="description" content="You are cordially invited to celebrate the wedding of Aman and Oshi on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
 
 <style>
 
@@ -28,6 +31,7 @@ body {
 .palace {
     position: fixed;
     inset: 0;
+
     background:
         radial-gradient(circle, #c65b70, #77172e, #300710);
 
@@ -45,9 +49,11 @@ body {
     content: "";
     position: absolute;
     inset: 15px;
+
     border: 3px solid #e9c477;
     outline: 1px solid #e9c477;
     outline-offset: 5px;
+
     pointer-events: none;
 }
 
@@ -56,6 +62,7 @@ body {
 .doors {
     position: absolute;
     inset: 0;
+
     display: flex;
     z-index: 10;
 }
@@ -102,9 +109,11 @@ body {
 
 .door::after {
     content: "❀";
+
     position: absolute;
     top: 18%;
     left: 50%;
+
     transform: translateX(-50%);
 
     font-size: clamp(40px, 7vw, 80px);
@@ -123,14 +132,18 @@ body {
 
 .door-pattern::before {
     content: "✥";
+
     position: absolute;
     top: 35%;
     left: 50%;
+
     transform: translateX(-50%);
 
     font-size: 55px;
     color: #ffe2a0;
 }
+
+/* HANDLES */
 
 .handle {
     position: absolute;
@@ -139,12 +152,13 @@ body {
     width: 15px;
     height: 80px;
 
-    background: linear-gradient(
-        90deg,
-        #936020,
-        #ffe2a0,
-        #936020
-    );
+    background:
+        linear-gradient(
+            90deg,
+            #936020,
+            #ffe2a0,
+            #936020
+        );
 
     border: 2px solid #ffe2a0;
     border-radius: 10px;
@@ -181,11 +195,12 @@ body {
 
     padding: 18px 35px;
 
-    background: linear-gradient(
-        135deg,
-        #ffe2a0,
-        #c58a38
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #ffe2a0,
+            #c58a38
+        );
 
     border: 2px solid #fff0c0;
 
@@ -241,6 +256,17 @@ body {
     height: auto;
 
     display: block;
+    object-fit: contain;
+}
+
+/* IMAGE LOADING ERROR */
+
+.image-error {
+    display: none;
+    color: #ffe2a0;
+    text-align: center;
+    padding: 40px 15px;
+    line-height: 1.8;
 }
 
 /* FLOWER SHOWER */
@@ -296,15 +322,20 @@ body {
     .open-button {
         font-size: 13px;
         padding: 15px 22px;
+        white-space: nowrap;
     }
 
     .invitation {
         padding: 5px;
     }
 
+    .palace::before {
+        inset: 10px;
+    }
+
 }
 
-/* REDUCED MOTION */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -328,9 +359,16 @@ body {
 <section class="invitation" id="invitation">
 
     <img
+        id="invitationImage"
         src="assets/aman-oshi-invitation.png"
         alt="Aman and Oshi Royal Wedding Invitation"
+        onerror="showImageError()"
     >
+
+    <div class="image-error" id="imageError">
+        The invitation image could not be loaded.<br>
+        Please check the assets folder and PNG filename.
+    </div>
 
 </section>
 
@@ -361,7 +399,8 @@ body {
     <button
         class="open-button"
         id="openButton"
-        onclick="openInvitation()">
+        onclick="openInvitation()"
+        aria-label="Open the wedding invitation">
 
         OPEN INVITATION ✨
 
@@ -375,6 +414,7 @@ body {
 /* OPEN INVITATION */
 
 let opened = false;
+let flowerInterval = null;
 
 function openInvitation() {
 
@@ -410,6 +450,8 @@ function openInvitation() {
 
 function startFlowerShower() {
 
+    if (flowerInterval) return;
+
     const container = document.getElementById("flowers");
 
     const flowers = [
@@ -420,7 +462,7 @@ function startFlowerShower() {
         "💮"
     ];
 
-    setInterval(function() {
+    flowerInterval = setInterval(function() {
 
         const flower = document.createElement("span");
 
@@ -448,8 +490,20 @@ function startFlowerShower() {
 
 }
 
+
+/* IMAGE ERROR HANDLING */
+
+function showImageError() {
+
+    document.getElementById("invitationImage").style.display = "none";
+
+    document.getElementById("imageError").style.display = "block";
+
+}
+
 </script>
 
 </body>
 
 </html>
+```
