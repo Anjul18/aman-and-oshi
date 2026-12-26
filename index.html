@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -31,14 +30,10 @@ body {
 .palace {
     position: fixed;
     inset: 0;
-
-    background:
-        radial-gradient(circle, #c65b70, #77172e, #300710);
-
+    background: radial-gradient(circle, #c65b70, #77172e, #300710);
     display: flex;
     justify-content: center;
     align-items: center;
-
     overflow: hidden;
     z-index: 10;
 }
@@ -49,11 +44,9 @@ body {
     content: "";
     position: absolute;
     inset: 15px;
-
     border: 3px solid #e9c477;
     outline: 1px solid #e9c477;
     outline-offset: 5px;
-
     pointer-events: none;
 }
 
@@ -62,7 +55,6 @@ body {
 .doors {
     position: absolute;
     inset: 0;
-
     display: flex;
     z-index: 10;
 }
@@ -70,18 +62,16 @@ body {
 .door {
     width: 50%;
     height: 100%;
-
     position: relative;
 
-    background:
-        linear-gradient(
-            90deg,
-            #570d27,
-            #a72e50,
-            #d56c82,
-            #a72e50,
-            #570d27
-        );
+    background: linear-gradient(
+        90deg,
+        #570d27,
+        #a72e50,
+        #d56c82,
+        #a72e50,
+        #570d27
+    );
 
     border: 8px solid #d5a852;
 
@@ -98,7 +88,6 @@ body {
     content: "";
     position: absolute;
     inset: 20px;
-
     border: 4px double #f5d28a;
     border-radius: 180px 180px 15px 15px;
 
@@ -109,13 +98,10 @@ body {
 
 .door::after {
     content: "❀";
-
     position: absolute;
     top: 18%;
     left: 50%;
-
     transform: translateX(-50%);
-
     font-size: clamp(40px, 7vw, 80px);
     color: #ffe2a0;
 }
@@ -123,22 +109,17 @@ body {
 .door-pattern {
     position: absolute;
     inset: 30% 20% 15%;
-
     border: 3px double #f5d28a;
     border-radius: 150px 150px 20px 20px;
-
     box-shadow: inset 0 0 25px #e2b969;
 }
 
 .door-pattern::before {
     content: "✥";
-
     position: absolute;
     top: 35%;
     left: 50%;
-
     transform: translateX(-50%);
-
     font-size: 55px;
     color: #ffe2a0;
 }
@@ -148,17 +129,15 @@ body {
 .handle {
     position: absolute;
     top: 50%;
-
     width: 15px;
     height: 80px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #936020,
-            #ffe2a0,
-            #936020
-        );
+    background: linear-gradient(
+        90deg,
+        #936020,
+        #ffe2a0,
+        #936020
+    );
 
     border: 2px solid #ffe2a0;
     border-radius: 10px;
@@ -188,22 +167,18 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-
     transform: translate(-50%, -50%);
-
     z-index: 20;
 
     padding: 18px 35px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #ffe2a0,
-            #c58a38
-        );
+    background: linear-gradient(
+        135deg,
+        #ffe2a0,
+        #c58a38
+    );
 
     border: 2px solid #fff0c0;
-
     color: #64152b;
 
     font-family: Georgia, serif;
@@ -212,7 +187,6 @@ body {
     letter-spacing: 2px;
 
     cursor: pointer;
-
     box-shadow: 0 0 30px #e5b75e;
 
     transition: opacity .5s, transform .3s;
@@ -254,12 +228,11 @@ body {
     width: 100%;
     max-width: 1600px;
     height: auto;
-
     display: block;
     object-fit: contain;
 }
 
-/* IMAGE LOADING ERROR */
+/* IMAGE ERROR */
 
 .image-error {
     display: none;
@@ -274,17 +247,14 @@ body {
 #flowers {
     position: fixed;
     inset: 0;
-
     overflow: hidden;
     pointer-events: none;
-
     z-index: 30;
 }
 
 .petal {
     position: absolute;
     top: -40px;
-
     animation: falling linear forwards;
     will-change: transform;
 }
@@ -304,7 +274,6 @@ body {
         transform: translateY(110vh) rotate(720deg);
         opacity: 0;
     }
-
 }
 
 /* MOBILE RESPONSIVE */
@@ -332,10 +301,9 @@ body {
     .palace::before {
         inset: 10px;
     }
-
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -345,7 +313,6 @@ body {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
-
 }
 
 </style>
@@ -360,23 +327,21 @@ body {
 
     <img
         id="invitationImage"
-        src="assets/aman-oshi-invitation.png"
+        src="Royal Rose Palace Wedding Invitation main.png"
         alt="Aman and Oshi Royal Wedding Invitation"
         onerror="showImageError()"
     >
 
     <div class="image-error" id="imageError">
         The invitation image could not be loaded.<br>
-        Please check the assets folder and PNG filename.
+        Please check the PNG filename in your GitHub repository.
     </div>
 
 </section>
 
-
 <!-- FLOWER SHOWER -->
 
 <div id="flowers"></div>
-
 
 <!-- PALACE GATES -->
 
@@ -407,7 +372,6 @@ body {
     </button>
 
 </div>
-
 
 <script>
 
@@ -444,7 +408,6 @@ function openInvitation() {
     }, 2500);
 
 }
-
 
 /* FLOWER SHOWER */
 
@@ -490,7 +453,6 @@ function startFlowerShower() {
 
 }
 
-
 /* IMAGE ERROR HANDLING */
 
 function showImageError() {
@@ -504,6 +466,4 @@ function showImageError() {
 </script>
 
 </body>
-
 </html>
-```
