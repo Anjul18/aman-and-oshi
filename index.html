@@ -9,6 +9,8 @@
 
 <style>
 
+/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -16,29 +18,229 @@
 }
 
 body {
-    background: #270710;
+    background: #300710;
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
 
-.invitation {
-    min-height: 100vh;
+/* OPENING SCREEN */
+
+.palace {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle, #c65b70, #77172e, #300710);
+
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    padding: 15px;
+
     overflow: hidden;
+    z-index: 10;
+}
+
+/* GOLDEN BORDER */
+
+.palace::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px solid #e9c477;
+    outline: 1px solid #e9c477;
+    outline-offset: 5px;
+    pointer-events: none;
+}
+
+/* GATES */
+
+.doors {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 10;
+}
+
+.door {
+    width: 50%;
+    height: 100%;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            #570d27,
+            #a72e50,
+            #d56c82,
+            #a72e50,
+            #570d27
+        );
+
+    border: 8px solid #d5a852;
+
+    box-shadow:
+        inset 0 0 40px #350515,
+        inset 0 0 15px #ffe0a0;
+
+    transition: transform 2.5s cubic-bezier(.75, 0, .25, 1);
+}
+
+/* GOLDEN GATE DECORATION */
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+
+    border: 4px double #f5d28a;
+    border-radius: 180px 180px 15px 15px;
+
+    box-shadow:
+        inset 0 0 30px #e2b969,
+        0 0 20px #e2b969;
+}
+
+.door::after {
+    content: "❀";
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(40px, 7vw, 80px);
+    color: #ffe2a0;
+}
+
+.door-pattern {
+    position: absolute;
+    inset: 30% 20% 15%;
+
+    border: 3px double #f5d28a;
+    border-radius: 150px 150px 20px 20px;
+
+    box-shadow: inset 0 0 25px #e2b969;
+}
+
+.door-pattern::before {
+    content: "✥";
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 55px;
+    color: #ffe2a0;
+}
+
+.handle {
+    position: absolute;
+    top: 50%;
+
+    width: 15px;
+    height: 80px;
+
+    background: linear-gradient(
+        90deg,
+        #936020,
+        #ffe2a0,
+        #936020
+    );
+
+    border: 2px solid #ffe2a0;
+    border-radius: 10px;
+}
+
+.left-door .handle {
+    right: 12px;
+}
+
+.right-door .handle {
+    left: 12px;
+}
+
+/* GATE OPENING */
+
+.doors.open .left-door {
+    transform: translateX(-100%);
+}
+
+.doors.open .right-door {
+    transform: translateX(100%);
+}
+
+/* OPEN BUTTON */
+
+.open-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 20;
+
+    padding: 18px 35px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe2a0,
+        #c58a38
+    );
+
+    border: 2px solid #fff0c0;
+
+    color: #64152b;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 30px #e5b75e;
+
+    transition: opacity .5s, transform .3s;
+}
+
+.open-button:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.open-button.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* MAIN INVITATION */
+
+.invitation {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 2s ease;
+}
+
+.invitation.show {
+    opacity: 1;
+    visibility: visible;
 }
 
 .invitation img {
-    display: block;
     width: 100%;
     max-width: 1600px;
     height: auto;
-    object-fit: contain;
-    position: relative;
-    z-index: 1;
+
+    display: block;
 }
 
 /* FLOWER SHOWER */
@@ -46,18 +248,23 @@ body {
 #flowers {
     position: fixed;
     inset: 0;
-    pointer-events: none;
+
     overflow: hidden;
-    z-index: 5;
+    pointer-events: none;
+
+    z-index: 30;
 }
 
 .petal {
     position: absolute;
     top: -40px;
-    animation: fall linear forwards;
+
+    animation: falling linear forwards;
+    will-change: transform;
 }
 
-@keyframes fall {
+@keyframes falling {
+
     0% {
         transform: translateY(-40px) rotate(0deg);
         opacity: 0;
@@ -68,22 +275,44 @@ body {
     }
 
     100% {
-        transform: translateY(110vh) rotate(600deg);
+        transform: translateY(110vh) rotate(720deg);
         opacity: 0;
     }
+
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
-    .invitation {
-        padding: 5px;
-        align-items: flex-start;
+    .door {
+        border-width: 5px;
     }
 
-    .invitation img {
-        width: 100%;
+    .door-pattern {
+        inset: 30% 12% 15%;
+    }
+
+    .open-button {
+        font-size: 13px;
+        padding: 15px 22px;
+    }
+
+    .invitation {
+        padding: 5px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 
 }
@@ -94,59 +323,133 @@ body {
 
 <body>
 
-<div class="invitation">
+<!-- MAIN INVITATION IMAGE -->
+
+<section class="invitation" id="invitation">
 
     <img
         src="assets/aman-oshi-invitation.png"
-        alt="Royal Wedding Invitation of Aman and Oshi"
+        alt="Aman and Oshi Royal Wedding Invitation"
     >
 
-</div>
+</section>
+
+
+<!-- FLOWER SHOWER -->
 
 <div id="flowers"></div>
 
+
+<!-- PALACE GATES -->
+
+<div class="palace" id="palace">
+
+    <div class="doors" id="doors">
+
+        <div class="door left-door">
+            <div class="door-pattern"></div>
+            <div class="handle"></div>
+        </div>
+
+        <div class="door right-door">
+            <div class="door-pattern"></div>
+            <div class="handle"></div>
+        </div>
+
+    </div>
+
+    <button
+        class="open-button"
+        id="openButton"
+        onclick="openInvitation()">
+
+        OPEN INVITATION ✨
+
+    </button>
+
+</div>
+
+
 <script>
 
-const flowerContainer = document.getElementById("flowers");
+/* OPEN INVITATION */
 
-const flowerTypes = [
-    "🌸",
-    "🌺",
-    "🌷",
-    "🪷"
-];
+let opened = false;
 
-function createFlower() {
+function openInvitation() {
 
-    const flower = document.createElement("span");
+    if (opened) return;
 
-    flower.className = "petal";
+    opened = true;
 
-    flower.textContent =
-        flowerTypes[
-            Math.floor(Math.random() * flowerTypes.length)
-        ];
+    const doors = document.getElementById("doors");
+    const button = document.getElementById("openButton");
+    const palace = document.getElementById("palace");
+    const invitation = document.getElementById("invitation");
 
-    flower.style.left = Math.random() * 100 + "vw";
+    button.classList.add("hide");
 
-    const duration = 5 + Math.random() * 4;
+    doors.classList.add("open");
 
-    flower.style.animationDuration = duration + "s";
+    /* SHOW INVITATION AFTER GATES OPEN */
 
-    flower.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+    setTimeout(function() {
 
-    flowerContainer.appendChild(flower);
+        palace.style.display = "none";
 
-    setTimeout(() => {
-        flower.remove();
-    }, duration * 1000);
+        invitation.classList.add("show");
+
+        startFlowerShower();
+
+    }, 2500);
 
 }
 
-setInterval(createFlower, 450);
+
+/* FLOWER SHOWER */
+
+function startFlowerShower() {
+
+    const container = document.getElementById("flowers");
+
+    const flowers = [
+        "🌸",
+        "🌺",
+        "🌷",
+        "🪷",
+        "💮"
+    ];
+
+    setInterval(function() {
+
+        const flower = document.createElement("span");
+
+        flower.className = "petal";
+
+        flower.textContent =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+
+        const duration = 5 + Math.random() * 4;
+
+        flower.style.animationDuration = duration + "s";
+
+        flower.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        container.appendChild(flower);
+
+        setTimeout(function() {
+            flower.remove();
+        }, duration * 1000);
+
+    }, 350);
+
+}
 
 </script>
 
 </body>
+
 </html>
