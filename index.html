@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,10 +10,6 @@
 <meta name="description" content="You are cordially invited to celebrate the wedding of Aman and Oshi on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
 
 <style>
-
-/* =================================
-   GENERAL
-================================= */
 
 * {
     margin: 0;
@@ -33,44 +28,20 @@ body {
 }
 
 /* =================================
-   OPENING PALACE SCREEN
+   REALISTIC PALACE OPENING SCREEN
 ================================= */
 
 .palace {
     position: fixed;
     inset: 0;
-
-    background:
-        radial-gradient(circle, #c65b70, #77172e, #300710);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+    background: #25050e;
     overflow: hidden;
     z-index: 100;
 }
 
-/* GOLDEN BORDER */
-
-.palace::before {
-    content: "";
-    position: absolute;
-    inset: 15px;
-
-    border: 3px solid #e9c477;
-    outline: 1px solid #e9c477;
-    outline-offset: 5px;
-
-    pointer-events: none;
-}
-
-/* GATES */
-
 .doors {
     position: absolute;
     inset: 0;
-
     display: flex;
     z-index: 10;
 }
@@ -78,109 +49,31 @@ body {
 .door {
     width: 50%;
     height: 100%;
-
     position: relative;
 
-    background:
-        linear-gradient(
-            90deg,
-            #570d27,
-            #a72e50,
-            #d56c82,
-            #a72e50,
-            #570d27
-        );
+    background-image:
+        url("Golden%20Palace%20Wedding%20Gateway.png");
 
-    border: 8px solid #d5a852;
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
 
-    box-shadow:
-        inset 0 0 40px #350515,
-        inset 0 0 15px #ffe0a0;
-
-    transition: transform 2.5s cubic-bezier(.75, 0, .25, 1);
+    transition:
+        transform 3s cubic-bezier(.75, 0, .25, 1);
 }
 
-/* GOLDEN GATE DECORATION */
+/* LEFT HALF */
 
-.door::before {
-    content: "";
-    position: absolute;
-    inset: 20px;
-
-    border: 4px double #f5d28a;
-    border-radius: 180px 180px 15px 15px;
-
-    box-shadow:
-        inset 0 0 30px #e2b969,
-        0 0 20px #e2b969;
+.left-door {
+    background-position: left center;
 }
 
-.door::after {
-    content: "❀";
+/* RIGHT HALF */
 
-    position: absolute;
-    top: 18%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    font-size: clamp(40px, 7vw, 80px);
-    color: #ffe2a0;
+.right-door {
+    background-position: right center;
 }
 
-.door-pattern {
-    position: absolute;
-    inset: 30% 20% 15%;
-
-    border: 3px double #f5d28a;
-    border-radius: 150px 150px 20px 20px;
-
-    box-shadow: inset 0 0 25px #e2b969;
-}
-
-.door-pattern::before {
-    content: "✥";
-
-    position: absolute;
-    top: 35%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    font-size: 55px;
-    color: #ffe2a0;
-}
-
-/* HANDLES */
-
-.handle {
-    position: absolute;
-    top: 50%;
-
-    width: 15px;
-    height: 80px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #936020,
-            #ffe2a0,
-            #936020
-        );
-
-    border: 2px solid #ffe2a0;
-    border-radius: 10px;
-}
-
-.left-door .handle {
-    right: 12px;
-}
-
-.right-door .handle {
-    left: 12px;
-}
-
-/* GATE OPENING */
+/* OPENING ANIMATION */
 
 .doors.open .left-door {
     transform: translateX(-100%);
@@ -190,28 +83,38 @@ body {
     transform: translateX(100%);
 }
 
+/* GOLDEN FRAME */
+
+.palace::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #e9c477;
+    outline: 1px solid #e9c477;
+    outline-offset: 5px;
+    z-index: 15;
+    pointer-events: none;
+}
+
 /* OPEN BUTTON */
 
 .open-button {
     position: absolute;
     top: 50%;
     left: 50%;
-
     transform: translate(-50%, -50%);
 
     z-index: 20;
 
     padding: 18px 35px;
 
-    background:
-        linear-gradient(
-            135deg,
-            #ffe2a0,
-            #c58a38
-        );
+    background: linear-gradient(
+        135deg,
+        #ffe2a0,
+        #c58a38
+    );
 
     border: 2px solid #fff0c0;
-
     color: #64152b;
 
     font-family: Georgia, serif;
@@ -265,19 +168,14 @@ body {
     width: 100%;
     max-width: 1600px;
     height: auto;
-
     display: block;
     object-fit: contain;
 }
 
-/* IMAGE ERROR */
-
 .image-error {
     display: none;
-
     color: #ffe2a0;
     text-align: center;
-
     padding: 40px 15px;
     line-height: 1.8;
 }
@@ -288,30 +186,24 @@ body {
 
 .royal-welcome {
     position: relative;
-
     width: 100%;
     min-height: 100vh;
 
     padding: 100px 20px;
-
     text-align: center;
     overflow: hidden;
 
-    background:
-        radial-gradient(
-            circle at center,
-            #791d35,
-            #300710 85%
-        );
+    background: radial-gradient(
+        circle at center,
+        #791d35,
+        #300710 85%
+    );
 
     color: #ffe6b0;
 }
 
-/* GOLDEN FRAME */
-
 .royal-welcome::before {
     content: "";
-
     position: absolute;
     inset: 25px;
 
@@ -322,12 +214,9 @@ body {
     pointer-events: none;
 }
 
-/* CONTENT */
-
 .welcome-content {
     position: relative;
     z-index: 2;
-
     max-width: 900px;
     margin: auto;
 }
@@ -335,24 +224,19 @@ body {
 .welcome-symbol {
     font-size: 35px;
     color: #f5d28a;
-
     margin-bottom: 25px;
 }
 
 .welcome-subtitle {
     font-size: 14px;
     letter-spacing: 5px;
-
     color: #e7c17a;
-
     margin-bottom: 25px;
 }
 
 .welcome-title {
     font-size: clamp(38px, 7vw, 75px);
-
     color: #ffe5a8;
-
     margin-bottom: 25px;
     font-weight: normal;
 }
@@ -360,17 +244,13 @@ body {
 .welcome-description {
     font-size: 19px;
     line-height: 2;
-
     color: #f8e4ce;
-
     margin: 20px auto;
 }
 
 .couple-names {
     font-size: clamp(35px, 6vw, 65px);
-
     color: #e9c477;
-
     margin: 35px 0;
     font-style: italic;
 }
@@ -378,23 +258,18 @@ body {
 .gold-divider {
     width: 180px;
     height: 2px;
-
     background: #d6ad62;
-
     margin: 35px auto;
 }
 
 /* =================================
-   WEDDING COUNTDOWN
+   COUNTDOWN
 ================================= */
 
 .countdown-heading {
     font-size: 28px;
-
     color: #ffe2a0;
-
     margin: 55px 0 30px;
-
     font-weight: normal;
 }
 
@@ -402,13 +277,11 @@ body {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-
     gap: 18px;
 }
 
 .countdown-box {
     min-width: 105px;
-
     padding: 22px 15px;
 
     background: rgba(255, 224, 160, 0.08);
@@ -419,16 +292,13 @@ body {
 
 .countdown-box span {
     display: block;
-
     font-size: 38px;
     color: #ffe2a0;
 }
 
 .countdown-box small {
     display: block;
-
     margin-top: 8px;
-
     letter-spacing: 2px;
     color: #e7c17a;
 }
@@ -444,11 +314,8 @@ body {
 
 .wedding-details h3 {
     color: #e9c477;
-
     font-size: 27px;
-
     margin-bottom: 15px;
-
     font-weight: normal;
 }
 
@@ -464,19 +331,15 @@ body {
 #flowers {
     position: fixed;
     inset: 0;
-
     overflow: hidden;
     pointer-events: none;
-
     z-index: 200;
 }
 
 .petal {
     position: absolute;
     top: -40px;
-
     animation: falling linear forwards;
-
     will-change: transform;
 }
 
@@ -504,14 +367,6 @@ body {
 
 @media (max-width: 600px) {
 
-    .door {
-        border-width: 5px;
-    }
-
-    .door-pattern {
-        inset: 30% 12% 15%;
-    }
-
     .open-button {
         font-size: 13px;
         padding: 15px 22px;
@@ -522,7 +377,7 @@ body {
         padding: 5px;
     }
 
-    .palace::before {
+    .palace::after {
         inset: 10px;
     }
 
@@ -562,10 +417,6 @@ body {
 
 }
 
-/* =================================
-   REDUCED MOTION
-================================= */
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -578,7 +429,6 @@ body {
 }
 
 </style>
-
 </head>
 
 <body>
@@ -589,8 +439,6 @@ body {
 
 <section class="invitation" id="invitation">
 
-    <!-- INVITATION IMAGE -->
-
     <img
         id="invitationImage"
         src="Royal Rose Palace Wedding Invitation main.png"
@@ -599,27 +447,18 @@ body {
     >
 
     <div class="image-error" id="imageError">
-
         The invitation image could not be loaded.
-
         <br>
-
         Please check the PNG filename in your GitHub repository.
-
     </div>
 
-
-    <!-- =================================
-         ROYAL WEDDING WELCOME
-    ================================== -->
+    <!-- ROYAL WELCOME -->
 
     <section class="royal-welcome">
 
         <div class="welcome-content">
 
-            <div class="welcome-symbol">
-                ❋
-            </div>
+            <div class="welcome-symbol">❋</div>
 
             <p class="welcome-subtitle">
                 WITH THE BLESSINGS OF OUR ELDERS
@@ -632,11 +471,9 @@ body {
             <div class="gold-divider"></div>
 
             <p class="welcome-description">
-
                 The Mishra & Dwivedi families
                 warmly invite you to celebrate
                 the beautiful union of
-
             </p>
 
             <h2 class="couple-names">
@@ -646,17 +483,14 @@ body {
             <div class="gold-divider"></div>
 
             <p class="welcome-description">
-
                 Two families, one celebration,
                 and a lifetime of beautiful memories.
 
                 Your presence and blessings will
                 make this occasion truly special.
-
             </p>
 
-
-            <!-- WEDDING COUNTDOWN -->
+            <!-- COUNTDOWN -->
 
             <h2 class="countdown-heading">
                 Counting Down to Forever
@@ -686,32 +520,23 @@ body {
 
             </div>
 
-
             <!-- WEDDING DETAILS -->
 
             <div class="wedding-details">
 
                 <h3>Save the Date</h3>
 
-                <p>
-                    Thursday, 28 January 2027
-                </p>
+                <p>Thursday, 28 January 2027</p>
 
-                <p>
-                    Function Begins: 5:00 PM
-                </p>
+                <p>Function Begins: 5:00 PM</p>
 
                 <br>
 
                 <h3>Wedding Venue</h3>
 
-                <p>
-                    Sadashiv Banquet Hall
-                </p>
+                <p>Sadashiv Banquet Hall</p>
 
-                <p>
-                    Shivrajpur, Kanpur
-                </p>
+                <p>Shivrajpur, Kanpur</p>
 
             </div>
 
@@ -722,37 +547,24 @@ body {
 </section>
 
 
-<!-- =================================
-     FLOWER SHOWER
-================================= -->
+<!-- FLOWER SHOWER -->
 
 <div id="flowers"></div>
 
 
 <!-- =================================
-     PALACE GATES
+     PALACE GATEWAY
 ================================= -->
 
 <div class="palace" id="palace">
 
     <div class="doors" id="doors">
 
-        <div class="door left-door">
+        <div class="door left-door"></div>
 
-            <div class="door-pattern"></div>
-            <div class="handle"></div>
-
-        </div>
-
-        <div class="door right-door">
-
-            <div class="door-pattern"></div>
-            <div class="handle"></div>
-
-        </div>
+        <div class="door right-door"></div>
 
     </div>
-
 
     <button
         class="open-button"
@@ -783,18 +595,13 @@ function openInvitation() {
     opened = true;
 
     const doors = document.getElementById("doors");
-
     const button = document.getElementById("openButton");
-
     const palace = document.getElementById("palace");
-
     const invitation = document.getElementById("invitation");
-
 
     button.classList.add("hide");
 
     doors.classList.add("open");
-
 
     /* SHOW INVITATION AFTER GATES OPEN */
 
@@ -806,7 +613,7 @@ function openInvitation() {
 
         startFlowerShower();
 
-    }, 2500);
+    }, 3000);
 
 }
 
@@ -850,9 +657,7 @@ function startFlowerShower() {
         container.appendChild(flower);
 
         setTimeout(function() {
-
             flower.remove();
-
         }, duration * 1000);
 
     }, 350);
@@ -887,21 +692,16 @@ function updateCountdown() {
 
     const difference = weddingDate - now;
 
-
     if (difference <= 0) {
 
         document.getElementById("days").textContent = "00";
-
         document.getElementById("hours").textContent = "00";
-
         document.getElementById("minutes").textContent = "00";
-
         document.getElementById("seconds").textContent = "00";
 
         return;
 
     }
-
 
     const days = Math.floor(
         difference / (1000 * 60 * 60 * 24)
@@ -919,19 +719,12 @@ function updateCountdown() {
         (difference / 1000) % 60
     );
 
-
     document.getElementById("days").textContent = days;
-
     document.getElementById("hours").textContent = hours;
-
     document.getElementById("minutes").textContent = minutes;
-
     document.getElementById("seconds").textContent = seconds;
 
 }
-
-
-/* START COUNTDOWN */
 
 updateCountdown();
 
@@ -940,6 +733,4 @@ setInterval(updateCountdown, 1000);
 </script>
 
 </body>
-
 </html>
-```
