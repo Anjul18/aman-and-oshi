@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,10 +11,6 @@
 <meta name="description" content="You are cordially invited to celebrate the wedding of Aman and Oshi on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
 
 <style>
-
-/* =================================
-   GENERAL
-================================= */
 
 * {
     margin: 0;
@@ -31,9 +28,7 @@ body {
     overflow-x: hidden;
 }
 
-/* =================================
-   PALACE OPENING SCREEN
-================================= */
+/* PALACE OPENING */
 
 .palace {
     position: fixed;
@@ -54,15 +49,10 @@ body {
     width: 50%;
     height: 100%;
     position: relative;
-
-    background-image:
-        url("Golden%20Palace%20Wedding%20Gateway.png");
-
+    background-image: url("Golden%20Palace%20Wedding%20Gateway.png");
     background-repeat: no-repeat;
     background-size: 200% 100%;
-
-    transition:
-        transform 3s cubic-bezier(.75, 0, .25, 1);
+    transition: transform 3s cubic-bezier(.75, 0, .25, 1);
 }
 
 .left-door {
@@ -81,8 +71,6 @@ body {
     transform: translateX(100%);
 }
 
-/* GOLDEN FRAME */
-
 .palace::after {
     content: "";
     position: absolute;
@@ -94,36 +82,22 @@ body {
     pointer-events: none;
 }
 
-/* OPEN BUTTON */
-
 .open-button {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     z-index: 20;
-
     padding: 18px 35px;
-
-    background: linear-gradient(
-        135deg,
-        #ffe2a0,
-        #c58a38
-    );
-
+    background: linear-gradient(135deg, #ffe2a0, #c58a38);
     border: 2px solid #fff0c0;
     color: #64152b;
-
     font-family: Georgia, serif;
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 2px;
-
     cursor: pointer;
-
     box-shadow: 0 0 30px #e5b75e;
-
     transition: opacity .5s, transform .3s;
 }
 
@@ -136,24 +110,18 @@ body {
     pointer-events: none;
 }
 
-/* =================================
-   MAIN INVITATION
-================================= */
+/* MAIN INVITATION */
 
 .invitation {
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     padding: 15px;
-
     opacity: 0;
     visibility: hidden;
-
     transition: opacity 2s ease;
 }
 
@@ -178,25 +146,16 @@ body {
     line-height: 1.8;
 }
 
-/* =================================
-   ROYAL WELCOME
-================================= */
+/* ROYAL WELCOME */
 
 .royal-welcome {
     position: relative;
     width: 100%;
     min-height: 100vh;
-
     padding: 100px 20px;
     text-align: center;
     overflow: hidden;
-
-    background: radial-gradient(
-        circle at center,
-        #791d35,
-        #300710 85%
-    );
-
+    background: radial-gradient(circle at center, #791d35, #300710 85%);
     color: #ffe6b0;
 }
 
@@ -204,11 +163,9 @@ body {
     content: "";
     position: absolute;
     inset: 25px;
-
     border: 2px solid #d6ad62;
     outline: 1px solid #d6ad62;
     outline-offset: 7px;
-
     pointer-events: none;
 }
 
@@ -260,9 +217,7 @@ body {
     margin: 35px auto;
 }
 
-/* =================================
-   COUNTDOWN
-================================= */
+/* COUNTDOWN */
 
 .countdown-heading {
     font-size: 28px;
@@ -281,9 +236,7 @@ body {
 .countdown-box {
     min-width: 105px;
     padding: 22px 15px;
-
     background: rgba(255, 224, 160, 0.08);
-
     border: 1px solid #d6ad62;
     border-radius: 8px;
 }
@@ -301,9 +254,7 @@ body {
     color: #e7c17a;
 }
 
-/* =================================
-   WEDDING DETAILS
-================================= */
+/* WEDDING DETAILS */
 
 .wedding-details {
     margin-top: 65px;
@@ -322,17 +273,13 @@ body {
     font-size: 18px;
 }
 
-/* =================================
-   INTERACTIVE FLOWER SHOWER
-================================= */
+/* FLOWER CONTAINER */
 
 #flowers {
     position: fixed;
     inset: 0;
-
     overflow: hidden;
     pointer-events: none;
-
     z-index: 200;
 }
 
@@ -342,84 +289,101 @@ body {
     position: fixed;
     bottom: 25px;
     right: 25px;
-
     z-index: 300;
-
     display: none;
-
     padding: 15px 23px;
-
-    background: linear-gradient(
-        135deg,
-        #ffe2a0,
-        #d98ba8,
-        #c58a38
-    );
-
+    background: linear-gradient(135deg, #ffe2a0, #d98ba8, #c58a38);
     color: #64152b;
-
     border: 2px solid #ffe2a0;
     border-radius: 35px;
-
     font-family: Georgia, serif;
     font-size: 15px;
     font-weight: bold;
-
     cursor: pointer;
-
-    box-shadow:
-        0 5px 20px rgba(0,0,0,.4),
-        0 0 15px rgba(255,210,140,.3);
-
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
     transition: transform .3s, box-shadow .3s;
 }
 
 #flowerButton:hover {
     transform: scale(1.08);
-
-    box-shadow:
-        0 5px 25px rgba(0,0,0,.5),
-        0 0 25px #e9c477;
+    box-shadow: 0 5px 25px rgba(0,0,0,.5), 0 0 25px #e9c477;
 }
 
 #flowerButton.visible {
     display: block;
 }
 
-/* =================================
-   3D FLOWER DESIGN
-================================= */
+/* MUSIC BUTTON */
+
+#musicButton {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 300;
+    display: none;
+    padding: 15px 23px;
+    background: linear-gradient(135deg, #ffe2a0, #c58a38);
+    color: #64152b;
+    border: 2px solid #ffe2a0;
+    border-radius: 35px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+
+#musicButton.visible {
+    display: block;
+}
+
+/* YOUTUBE PLAYER */
+
+#youtubePlayerContainer {
+    position: fixed;
+    bottom: 85px;
+    left: 20px;
+    width: 200px;
+    height: 113px;
+    z-index: 250;
+    display: none;
+    overflow: hidden;
+    border: 2px solid #d6ad62;
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 5px 20px rgba(0,0,0,.5);
+}
+
+#youtubePlayerContainer.visible {
+    display: block;
+}
+
+#youtubePlayer {
+    width: 100%;
+    height: 100%;
+}
+
+/* FLOWER DESIGN */
 
 .flower {
     position: absolute;
     top: -70px;
-
     width: 40px;
     height: 40px;
-
     pointer-events: none;
-
     animation: falling linear forwards;
-
-    filter:
-        drop-shadow(3px 5px 5px rgba(0,0,0,.35));
-
+    filter: drop-shadow(3px 5px 5px rgba(0,0,0,.35));
     will-change: transform;
 }
 
 .flower-petal {
     position: absolute;
-
     width: 19px;
     height: 25px;
-
     left: 10px;
     top: 1px;
-
     border-radius: 70% 70% 45% 45%;
-
     transform-origin: 50% 100%;
-
     box-shadow:
         inset 2px 2px 4px rgba(255,255,255,.45),
         inset -3px -3px 5px rgba(0,0,0,.2);
@@ -427,36 +391,19 @@ body {
 
 .flower-center {
     position: absolute;
-
     width: 12px;
     height: 12px;
-
     top: 15px;
     left: 14px;
-
     border-radius: 50%;
-
-    background: radial-gradient(
-        circle at 35% 30%,
-        #fff8c5,
-        #f2b72c 60%,
-        #a96b10
-    );
-
-    box-shadow:
-        0 2px 5px rgba(0,0,0,.4),
-        inset 1px 1px 3px white;
+    background: radial-gradient(circle at 35% 30%, #fff8c5, #f2b72c 60%, #a96b10);
+    box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 1px 1px 3px white;
 }
-
-/* FLOWER FALLING ANIMATION */
 
 @keyframes falling {
 
     0% {
-        transform:
-            translate3d(0, -60px, 0)
-            rotate(0deg);
-
+        transform: translate3d(0, -60px, 0) rotate(0deg);
         opacity: 0;
     }
 
@@ -465,24 +412,17 @@ body {
     }
 
     50% {
-        transform:
-            translate3d(35px, 50vh, 0)
-            rotate(300deg);
+        transform: translate3d(35px, 50vh, 0) rotate(300deg);
     }
 
     100% {
-        transform:
-            translate3d(-25px, 110vh, 0)
-            rotate(720deg);
-
+        transform: translate3d(-25px, 110vh, 0) rotate(720deg);
         opacity: 0;
     }
 
 }
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
@@ -537,16 +477,25 @@ body {
     #flowerButton {
         bottom: 15px;
         right: 15px;
+        font-size: 11px;
+        padding: 12px 15px;
+    }
 
-        font-size: 12px;
-        padding: 12px 17px;
+    #musicButton {
+        bottom: 15px;
+        left: 15px;
+        font-size: 11px;
+        padding: 12px 15px;
+    }
+
+    #youtubePlayerContainer {
+        bottom: 65px;
+        left: 10px;
+        width: 180px;
+        height: 102px;
     }
 
 }
-
-/* =================================
-   REDUCED MOTION
-================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -564,9 +513,7 @@ body {
 
 <body>
 
-<!-- =================================
-     MAIN INVITATION
-================================= -->
+<!-- MAIN INVITATION -->
 
 <section class="invitation" id="invitation">
 
@@ -582,8 +529,6 @@ body {
         <br>
         Please check the PNG filename in your GitHub repository.
     </div>
-
-    <!-- ROYAL WELCOME -->
 
     <section class="royal-welcome">
 
@@ -621,8 +566,6 @@ body {
                 make this occasion truly special.
             </p>
 
-            <!-- COUNTDOWN -->
-
             <h2 class="countdown-heading">
                 Counting Down to Forever
             </h2>
@@ -651,8 +594,6 @@ body {
 
             </div>
 
-            <!-- WEDDING DETAILS -->
-
             <div class="wedding-details">
 
                 <h3>Save the Date</h3>
@@ -677,11 +618,9 @@ body {
 
 </section>
 
-
-<!-- FLOWER CONTAINER -->
+<!-- FLOWERS -->
 
 <div id="flowers"></div>
-
 
 <!-- FLOWER BUTTON -->
 
@@ -694,10 +633,26 @@ body {
 
 </button>
 
+<!-- MUSIC BUTTON -->
 
-<!-- =================================
-     PALACE GATEWAY
-================================= -->
+<button
+    id="musicButton"
+    onclick="toggleMusic()"
+    aria-label="Play or pause wedding music">
+
+    ▶ PLAY MUSIC
+
+</button>
+
+<!-- VISIBLE YOUTUBE PLAYER -->
+
+<div id="youtubePlayerContainer">
+
+    <div id="youtubePlayer"></div>
+
+</div>
+
+<!-- PALACE GATEWAY -->
 
 <div class="palace" id="palace">
 
@@ -721,8 +676,127 @@ body {
 
 </div>
 
-
 <script>
+
+/* =================================
+   YOUTUBE MUSIC PLAYER
+================================= */
+
+let youtubePlayer = null;
+let playerReady = false;
+let musicShouldPlay = false;
+let musicPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+
+    youtubePlayer = new YT.Player("youtubePlayer", {
+
+        videoId: "x9l2VRJ5-3k",
+
+        playerVars: {
+            autoplay: 0,
+            controls: 1,
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+
+            onReady: function() {
+
+                playerReady = true;
+
+                if (musicShouldPlay) {
+                    playMusic();
+                }
+
+            },
+
+            onStateChange: function(event) {
+
+                const button = document.getElementById("musicButton");
+
+                if (event.data === YT.PlayerState.PLAYING) {
+
+                    musicPlaying = true;
+                    button.textContent = "⏸ PAUSE MUSIC";
+
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+
+                    musicPlaying = false;
+                    button.textContent = "▶ PLAY MUSIC";
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* LOAD OFFICIAL YOUTUBE API */
+
+const youtubeScript = document.createElement("script");
+
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(youtubeScript);
+
+
+/* PLAY MUSIC */
+
+function playMusic() {
+
+    musicShouldPlay = true;
+
+    if (!playerReady || !youtubePlayer) {
+        return;
+    }
+
+    youtubePlayer.playVideo();
+
+}
+
+
+/* PAUSE MUSIC */
+
+function pauseMusic() {
+
+    musicShouldPlay = false;
+
+    if (!playerReady || !youtubePlayer) {
+        return;
+    }
+
+    youtubePlayer.pauseVideo();
+
+}
+
+
+/* MUSIC BUTTON */
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        pauseMusic();
+
+    } else {
+
+        playMusic();
+
+    }
+
+}
+
 
 /* =================================
    OPEN INVITATION
@@ -746,11 +820,19 @@ function openInvitation() {
 
     const flowerButton = document.getElementById("flowerButton");
 
+    const musicButton = document.getElementById("musicButton");
+
+    const youtubeContainer = document.getElementById("youtubePlayerContainer");
+
     button.classList.add("hide");
 
     doors.classList.add("open");
 
-    /* SHOW INVITATION AFTER GATES OPEN */
+    /* START MUSIC AFTER USER INTERACTION */
+
+    musicShouldPlay = true;
+
+    playMusic();
 
     setTimeout(function() {
 
@@ -759,6 +841,10 @@ function openInvitation() {
         invitation.classList.add("show");
 
         flowerButton.classList.add("visible");
+
+        musicButton.classList.add("visible");
+
+        youtubeContainer.classList.add("visible");
 
     }, 3000);
 
@@ -836,8 +922,6 @@ function startFlowerShower() {
             Math.floor(Math.random() * colors.length)
         ];
 
-        /* CREATE FIVE PETALS */
-
         for (let i = 0; i < 5; i++) {
 
             const petal = document.createElement("span");
@@ -853,14 +937,11 @@ function startFlowerShower() {
                 )
             `;
 
-            petal.style.transform =
-                `rotate(${i * 72}deg)`;
+            petal.style.transform = `rotate(${i * 72}deg)`;
 
             flower.appendChild(petal);
 
         }
-
-        /* FLOWER CENTRE */
 
         const center = document.createElement("span");
 
@@ -868,19 +949,11 @@ function startFlowerShower() {
 
         flower.appendChild(center);
 
-        /* RANDOM POSITION */
-
-        flower.style.left =
-            Math.random() * 100 + "vw";
-
-        /* RANDOM FALLING SPEED */
+        flower.style.left = Math.random() * 100 + "vw";
 
         const duration = 5 + Math.random() * 4;
 
-        flower.style.animationDuration =
-            duration + "s";
-
-        /* RANDOM SIZE */
+        flower.style.animationDuration = duration + "s";
 
         const size = 25 + Math.random() * 25;
 
@@ -889,8 +962,6 @@ function startFlowerShower() {
         flower.style.height = size + "px";
 
         container.appendChild(flower);
-
-        /* REMOVE FLOWER AFTER ANIMATION */
 
         setTimeout(function() {
 
@@ -970,9 +1041,6 @@ function updateCountdown() {
 
 }
 
-
-/* START COUNTDOWN */
-
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
@@ -981,3 +1049,4 @@ setInterval(updateCountdown, 1000);
 
 </body>
 </html>
+```
