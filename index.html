@@ -56,6 +56,7 @@ button:disabled {
     cursor: default;
 }
 
+
 /* ==============================
    ENVELOPE
 ============================== */
@@ -141,8 +142,9 @@ button:disabled {
     margin-bottom: 20px;
 }
 
+
 /* ==============================
-   PALACE GATES
+   LARGE PALACE GATE
 ============================== */
 
 #palace {
@@ -155,10 +157,10 @@ button:disabled {
     align-items: center;
     justify-content: center;
 
+    overflow: hidden;
+
     background:
-        linear-gradient(#1c091255, #1c091288),
-        url("Golden Palace Wedding Gateway.png") center/cover no-repeat,
-        #270c19;
+        radial-gradient(circle, #50243b, #180b13);
 
     transition: opacity 1s, visibility 1s;
 }
@@ -169,7 +171,64 @@ button:disabled {
     pointer-events: none;
 }
 
+/* Large palace gate image */
+
+.big-gate {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+/* Both halves of the original large gate */
+
+.gate-half {
+    width: 50%;
+    height: 100%;
+
+    background-image: url("Golden Palace Wedding Gateway.png");
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+
+    transition:
+        transform 3s cubic-bezier(.7, 0, .2, 1);
+
+    will-change: transform;
+}
+
+.gate-left {
+    background-position: left center;
+}
+
+.gate-right {
+    background-position: right center;
+}
+
+/* Open the large gate outward */
+
+.big-gate.open .gate-left {
+    transform: translateX(-100%);
+}
+
+.big-gate.open .gate-right {
+    transform: translateX(100%);
+}
+
+/* Text and button remain visible above the gate */
+
 .palace-title {
+    position: relative;
+    z-index: 5;
+
     color: var(--gold);
     text-align: center;
 
@@ -180,93 +239,13 @@ button:disabled {
     text-shadow: 0 0 20px #e8bd67;
 }
 
-#doors {
-    width: min(450px, 90vw);
-    height: min(480px, 58vh);
-    min-height: 300px;
-
-    display: flex;
-    overflow: hidden;
-
-    border: 5px solid var(--gold);
-    border-radius: 180px 180px 0 0;
-
-    box-shadow: 0 0 40px #e5b75b88;
-
-    background: #210b14 url("Golden Palace Wedding Gateway.png") center/cover;
-}
-
-.door {
-    width: 50%;
-    height: 100%;
-
-    position: relative;
-
-    border: 3px solid #d5a84e;
-
-    background:
-        linear-gradient(90deg, #50172a, #a44346, #50172a);
-
-    transition: transform 3s cubic-bezier(.7, 0, .2, 1);
-}
-
-.door::before {
-    content: "✦";
-
-    position: absolute;
-    top: 25%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    font-size: 65px;
-    color: var(--gold);
-}
-
-.door::after {
-    content: "❀";
-
-    position: absolute;
-    top: 48%;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    font-size: 70px;
-    color: var(--gold);
-}
-
-.handle {
-    position: absolute;
-    top: 65%;
-
-    width: 16px;
-    height: 16px;
-
-    border-radius: 50%;
-
-    background: var(--gold);
-}
-
-.left-door .handle {
-    right: 10px;
-}
-
-.right-door .handle {
-    left: 10px;
-}
-
-#doors.open .left-door {
-    transform: translateX(-100%);
-}
-
-#doors.open .right-door {
-    transform: translateX(100%);
-}
-
 #openButton {
+    position: relative;
+    z-index: 5;
+
     margin-top: 25px;
 }
+
 
 /* ==============================
    ROYAL ENTRANCE
@@ -329,6 +308,7 @@ button:disabled {
     right: -40%;
 }
 
+
 /* DANCERS */
 
 #royalEntrance.dancers .dancer-left {
@@ -370,6 +350,7 @@ button:disabled {
         transform: rotate(0);
     }
 }
+
 
 /* BRIDE AND GROOM */
 
@@ -415,6 +396,7 @@ button:disabled {
 
     text-shadow: 0 0 20px #e8bd67;
 }
+
 
 /* ==============================
    INVITATION
@@ -473,6 +455,7 @@ button:disabled {
     line-height: 1.8;
 }
 
+
 /* ==============================
    COUNTDOWN
 ============================== */
@@ -513,6 +496,7 @@ button:disabled {
     font-size: 13px;
 }
 
+
 /* ==============================
    LOCATION
 ============================== */
@@ -539,6 +523,7 @@ button:disabled {
 
     text-decoration: none;
 }
+
 
 /* ==============================
    FLOWERS
@@ -567,6 +552,7 @@ button:disabled {
         opacity: 0;
     }
 }
+
 
 /* ==============================
    RESPONSIVE DESIGN
@@ -607,7 +593,9 @@ button:disabled {
 </style>
 </head>
 
+
 <body>
+
 
 <!-- ==============================
      ENVELOPE
@@ -635,26 +623,22 @@ button:disabled {
 
 
 <!-- ==============================
-     PALACE GATES
+     LARGE PALACE GATE
 ============================== -->
 
 <section id="palace" class="hide">
 
+    <div class="big-gate" id="bigGate">
+
+        <div class="gate-half gate-left"></div>
+
+        <div class="gate-half gate-right"></div>
+
+    </div>
+
     <h1 class="palace-title">
         Welcome to Our Royal Wedding
     </h1>
-
-    <div id="doors">
-
-        <div class="door left-door">
-            <div class="handle"></div>
-        </div>
-
-        <div class="door right-door">
-            <div class="handle"></div>
-        </div>
-
-    </div>
 
     <button id="openButton" type="button">
         Enter the Celebration ✨
@@ -802,7 +786,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const envelopeButton = document.getElementById("envelopeButton");
 
     const palace = document.getElementById("palace");
-    const doors = document.getElementById("doors");
+    const bigGate = document.getElementById("bigGate");
     const openButton = document.getElementById("openButton");
 
     const royalEntrance = document.getElementById("royalEntrance");
@@ -838,7 +822,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ==============================
-       OPEN PALACE GATES
+       OPEN LARGE PALACE GATE
     ============================== */
 
     openButton.addEventListener("click", function () {
@@ -847,14 +831,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         gatesOpened = true;
 
-        doors.classList.add("open");
+        bigGate.classList.add("open");
 
         openButton.disabled = true;
 
         openButton.textContent = "Welcome!";
 
+
         /*
-           Wait for the gates to open.
+           Wait until the large gate finishes opening.
         */
 
         setTimeout(function () {
@@ -862,6 +847,7 @@ document.addEventListener("DOMContentLoaded", function () {
             palace.classList.add("hide");
 
             royalEntrance.classList.add("active");
+
 
             /*
                DANCERS ENTER
@@ -873,14 +859,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 royalEntrance.classList.remove("dancers");
 
+
                 /*
                    Hide dancers after their performance.
                 */
 
                 document.querySelectorAll(".dancer-left, .dancer-right")
                     .forEach(function (dancer) {
+
                         dancer.style.visibility = "hidden";
+
                     });
+
 
                 /*
                    BRIDE AND GROOM ENTER
@@ -889,6 +879,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 royalEntrance.classList.add("couple");
 
                 setTimeout(function () {
+
 
                     /*
                        Reveal the invitation.
