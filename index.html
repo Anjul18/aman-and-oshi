@@ -1,7 +1,6 @@
 \<!DOCTYPE html>
 
 \<html lang="en">
-
 \<head>
 \<meta charset="UTF-8">
 \<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,1391 +10,352 @@
 \<meta name="description" content="You are cordially invited to celebrate the wedding of Aman and Oshi on 28 January 2027 at Sadashiv Banquet Hall, Shivrajpur, Kanpur.">
 
 \<style>
-
 \* {
 &#x20;   margin: 0;
 &#x20;   padding: 0;
 &#x20;   box-sizing: border-box;
 }
 
-html {
-&#x20;   scroll-behavior: smooth;
-}
-
 body {
-&#x20;   background: #300710;
 &#x20;   font-family: Georgia, serif;
+&#x20;   background: #180b13;
+&#x20;   color: #fff;
 &#x20;   overflow-x: hidden;
 }
 
-/\* =================================
-&#x20;  ROYAL DIGITAL ENVELOPE
-\================================= \*/
+/\* ENVELOPE SCREEN \*/
+\#envelopeScreen {
+&#x20;   position: fixed;
+&#x20;   inset: 0;
+&#x20;   z-index: 1000;
+&#x20;   display: flex;
+&#x20;   justify-content: center;
+&#x20;   align-items: center;
+&#x20;   background: radial-gradient(circle, #69243d, #160711);
+&#x20;   transition: opacity 1.2s ease, visibility 1.2s ease;
+}
 
-.envelope-screen {
+\#envelopeScreen.hide {
+&#x20;   opacity: 0;
+&#x20;   visibility: hidden;
+&#x20;   pointer-events: none;
+}
+
+.envelope {
+&#x20;   width: min(340px, 85vw);
+&#x20;   height: 230px;
+&#x20;   position: relative;
+&#x20;   background: #a52e4e;
+&#x20;   border: 3px solid #e5bd69;
+&#x20;   box-shadow: 0 0 40px #e8b95c66;
+&#x20;   display: flex;
+&#x20;   justify-content: center;
+&#x20;   align-items: center;
+&#x20;   text-align: center;
+}
+
+.envelope::before {
+&#x20;   content: "";
+&#x20;   position: absolute;
+&#x20;   top: 0;
+&#x20;   left: 0;
+&#x20;   width: 0;
+&#x20;   height: 0;
+&#x20;   border-left: 167px solid transparent;
+&#x20;   border-right: 167px solid transparent;
+&#x20;   border-top: 125px solid #d34c65;
+&#x20;   transform-origin: top;
+&#x20;   transition: transform 0.8s ease;
+&#x20;   z-index: 2;
+}
+
+.envelope.opening::before {
+&#x20;   transform: rotateX(180deg);
+}
+
+.envelope-content {
+&#x20;   position: relative;
+&#x20;   z-index: 3;
+&#x20;   padding: 20px;
+}
+
+.envelope-content h1 {
+&#x20;   color: #ffe6a2;
+&#x20;   font-size: 27px;
+&#x20;   margin-bottom: 12px;
+}
+
+.envelope-content p {
+&#x20;   color: #fff0d0;
+&#x20;   margin-bottom: 20px;
+}
+
+button {
+&#x20;   cursor: pointer;
+&#x20;   border: 2px solid #eac56f;
+&#x20;   background: linear-gradient(135deg, #f2d58b, #bd8437);
+&#x20;   color: #421526;
+&#x20;   padding: 13px 28px;
+&#x20;   font-size: 16px;
+&#x20;   font-weight: bold;
+&#x20;   font-family: Georgia, serif;
+&#x20;   border-radius: 30px;
+&#x20;   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button\:hover {
+&#x20;   transform: scale(1.06);
+&#x20;   box-shadow: 0 0 20px #f8d98c99;
+}
+
+/\* PALACE GATE SCREEN \*/
+\#palace {
 &#x20;   position: fixed;
 &#x20;   inset: 0;
 &#x20;   z-index: 500;
 &#x20;   display: flex;
 &#x20;   justify-content: center;
 &#x20;   align-items: center;
-&#x20;   padding: 20px;
-&#x20;   background: radial-gradient(circle at center, #791d35, #300710 75%);
+&#x20;   flex-direction: column;
+&#x20;   background:
+&#x20;       radial-gradient(circle, #713149, #1a0912);
 &#x20;   transition: opacity 1s ease, visibility 1s ease;
 }
 
-.envelope-screen.hide {
+\#palace.hide {
 &#x20;   opacity: 0;
 &#x20;   visibility: hidden;
 &#x20;   pointer-events: none;
 }
 
-.envelope-content {
-&#x20;   width: 100%;
-&#x20;   max-width: 500px;
+.palace-title {
+&#x20;   color: #f5d58d;
+&#x20;   font-size: clamp(25px, 5vw, 42px);
 &#x20;   text-align: center;
-&#x20;   color: #ffe2a0;
+&#x20;   margin-bottom: 30px;
+&#x20;   padding: 0 15px;
+&#x20;   text-shadow: 0 0 15px #f5c66a;
 }
 
-.envelope-subtitle {
-&#x20;   font-size: 12px;
-&#x20;   letter-spacing: 5px;
-&#x20;   color: #e9c477;
-&#x20;   margin-bottom: 22px;
-}
-
-.envelope-heading {
-&#x20;   font-size: clamp(30px, 6vw, 48px);
-&#x20;   font-weight: normal;
-&#x20;   margin-bottom: 12px;
-&#x20;   color: #ffe6b0;
-}
-
-.envelope-description {
-&#x20;   font-size: 16px;
-&#x20;   color: #f8e4ce;
-&#x20;   margin-bottom: 45px;
-&#x20;   line-height: 1.8;
-}
-
-.envelope {
-&#x20;   position: relative;
-&#x20;   width: 280px;
-&#x20;   height: 185px;
-&#x20;   margin: 0 auto 40px;
-&#x20;   background: linear-gradient(145deg, #a52d4c, #64152b);
-&#x20;   border: 2px solid #e9c477;
-&#x20;   border-radius: 5px;
-&#x20;   box-shadow: 0 0 25px rgba(233,196,119,.35),
-&#x20;               0 20px 45px rgba(0,0,0,.4);
-&#x20;   perspective: 1000px;
-}
-
-.envelope::before {
-&#x20;   content: "";
-&#x20;   position: absolute;
-&#x20;   inset: 10px;
-&#x20;   border: 1px solid #e9c477;
-&#x20;   pointer-events: none;
-&#x20;   z-index: 2;
-}
-
-.envelope-flap {
-&#x20;   position: absolute;
-&#x20;   top: 0;
-&#x20;   left: 0;
-&#x20;   width: 100%;
-&#x20;   height: 100%;
-&#x20;   background: linear-gradient(145deg, #d64b65, #801c39);
-&#x20;   clip-path: polygon(0 0, 100% 0, 50% 65%);
-&#x20;   transform-origin: top center;
-&#x20;   transition: transform 1.2s ease;
-&#x20;   z-index: 5;
-}
-
-.envelope-bottom {
-&#x20;   position: absolute;
-&#x20;   inset: 0;
-&#x20;   background: linear-gradient(145deg, #9b2947, #571020);
-&#x20;   clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-&#x20;   z-index: 4;
-}
-
-.envelope-left {
-&#x20;   position: absolute;
-&#x20;   inset: 0;
-&#x20;   background: #7b1833;
-&#x20;   clip-path: polygon(0 0, 50% 50%, 0 100%);
-&#x20;   z-index: 3;
-}
-
-.envelope-right {
-&#x20;   position: absolute;
-&#x20;   inset: 0;
-&#x20;   background: #8c2040;
-&#x20;   clip-path: polygon(100% 0, 50% 50%, 100% 100%);
-&#x20;   z-index: 3;
-}
-
-.envelope-seal {
-&#x20;   position: absolute;
-&#x20;   top: 43%;
-&#x20;   left: 50%;
-&#x20;   transform: translate(-50%, -50%);
-&#x20;   width: 53px;
-&#x20;   height: 53px;
-&#x20;   border-radius: 50%;
-&#x20;   background: radial-gradient(circle at 35% 30%, #ffe9ad, #c58a38 75%);
-&#x20;   border: 2px solid #ffe8b0;
-&#x20;   color: #64152b;
+\#doors {
+&#x20;   width: min(420px, 88vw);
+&#x20;   height: min(480px, 58vh);
+&#x20;   min-height: 300px;
 &#x20;   display: flex;
-&#x20;   justify-content: center;
-&#x20;   align-items: center;
-&#x20;   font-size: 25px;
-&#x20;   box-shadow: 0 0 15px rgba(255,226,160,.6);
-&#x20;   z-index: 6;
-&#x20;   transition: opacity .4s ease;
-}
-
-.envelope-screen.opening .envelope-flap {
-&#x20;   transform: rotateX(180deg);
-}
-
-.envelope-screen.opening .envelope-seal {
-&#x20;   opacity: 0;
-}
-
-.envelope-button {
-&#x20;   padding: 16px 30px;
-&#x20;   background: linear-gradient(135deg, #ffe2a0, #c58a38);
-&#x20;   color: #64152b;
-&#x20;   border: 2px solid #fff0c0;
-&#x20;   border-radius: 35px;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-size: 14px;
-&#x20;   font-weight: bold;
-&#x20;   letter-spacing: 2px;
-&#x20;   cursor: pointer;
-&#x20;   box-shadow: 0 0 25px rgba(229,183,94,.5);
-&#x20;   transition: transform .3s, box-shadow .3s;
-}
-
-.envelope-button\:hover {
-&#x20;   transform: scale(1.06);
-&#x20;   box-shadow: 0 0 35px #e5b75e;
-}
-
-.envelope-screen.opening .envelope-button {
-&#x20;   opacity: 0;
-&#x20;   pointer-events: none;
-}
-
-.envelope-footer {
-&#x20;   margin-top: 35px;
-&#x20;   color: #d6ad62;
-&#x20;   font-size: 12px;
-&#x20;   letter-spacing: 2px;
-}
-
-/\* =================================
-&#x20;  PALACE OPENING
-\================================= \*/
-
-.palace {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   background: #25050e;
 &#x20;   overflow: hidden;
-&#x20;   z-index: 100;
-}
-
-.doors {
-&#x20;   position: absolute;
-&#x20;   inset: 0;
-&#x20;   display: flex;
-&#x20;   z-index: 10;
+&#x20;   border: 5px solid #d8ad59;
+&#x20;   border-radius: 150px 150px 0 0;
+&#x20;   box-shadow: 0 0 35px #e5b75b66;
+&#x20;   background: #3a1420;
 }
 
 .door {
 &#x20;   width: 50%;
 &#x20;   height: 100%;
 &#x20;   position: relative;
-&#x20;   background-image: url("Golden%20Palace%20Wedding%20Gateway.png");
-&#x20;   background-repeat: no-repeat;
-&#x20;   background-size: 200% 100%;
-&#x20;   transition: transform 3s cubic-bezier(.75, 0, .25, 1);
+&#x20;   background: linear-gradient(90deg, #50172a, #a44346, #50172a);
+&#x20;   border: 3px solid #d5a84e;
+&#x20;   transition: transform 2.5s ease;
 }
 
-.left-door {
-&#x20;   background-position: left center;
+.door::before {
+&#x20;   content: "✦";
+&#x20;   position: absolute;
+&#x20;   top: 25%;
+&#x20;   left: 50%;
+&#x20;   transform: translateX(-50%);
+&#x20;   font-size: 55px;
+&#x20;   color: #f6d78e;
 }
 
-.right-door {
-&#x20;   background-position: right center;
+.door::after {
+&#x20;   content: "❀";
+&#x20;   position: absolute;
+&#x20;   top: 48%;
+&#x20;   left: 50%;
+&#x20;   transform: translateX(-50%);
+&#x20;   font-size: 65px;
+&#x20;   color: #f6d78e;
 }
 
-.doors.open .left-door {
+.handle {
+&#x20;   position: absolute;
+&#x20;   top: 65%;
+&#x20;   width: 16px;
+&#x20;   height: 16px;
+&#x20;   background: #f6d78e;
+&#x20;   border-radius: 50%;
+}
+
+.left-door .handle {
+&#x20;   right: 10px;
+}
+
+.right-door .handle {
+&#x20;   left: 10px;
+}
+
+\#doors.open .left-door {
 &#x20;   transform: translateX(-100%);
 }
 
-.doors.open .right-door {
+\#doors.open .right-door {
 &#x20;   transform: translateX(100%);
 }
 
-.palace::after {
-&#x20;   content: "";
-&#x20;   position: absolute;
-&#x20;   inset: 12px;
-&#x20;   border: 2px solid #e9c477;
-&#x20;   outline: 1px solid #e9c477;
-&#x20;   outline-offset: 5px;
-&#x20;   z-index: 15;
-&#x20;   pointer-events: none;
+\#openButton {
+&#x20;   margin-top: 28px;
 }
 
-.open-button {
-&#x20;   position: absolute;
-&#x20;   top: 50%;
-&#x20;   left: 50%;
-&#x20;   transform: translate(-50%, -50%);
-&#x20;   z-index: 20;
-&#x20;   padding: 18px 35px;
-&#x20;   background: linear-gradient(135deg, #ffe2a0, #c58a38);
-&#x20;   border: 2px solid #fff0c0;
-&#x20;   color: #64152b;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-size: 16px;
-&#x20;   font-weight: bold;
-&#x20;   letter-spacing: 2px;
-&#x20;   cursor: pointer;
-&#x20;   box-shadow: 0 0 30px #e5b75e;
-&#x20;   transition: opacity .5s, transform .3s;
-}
-
-.open-button\:hover {
-&#x20;   transform: translate(-50%, -50%) scale(1.06);
-}
-
-.open-button.hide {
-&#x20;   opacity: 0;
-&#x20;   pointer-events: none;
-}
-
-/\* =================================
-&#x20;  ROYAL WEDDING ENTRANCE
-\================================= \*/
-
-.royal-entrance {
-&#x20;   position: fixed;
-&#x20;   inset: 0;
-&#x20;   z-index: 150;
-&#x20;   display: none;
-&#x20;   overflow: hidden;
-&#x20;   align-items: center;
-&#x20;   justify-content: center;
-
-&#x20;   background:
-&#x20;       radial-gradient(ellipse at center, #852d43 0%, #480d20 65%, #20040c 100%);
-}
-
-.royal-entrance.active {
-&#x20;   display: flex;
-}
-
-.royal-entrance::before {
-&#x20;   content: "";
-&#x20;   position: absolute;
-&#x20;   inset: 18px;
-&#x20;   border: 2px solid #d6ad62;
-&#x20;   outline: 1px solid #d6ad62;
-&#x20;   outline-offset: 6px;
-&#x20;   pointer-events: none;
-&#x20;   z-index: 10;
-}
-
-.entrance-title {
-&#x20;   position: absolute;
-&#x20;   top: 12%;
-&#x20;   width: 100%;
-&#x20;   text-align: center;
-&#x20;   color: #ffe2a0;
-&#x20;   font-size: clamp(25px, 4vw, 42px);
-&#x20;   letter-spacing: 5px;
-&#x20;   font-weight: normal;
-&#x20;   opacity: 0;
-&#x20;   z-index: 8;
-&#x20;   text-shadow: 0 0 20px #d6ad62;
-}
-
-.royal-entrance.active .entrance-title {
-&#x20;   animation: titleReveal 2s ease 7s forwards;
-}
-
-/\* CHARACTER IMAGES \*/
-
-.entrance-character {
-&#x20;   position: absolute;
-&#x20;   bottom: 0;
-&#x20;   height: min(75vh, 650px);
-&#x20;   width: auto;
-&#x20;   max-width: 43vw;
-&#x20;   max-height: 85vh;
-&#x20;   object-fit: contain;
-&#x20;   object-position: bottom;
-&#x20;   opacity: 0;
-&#x20;   pointer-events: none;
-}
-
-/\* DANCERS \*/
-
-.dancer-left {
-&#x20;   left: -25%;
-&#x20;   z-index: 2;
-}
-
-.dancer-right {
-&#x20;   right: -25%;
-&#x20;   z-index: 2;
-}
-
-/\* DANCER MOVEMENTS \*/
-
-.royal-entrance.active .dancer-left {
-&#x20;   animation: dancerLeft 4s ease forwards;
-}
-
-.royal-entrance.active .dancer-right {
-&#x20;   animation: dancerRight 4s ease forwards;
-}
-
-/\* GROOM \*/
-
-.groom-character {
-&#x20;   left: -35%;
-&#x20;   z-index: 4;
-}
-
-/\* BRIDE \*/
-
-.bride-character {
-&#x20;   right: -35%;
-&#x20;   z-index: 4;
-}
-
-/\* COUPLE ENTRANCE \*/
-
-.royal-entrance.active .groom-character {
-&#x20;   animation: groomEntrance 4s cubic-bezier(.2,.7,.3,1) 3.8s forwards;
-}
-
-.royal-entrance.active .bride-character {
-&#x20;   animation: brideEntrance 4s cubic-bezier(.2,.7,.3,1) 3.8s forwards;
-}
-
-/\* GOLDEN LIGHT \*/
-
-.entrance-glow {
-&#x20;   position: absolute;
-&#x20;   left: 50%;
-&#x20;   top: 48%;
-&#x20;   width: 30px;
-&#x20;   height: 30px;
-&#x20;   border-radius: 50%;
-&#x20;   background: #ffe2a0;
-&#x20;   box-shadow:
-&#x20;       0 0 50px 35px rgba(255,204,105,.5),
-&#x20;       0 0 120px 80px rgba(255,204,105,.2);
-&#x20;   opacity: 0;
-&#x20;   transform: translate(-50%, -50%);
-&#x20;   z-index: 3;
-&#x20;   pointer-events: none;
-}
-
-.royal-entrance.active .entrance-glow {
-&#x20;   animation: goldenGlow 3s ease 7.5s forwards;
-}
-
-/\* GOLDEN PARTICLES \*/
-
-.gold-particle {
-&#x20;   position: absolute;
-&#x20;   width: 5px;
-&#x20;   height: 5px;
-&#x20;   background: #ffe2a0;
-&#x20;   border-radius: 50%;
-&#x20;   box-shadow: 0 0 12px #ffe2a0;
-&#x20;   opacity: 0;
-&#x20;   pointer-events: none;
-&#x20;   z-index: 6;
-&#x20;   animation: particleFloat 3s ease-in-out infinite;
-}
-
-@keyframes particleFloat {
-&#x20;   0% {
-&#x20;       transform: translateY(30px) scale(.5);
-&#x20;       opacity: 0;
-&#x20;   }
-
-&#x20;   50% {
-&#x20;       opacity: 1;
-&#x20;       transform: translateY(-30px) scale(1.2);
-&#x20;   }
-
-&#x20;   100% {
-&#x20;       transform: translateY(-70px) scale(.3);
-&#x20;       opacity: 0;
-&#x20;   }
-}
-
-/\* DANCER ANIMATIONS \*/
-
-@keyframes dancerLeft {
-
-&#x20;   0% {
-&#x20;       opacity: 0;
-&#x20;       left: -25%;
-&#x20;       transform: rotate(-8deg);
-&#x20;   }
-
-&#x20;   25% {
-&#x20;       opacity: 1;
-&#x20;       left: 10%;
-&#x20;   }
-
-&#x20;   40% {
-&#x20;       transform: rotate(8deg);
-&#x20;   }
-
-&#x20;   55% {
-&#x20;       transform: rotate(-8deg);
-&#x20;   }
-
-&#x20;   70% {
-&#x20;       transform: rotate(8deg);
-&#x20;   }
-
-&#x20;   85% {
-&#x20;       opacity: 1;
-&#x20;   }
-
-&#x20;   100% {
-&#x20;       opacity: 0;
-&#x20;       left: 10%;
-&#x20;   }
-
-}
-
-@keyframes dancerRight {
-
-&#x20;   0% {
-&#x20;       opacity: 0;
-&#x20;       right: -25%;
-&#x20;       transform: rotate(8deg);
-&#x20;   }
-
-&#x20;   25% {
-&#x20;       opacity: 1;
-&#x20;       right: 10%;
-&#x20;   }
-
-&#x20;   40% {
-&#x20;       transform: rotate(-8deg);
-&#x20;   }
-
-&#x20;   55% {
-&#x20;       transform: rotate(8deg);
-&#x20;   }
-
-&#x20;   70% {
-&#x20;       transform: rotate(-8deg);
-&#x20;   }
-
-&#x20;   85% {
-&#x20;       opacity: 1;
-&#x20;   }
-
-&#x20;   100% {
-&#x20;       opacity: 0;
-&#x20;       right: 10%;
-&#x20;   }
-
-}
-
-/\* GROOM MOVEMENT \*/
-
-@keyframes groomEntrance {
-
-&#x20;   0% {
-&#x20;       opacity: 0;
-&#x20;       left: -35%;
-&#x20;   }
-
-&#x20;   25% {
-&#x20;       opacity: 1;
-&#x20;   }
-
-&#x20;   75%, 100% {
-&#x20;       left: calc(50% - 180px);
-&#x20;       opacity: 1;
-&#x20;   }
-
-}
-
-/\* BRIDE MOVEMENT \*/
-
-@keyframes brideEntrance {
-
-&#x20;   0% {
-&#x20;       opacity: 0;
-&#x20;       right: -35%;
-&#x20;   }
-
-&#x20;   25% {
-&#x20;       opacity: 1;
-&#x20;   }
-
-&#x20;   75%, 100% {
-&#x20;       right: calc(50% - 180px);
-&#x20;       opacity: 1;
-&#x20;   }
-
-}
-
-/\* GOLDEN GLOW ANIMATION \*/
-
-@keyframes goldenGlow {
-
-&#x20;   0% {
-&#x20;       opacity: 0;
-&#x20;       transform: translate(-50%, -50%) scale(.2);
-&#x20;   }
-
-&#x20;   50% {
-&#x20;       opacity: 1;
-&#x20;       transform: translate(-50%, -50%) scale(3);
-&#x20;   }
-
-&#x20;   100% {
-&#x20;       opacity: .6;
-&#x20;       transform: translate(-50%, -50%) scale(5);
-&#x20;   }
-
-}
-
-@keyframes titleReveal {
-
-&#x20;   from {
-&#x20;       opacity: 0;
-&#x20;       transform: translateY(20px);
-&#x20;   }
-
-&#x20;   to {
-&#x20;       opacity: 1;
-&#x20;       transform: translateY(0);
-&#x20;   }
-
-}
-
-/\* =================================
-&#x20;  MAIN INVITATION
-\================================= \*/
-
-.invitation {
-&#x20;   width: 100%;
+/\* INVITATION \*/
+\#invitation {
 &#x20;   min-height: 100vh;
-&#x20;   min-height: 100svh;
 &#x20;   display: flex;
-&#x20;   flex-direction: column;
+&#x20;   justify-content: center;
 &#x20;   align-items: center;
-&#x20;   padding: 15px;
+&#x20;   padding: 30px 15px;
 &#x20;   opacity: 0;
 &#x20;   visibility: hidden;
-&#x20;   transition: opacity 2s ease;
+&#x20;   transition: opacity 1.5s ease;
 }
 
-.invitation.show {
+\#invitation.show {
 &#x20;   opacity: 1;
 &#x20;   visibility: visible;
 }
 
-.invitation img {
+.invitation-content {
+&#x20;   max-width: 950px;
 &#x20;   width: 100%;
-&#x20;   max-width: 1600px;
+&#x20;   text-align: center;
+}
+
+.invitation-content img {
+&#x20;   width: 100%;
 &#x20;   height: auto;
 &#x20;   display: block;
-&#x20;   object-fit: contain;
+&#x20;   border: 4px solid #d9b56b;
+&#x20;   border-radius: 8px;
+&#x20;   box-shadow: 0 0 35px #e6bd6b55;
 }
 
 .image-error {
 &#x20;   display: none;
-&#x20;   color: #ffe2a0;
-&#x20;   text-align: center;
-&#x20;   padding: 40px 15px;
+&#x20;   color: #ffd98e;
+&#x20;   padding: 30px;
 &#x20;   line-height: 1.8;
 }
 
-/\* =================================
-&#x20;  ROYAL WELCOME
-\================================= \*/
-
-.royal-welcome {
-&#x20;   position: relative;
-&#x20;   width: 100%;
-&#x20;   min-height: 100vh;
-&#x20;   padding: 100px 20px;
-&#x20;   text-align: center;
-&#x20;   overflow: hidden;
-&#x20;   background: radial-gradient(circle at center, #791d35, #300710 85%);
-&#x20;   color: #ffe6b0;
-}
-
-.royal-welcome::before {
-&#x20;   content: "";
-&#x20;   position: absolute;
-&#x20;   inset: 25px;
-&#x20;   border: 2px solid #d6ad62;
-&#x20;   outline: 1px solid #d6ad62;
-&#x20;   outline-offset: 7px;
-&#x20;   pointer-events: none;
-}
-
-.welcome-content {
-&#x20;   position: relative;
-&#x20;   z-index: 2;
-&#x20;   max-width: 900px;
-&#x20;   margin: auto;
-}
-
-.welcome-symbol {
-&#x20;   font-size: 35px;
-&#x20;   color: #f5d28a;
-&#x20;   margin-bottom: 25px;
-}
-
-.welcome-subtitle {
-&#x20;   font-size: 14px;
-&#x20;   letter-spacing: 5px;
-&#x20;   color: #e7c17a;
-&#x20;   margin-bottom: 25px;
-}
-
-.welcome-title {
-&#x20;   font-size: clamp(38px, 7vw, 75px);
-&#x20;   color: #ffe5a8;
-&#x20;   margin-bottom: 25px;
-&#x20;   font-weight: normal;
-}
-
-.welcome-description {
-&#x20;   font-size: 19px;
-&#x20;   line-height: 2;
-&#x20;   color: #f8e4ce;
-&#x20;   margin: 20px auto;
-}
-
-.couple-names {
-&#x20;   font-size: clamp(35px, 6vw, 65px);
-&#x20;   color: #e9c477;
-&#x20;   margin: 35px 0;
-&#x20;   font-style: italic;
-}
-
-.gold-divider {
-&#x20;   width: 180px;
-&#x20;   height: 2px;
-&#x20;   background: #d6ad62;
-&#x20;   margin: 35px auto;
-}
-
-/\* =================================
-&#x20;  COUNTDOWN
-\================================= \*/
-
-.countdown-heading {
-&#x20;   font-size: 28px;
-&#x20;   color: #ffe2a0;
-&#x20;   margin: 55px 0 30px;
-&#x20;   font-weight: normal;
-}
-
-.countdown {
-&#x20;   display: flex;
-&#x20;   justify-content: center;
-&#x20;   flex-wrap: wrap;
-&#x20;   gap: 18px;
-}
-
-.countdown-box {
-&#x20;   min-width: 105px;
-&#x20;   padding: 22px 15px;
-&#x20;   background: rgba(255, 224, 160, 0.08);
-&#x20;   border: 1px solid #d6ad62;
-&#x20;   border-radius: 8px;
-}
-
-.countdown-box span {
-&#x20;   display: block;
-&#x20;   font-size: 38px;
-&#x20;   color: #ffe2a0;
-}
-
-.countdown-box small {
-&#x20;   display: block;
-&#x20;   margin-top: 8px;
-&#x20;   letter-spacing: 2px;
-&#x20;   color: #e7c17a;
-}
-
-/\* =================================
-&#x20;  WEDDING DETAILS
-\================================= \*/
-
-.wedding-details {
-&#x20;   margin-top: 65px;
-&#x20;   line-height: 2;
-}
-
-.wedding-details h3 {
-&#x20;   color: #e9c477;
-&#x20;   font-size: 27px;
-&#x20;   margin-bottom: 15px;
-&#x20;   font-weight: normal;
-}
-
-.wedding-details p {
-&#x20;   color: #f8e4ce;
-&#x20;   font-size: 18px;
-}
-
-/\* LOCATION BUTTON \*/
-
-.location-button {
-&#x20;   display: inline-block;
-&#x20;   margin-top: 25px;
-&#x20;   padding: 16px 30px;
-&#x20;   background: linear-gradient(135deg, #ffe2a0, #c58a38);
-&#x20;   color: #64152b;
-&#x20;   border: 2px solid #ffe2a0;
-&#x20;   border-radius: 35px;
-&#x20;   text-decoration: none;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-size: 15px;
-&#x20;   font-weight: bold;
-&#x20;   letter-spacing: 1px;
-&#x20;   box-shadow: 0 5px 20px rgba(0,0,0,.4);
-&#x20;   transition: transform .3s, box-shadow .3s;
-}
-
-.location-button\:hover {
-&#x20;   transform: scale(1.06);
-&#x20;   box-shadow: 0 0 25px #e9c477;
-}
-
-/\* =================================
-&#x20;  FLOWER CONTAINER
-\================================= \*/
-
+/\* FLOWERS \*/
 \#flowers {
 &#x20;   position: fixed;
 &#x20;   inset: 0;
-&#x20;   overflow: hidden;
 &#x20;   pointer-events: none;
-&#x20;   z-index: 200;
-}
-
-/\* FLOWER BUTTON \*/
-
-\#flowerButton {
-&#x20;   position: fixed;
-&#x20;   bottom: 25px;
-&#x20;   right: 25px;
-&#x20;   z-index: 300;
-&#x20;   display: none;
-&#x20;   padding: 15px 23px;
-&#x20;   background: linear-gradient(135deg, #ffe2a0, #d98ba8, #c58a38);
-&#x20;   color: #64152b;
-&#x20;   border: 2px solid #ffe2a0;
-&#x20;   border-radius: 35px;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-size: 15px;
-&#x20;   font-weight: bold;
-&#x20;   cursor: pointer;
-&#x20;   box-shadow: 0 5px 20px rgba(0,0,0,.4);
-&#x20;   transition: transform .3s, box-shadow .3s;
-}
-
-\#flowerButton\:hover {
-&#x20;   transform: scale(1.08);
-&#x20;   box-shadow: 0 5px 25px rgba(0,0,0,.5), 0 0 25px #e9c477;
-}
-
-\#flowerButton.visible {
-&#x20;   display: block;
-}
-
-/\* =================================
-&#x20;  MUSIC BUTTON
-\================================= \*/
-
-\#musicButton {
-&#x20;   position: fixed;
-&#x20;   bottom: 25px;
-&#x20;   left: 25px;
-&#x20;   z-index: 300;
-&#x20;   display: none;
-&#x20;   padding: 15px 23px;
-&#x20;   background: linear-gradient(135deg, #ffe2a0, #c58a38);
-&#x20;   color: #64152b;
-&#x20;   border: 2px solid #ffe2a0;
-&#x20;   border-radius: 35px;
-&#x20;   font-family: Georgia, serif;
-&#x20;   font-size: 14px;
-&#x20;   font-weight: bold;
-&#x20;   cursor: pointer;
-&#x20;   box-shadow: 0 5px 20px rgba(0,0,0,.4);
-}
-
-\#musicButton.visible {
-&#x20;   display: block;
-}
-
-/\* YOUTUBE PLAYER \*/
-
-\#youtubePlayerContainer {
-&#x20;   position: fixed;
-&#x20;   bottom: 85px;
-&#x20;   left: 20px;
-&#x20;   width: 200px;
-&#x20;   height: 113px;
-&#x20;   z-index: 250;
-&#x20;   display: none;
+&#x20;   z-index: 900;
 &#x20;   overflow: hidden;
-&#x20;   border: 2px solid #d6ad62;
-&#x20;   border-radius: 8px;
-&#x20;   background: #000;
-&#x20;   box-shadow: 0 5px 20px rgba(0,0,0,.5);
 }
-
-\#youtubePlayerContainer.visible {
-&#x20;   display: block;
-}
-
-\#youtubePlayer {
-&#x20;   width: 100%;
-&#x20;   height: 100%;
-}
-
-/\* =================================
-&#x20;  FLOWER DESIGN
-\================================= \*/
 
 .flower {
 &#x20;   position: absolute;
-&#x20;   top: -70px;
-&#x20;   width: 40px;
-&#x20;   height: 40px;
-&#x20;   pointer-events: none;
-&#x20;   animation: falling linear forwards;
-&#x20;   filter: drop-shadow(3px 5px 5px rgba(0,0,0,.35));
-&#x20;   will-change: transform;
+&#x20;   top: -40px;
+&#x20;   animation: fall linear forwards;
 }
 
-.flower-petal {
-&#x20;   position: absolute;
-&#x20;   width: 19px;
-&#x20;   height: 25px;
-&#x20;   left: 10px;
-&#x20;   top: 1px;
-&#x20;   border-radius: 70% 70% 45% 45%;
-&#x20;   transform-origin: 50% 100%;
-&#x20;   box-shadow: inset 2px 2px 4px rgba(255,255,255,.45),
-&#x20;               inset -3px -3px 5px rgba(0,0,0,.2);
-}
-
-.flower-center {
-&#x20;   position: absolute;
-&#x20;   width: 12px;
-&#x20;   height: 12px;
-&#x20;   top: 15px;
-&#x20;   left: 14px;
-&#x20;   border-radius: 50%;
-&#x20;   background: radial-gradient(circle at 35% 30%, #fff8c5, #f2b72c 60%, #a96b10);
-&#x20;   box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 1px 1px 3px white;
-}
-
-@keyframes falling {
-
-&#x20;   0% {
-&#x20;       transform: translate3d(0, -60px, 0) rotate(0deg);
+@keyframes fall {
+&#x20;   to {
+&#x20;       transform: translateY(110vh) rotate(600deg);
 &#x20;       opacity: 0;
 &#x20;   }
-
-&#x20;   10% {
-&#x20;       opacity: 1;
-&#x20;   }
-
-&#x20;   50% {
-&#x20;       transform: translate3d(35px, 50vh, 0) rotate(300deg);
-&#x20;   }
-
-&#x20;   100% {
-&#x20;       transform: translate3d(-25px, 110vh, 0) rotate(720deg);
-&#x20;       opacity: 0;
-&#x20;   }
-
 }
 
-/\* =================================
-&#x20;  MOBILE RESPONSIVE
-\================================= \*/
-
-@media (max-width: 600px) {
-
+@media (max-width: 500px) {
 &#x20;   .envelope {
-&#x20;       width: 245px;
-&#x20;       height: 165px;
+&#x20;       height: 210px;
 &#x20;   }
 
-&#x20;   .envelope-subtitle {
-&#x20;       font-size: 10px;
-&#x20;       letter-spacing: 3px;
+&#x20;   .palace-title {
+&#x20;       margin-bottom: 20px;
 &#x20;   }
 
-&#x20;   .envelope-description {
-&#x20;       font-size: 14px;
+&#x20;   \#doors {
+&#x20;       min-height: 280px;
 &#x20;   }
-
-&#x20;   .envelope-button {
-&#x20;       font-size: 12px;
-&#x20;       padding: 14px 22px;
-&#x20;   }
-
-&#x20;   .open-button {
-&#x20;       font-size: 13px;
-&#x20;       padding: 15px 22px;
-&#x20;       white-space: nowrap;
-&#x20;   }
-
-&#x20;   .invitation {
-&#x20;       padding: 5px;
-&#x20;   }
-
-&#x20;   .palace::after {
-&#x20;       inset: 10px;
-&#x20;   }
-
-&#x20;   .royal-welcome {
-&#x20;       padding: 80px 15px;
-&#x20;   }
-
-&#x20;   .royal-welcome::before {
-&#x20;       inset: 15px;
-&#x20;   }
-
-&#x20;   .welcome-subtitle {
-&#x20;       letter-spacing: 3px;
-&#x20;       font-size: 11px;
-&#x20;   }
-
-&#x20;   .welcome-description {
-&#x20;       font-size: 16px;
-&#x20;   }
-
-&#x20;   .countdown {
-&#x20;       gap: 10px;
-&#x20;   }
-
-&#x20;   .countdown-box {
-&#x20;       min-width: 75px;
-&#x20;       padding: 15px 8px;
-&#x20;   }
-
-&#x20;   .countdown-box span {
-&#x20;       font-size: 27px;
-&#x20;   }
-
-&#x20;   .countdown-box small {
-&#x20;       font-size: 9px;
-&#x20;   }
-
-&#x20;   .location-button {
-&#x20;       font-size: 12px;
-&#x20;       padding: 13px 20px;
-&#x20;   }
-
-&#x20;   \#flowerButton {
-&#x20;       bottom: 15px;
-&#x20;       right: 15px;
-&#x20;       font-size: 11px;
-&#x20;       padding: 12px 15px;
-&#x20;   }
-
-&#x20;   \#musicButton {
-&#x20;       bottom: 15px;
-&#x20;       left: 15px;
-&#x20;       font-size: 11px;
-&#x20;       padding: 12px 15px;
-&#x20;   }
-
-&#x20;   \#youtubePlayerContainer {
-&#x20;       bottom: 65px;
-&#x20;       left: 10px;
-&#x20;       width: 180px;
-&#x20;       height: 102px;
-&#x20;   }
-
-&#x20;   /\* ENTRANCE MOBILE \*/
-
-&#x20;   .entrance-character {
-&#x20;       height: 55vh;
-&#x20;       max-height: 65vh;
-&#x20;       max-width: 48vw;
-&#x20;   }
-
-&#x20;   .entrance-title {
-&#x20;       top: 15%;
-&#x20;       font-size: 20px;
-&#x20;       letter-spacing: 3px;
-&#x20;   }
-
-&#x20;   @keyframes groomEntrance {
-
-&#x20;       0% {
-&#x20;           opacity: 0;
-&#x20;           left: -50%;
-&#x20;       }
-
-&#x20;       25% {
-&#x20;           opacity: 1;
-&#x20;       }
-
-&#x20;       75%, 100% {
-&#x20;           left: calc(50% - 125px);
-&#x20;           opacity: 1;
-&#x20;       }
-
-&#x20;   }
-
-&#x20;   @keyframes brideEntrance {
-
-&#x20;       0% {
-&#x20;           opacity: 0;
-&#x20;           right: -50%;
-&#x20;       }
-
-&#x20;       25% {
-&#x20;           opacity: 1;
-&#x20;       }
-
-&#x20;       75%, 100% {
-&#x20;           right: calc(50% - 125px);
-&#x20;           opacity: 1;
-&#x20;       }
-
-&#x20;   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-&#x20;   \*,
-&#x20;   \*::before,
-&#x20;   \*::after {
+&#x20;   \*, \*::before, \*::after {
 &#x20;       animation-duration: 0.01ms !important;
 &#x20;       transition-duration: 0.01ms !important;
 &#x20;   }
-
 }
-
 \</style>
 
 \</head>
 
 \<body>
 
-\<!-- =================================
-&#x20;    ROYAL DIGITAL ENVELOPE
-\================================= -->
+\<!-- ENVELOPE -->
 
-\<div class="envelope-screen" id="envelopeScreen">
+\<section id="envelopeScreen">
+&#x20;   \<div class="envelope" id="envelope">
+&#x20;       \<div class="envelope-content">
+&#x20;           \<h1>Aman & Oshi\</h1>
+&#x20;           \<p>You're Invited to Our Wedding\</p>
+&#x20;           \<button id="envelopeButton" type="button">Open Invitation\</button>
+&#x20;       \</div>
+&#x20;   \</div>
+\</section>
+
+\<!-- PALACE GATES -->
+
+\<section id="palace" class="hide">
+&#x20;   \<h1 class="palace-title">Welcome to the Royal Wedding\</h1>
 
 ```
-<div class="envelope-content">
-
-    <p class="envelope-subtitle">
-        A SPECIAL INVITATION FROM
-    </p>
-
-    <h1 class="envelope-heading">
-        Aman & Oshi
-    </h1>
-
-    <p class="envelope-description">
-        A beautiful celebration of love,
-        family and togetherness awaits you.
-    </p>
-
-    <div class="envelope">
-
-        <div class="envelope-flap"></div>
-        <div class="envelope-left"></div>
-        <div class="envelope-right"></div>
-        <div class="envelope-bottom"></div>
-
-        <div class="envelope-seal">
-            A
-        </div>
-
+<div id="doors">
+    <div class="door left-door">
+        <div class="handle"></div>
     </div>
 
-    <button
-        class="envelope-button"
-        id="envelopeButton"
-        onclick="openEnvelope()">
-
-        OPEN YOUR INVITATION ✨
-
-    </button>
-
-    <p class="envelope-footer">
-        WITH LOVE FROM THE MISHRA & DWIVEDI FAMILIES
-    </p>
-
-</div>
-```
-
-\</div>
-
-\<!-- =================================
-&#x20;    MAIN INVITATION
-\================================= -->
-
-\<section class="invitation" id="invitation">
-
-```
-<img
-    id="invitationImage"
-    src="Royal Rose Palace Wedding Invitation main.png"
-    alt="Aman and Oshi Royal Wedding Invitation"
-    onerror="showImageError()"
->
-
-<div class="image-error" id="imageError">
-    The invitation image could not be loaded.
-    <br>
-    Please check the PNG filename in your GitHub repository.
-</div>
-
-<section class="royal-welcome">
-
-    <div class="welcome-content">
-
-        <div class="welcome-symbol">❋</div>
-
-        <p class="welcome-subtitle">
-            WITH THE BLESSINGS OF OUR ELDERS
-        </p>
-
-        <h1 class="welcome-title">
-            A Royal Celebration
-        </h1>
-
-        <div class="gold-divider"></div>
-
-        <p class="welcome-description">
-            The Mishra & Dwivedi families
-            warmly invite you to celebrate
-            the beautiful union of
-        </p>
-
-        <h2 class="couple-names">
-            Aman & Oshi
-        </h2>
-
-        <div class="gold-divider"></div>
-
-        <p class="welcome-description">
-            Two families, one celebration,
-            and a lifetime of beautiful memories.
-
-            Your presence and blessings will
-            make this occasion truly special.
-        </p>
-
-        <h2 class="countdown-heading">
-            Counting Down to Forever
-        </h2>
-
-        <div class="countdown">
-
-            <div class="countdown-box">
-                <span id="days">00</span>
-                <small>DAYS</small>
-            </div>
-
-            <div class="countdown-box">
-                <span id="hours">00</span>
-                <small>HOURS</small>
-            </div>
-
-            <div class="countdown-box">
-                <span id="minutes">00</span>
-                <small>MINUTES</small>
-            </div>
-
-            <div class="countdown-box">
-                <span id="seconds">00</span>
-                <small>SECONDS</small>
-            </div>
-
-        </div>
-
-        <div class="wedding-details">
-
-            <h3>Save the Date</h3>
-
-            <p>Thursday, 28 January 2027</p>
-
-            <p>Function Begins: 5:00 PM</p>
-
-            <br>
-
-            <h3>Wedding Venue</h3>
-
-            <p>Sadashiv Banquet Hall</p>
-
-            <p>Shivrajpur, Kanpur</p>
-
-            <br>
-
-            <a
-                href="https://www.google.com/maps/search/?api=1&query=Sadashiv+Banquet+Hall+Shivrajpur+Kanpur"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="location-button">
-
-                📍 VIEW WEDDING LOCATION
-
-            </a>
-
-        </div>
-
+    <div class="door right-door">
+        <div class="handle"></div>
     </div>
+</div>
 
-</section>
+<button id="openButton" type="button">Enter the Celebration ✨</button>
 ```
 
 \</section>
 
-\<!-- =================================
-&#x20;    FLOWERS
-\================================= -->
+\<!-- MAIN INVITATION -->
+
+\<section id="invitation">
+&#x20;   \<div class="invitation-content">
+
+```
+    <img
+        src="Royal Rose Palace Wedding Invitation main.png"
+        alt="Aman and Oshi Royal Wedding Invitation"
+        id="invitationImage"
+    >
+
+    <div class="image-error" id="imageError">
+        <h2>Wedding Invitation Image Not Found</h2>
+        <p>
+            Please check that the image file is in the same folder
+            as index.html and its filename matches exactly.
+        </p>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<!-- FLOWERS -->
 
 \<div id="flowers">\</div>
 
-\<!-- FLOWER BUTTON -->
-
-\<button
-&#x20;id="flowerButton"
-&#x20;onclick="toggleFlowerShower()"
-&#x20;aria-label="Start or stop flower shower">
-
-```
-🌸 SHOWER FLOWERS
-```
-
-\</button>
-
-\<!-- MUSIC BUTTON -->
-
-\<button
-&#x20;id="musicButton"
-&#x20;onclick="toggleMusic()"
-&#x20;aria-label="Play or pause wedding music">
-
-```
-▶ PLAY MUSIC
-```
-
-\</button>
-
-\<!-- YOUTUBE PLAYER -->
-
-\<div id="youtubePlayerContainer">
-
-```
-<div id="youtubePlayer"></div>
-```
-
-\</div>
-
-\<!-- =================================
-&#x20;    PALACE GATEWAY
-\================================= -->
-
-\<div class="palace" id="palace">
-
-```
-<div class="doors" id="doors">
-
-    <div class="door left-door"></div>
-    <div class="door right-door"></div>
-
-</div>
-
-<button
-    class="open-button"
-    id="openButton"
-    onclick="openInvitation()"
-    aria-label="Open the wedding invitation">
-
-    OPEN INVITATION ✨
-
-</button>
-```
-
-\</div>
-
-\<!-- =================================
-&#x20;    ROYAL WEDDING ENTRANCE
-\================================= -->
-
-\<div class="royal-entrance" id="royalEntrance">
-
-```
-<h2 class="entrance-title">
-    ✨ AMAN & OSHI ✨
-</h2>
-
-<div class="entrance-glow"></div>
-
-<img
-    src="dancer-left.png"
-    class="entrance-character dancer-left"
-    alt="Rajasthani dancer"
->
-
-<img
-    src="dancer-right.png"
-    class="entrance-character dancer-right"
-    alt="Rajasthani dancer"
->
-
-<img
-    src="groom.png"
-    class="entrance-character groom-character"
-    alt="Groom in traditional wedding attire"
->
-
-<img
-    src="bride.png"
-    class="entrance-character bride-character"
-    alt="Bride in traditional wedding attire"
->
-```
-
-\</div>
-
-\<script>  /\* =================================    ROYAL ENVELOPE OPENING ================================= \*/  let envelopeOpened = false;  function openEnvelope() {      if (envelopeOpened) return;      envelopeOpened = true;      const envelopeScreen = document.getElementById("envelopeScreen");      envelopeScreen.classList.add("opening");      setTimeout(function() {          envelopeScreen.classList.add("hide");      }, 1300);  }   /\* =================================    YOUTUBE MUSIC PLAYER ================================= \*/  let youtubePlayer = null; let playerReady = false; let musicShouldPlay = false; let musicPlaying = false;  function onYouTubeIframeAPIReady() {      youtubePlayer = new YT.Player("youtubePlayer", {          videoId: "x9l2VRJ5-3k",          playerVars: {             autoplay: 0,             controls: 1,             playsinline: 1,             rel: 0         },          events: {              onReady: function() {                  playerReady = true;                  if (musicShouldPlay) {                     playMusic();                 }              },              onStateChange: function(event) {                  const button = document.getElementById("musicButton");                  if (event.data === YT.PlayerState.PLAYING) {                      musicPlaying = true;                     button.textContent = "⏸ PAUSE MUSIC";                  }                  if (                     event.data === YT.PlayerState.PAUSED ||                     event.data === YT.PlayerState.ENDED                 ) {                      musicPlaying = false;                     button.textContent = "▶ PLAY MUSIC";                  }              }          }      });  }   /\* LOAD YOUTUBE API \*/  const youtubeScript = document.createElement("script");  youtubeScript.src = "[https://www.youtube.com/iframe_api](https://www.youtube.com/iframe_api)";  document.head.appendChild(youtubeScript);   /\* PLAY MUSIC \*/  function playMusic() {      musicShouldPlay = true;      if (!playerReady || !youtubePlayer) {         return;     }      youtubePlayer.playVideo();  }   /\* PAUSE MUSIC \*/  function pauseMusic() {      musicShouldPlay = false;      if (!playerReady || !youtubePlayer) {         return;     }      youtubePlayer.pauseVideo();  }   /\* MUSIC BUTTON \*/  function toggleMusic() {      if (musicPlaying) {         pauseMusic();     } else {         playMusic();     }  }   /\* =================================    ROYAL WEDDING ENTRANCE SEQUENCE ================================= \*/  let opened = false;  function openInvitation() {      if (opened) return;      opened = true;      const doors = document.getElementById("doors");      const button = document.getElementById("openButton");      const palace = document.getElementById("palace");      const entrance = document.getElementById("royalEntrance");      const invitation = document.getElementById("invitation");      const flowerButton = document.getElementById("flowerButton");      const musicButton = document.getElementById("musicButton");      const youtubeContainer = document.getElementById("youtubePlayerContainer");      /\* OPEN PALACE DOORS \*/      button.classList.add("hide");      doors.classList.add("open");      /\* START MUSIC \*/      musicShouldPlay = true;      playMusic();      /\* START ROYAL ENTRANCE \*/      setTimeout(function() {          palace.style.display = "none";          entrance.classList.add("active");          createGoldenParticles();      }, 3000);      /\* REVEAL MAIN INVITATION \*/      setTimeout(function() {          entrance.classList.remove("active");          invitation.classList.add("show");          flowerButton.classList.add("visible");          musicButton.classList.add("visible");          youtubeContainer.classList.add("visible");          startFlowerShower();          /\* STOP AUTOMATIC FLOWER SHOWER \*/          setTimeout(function() {              if (flowerInterval) {                  clearInterval(flowerInterval);                  flowerInterval = null;              }          }, 3000);      }, 13500);  }   /\* =================================    GOLDEN PARTICLES ================================= \*/  function createGoldenParticles() {      const entrance = document.getElementById("royalEntrance");      for (let i = 0; i < 35; i++) {          const particle = document.createElement("div");          particle.className = "gold-particle";          particle.style.left = Math.random() \* 100 + "%";          particle.style.top = Math.random() \* 100 + "%";          particle.style.animationDelay = Math.random() \* 3 + "s";          entrance.appendChild(particle);      }  }   /\* =================================    INTERACTIVE FLOWER SHOWER ================================= \*/  let flowerInterval = null;  function toggleFlowerShower() {      const button = document.getElementById("flowerButton");      if (flowerInterval) {          clearInterval(flowerInterval);          flowerInterval = null;          button.textContent = "🌸 SHOWER FLOWERS";      } else {          startFlowerShower();          button.textContent = "✋ STOP FLOWERS";      }  }   /\* =================================    CREATE 3D FLOWERS ================================= \*/  function startFlowerShower() {      if (flowerInterval) return;      const container = document.getElementById("flowers");      const colors = [          {             light: "#ff8fa3",             main: "#ff1744",             dark: "#a80026"         },          {             light: "#8ed8ff",             main: "#2196f3",             dark: "#083c91"         },          {             light: "#ffc0e0",             main: "#ff69b4",             dark: "#b51b65"         }      ];      flowerInterval = setInterval(function() {          const flower = document.createElement("div");          flower.className = "flower";          const color = colors[             Math.floor(Math.random() \* colors.length)         ];          for (let i = 0; i < 5; i++) {              const petal = document.createElement("span");              petal.className = "flower-petal";              petal.style.background = \`                 radial-gradient(                     circle at 35% 25%,                     ${color.light},                     ${color.main} 45%,                     ${color.dark}                 )             \`;              petal.style.transform = \`rotate(${i \* 72}deg)\`;              flower.appendChild(petal);          }          const center = document.createElement("span");          center.className = "flower-center";          flower.appendChild(center);          flower.style.left = Math.random() \* 100 + "vw";          const duration = 5 + Math.random() \* 4;          flower.style.animationDuration = duration + "s";          const size = 25 + Math.random() \* 25;          flower.style.width = size + "px";          flower.style.height = size + "px";          container.appendChild(flower);          setTimeout(function() {              flower.remove();          }, duration \* 1000);      }, 220);  }   /\* =================================    IMAGE ERROR HANDLING ================================= \*/  function showImageError() {      document.getElementById("invitationImage").style.display = "none";      document.getElementById("imageError").style.display = "block";  }   /\* =================================    WEDDING COUNTDOWN ================================= \*/  function updateCountdown() {      const weddingDate = new Date(         "2027-01-28T17:00:00+05:30"     ).getTime();      const now = Date.now();      const difference = weddingDate - now;      if (difference <= 0) {          document.getElementById("days").textContent = "00";          document.getElementById("hours").textContent = "00";          document.getElementById("minutes").textContent = "00";          document.getElementById("seconds").textContent = "00";          return;      }      const days = Math.floor(         difference / (1000 \* 60 \* 60 \* 24)     );      const hours = Math.floor(         (difference / (1000 \* 60 \* 60)) % 24     );      const minutes = Math.floor(         (difference / (1000 \* 60)) % 60     );      const seconds = Math.floor(         (difference / 1000) % 60     );      document.getElementById("days").textContent = days;      document.getElementById("hours").textContent = hours;      document.getElementById("minutes").textContent = minutes;      document.getElementById("seconds").textContent = seconds;  }  updateCountdown();  setInterval(updateCountdown, 1000);  \</script>
+\<script> document.addEventListener("DOMContentLoaded", function () {      const envelopeScreen = document.getElementById("envelopeScreen");     const envelope = document.getElementById("envelope");     const envelopeButton = document.getElementById("envelopeButton");      const palace = document.getElementById("palace");     const doors = document.getElementById("doors");     const openButton = document.getElementById("openButton");      const invitation = document.getElementById("invitation");     const flowers = document.getElementById("flowers");      let envelopeOpened = false;     let gatesOpened = false;     let flowerInterval = null;      // OPEN ENVELOPE     envelopeButton.addEventListener("click", function () {          if (envelopeOpened) return;         envelopeOpened = true;          envelope.classList.add("opening");          setTimeout(function () {             envelopeScreen.classList.add("hide");             palace.classList.remove("hide");         }, 1000);      });      // OPEN PALACE GATES     openButton.addEventListener("click", function () {          if (gatesOpened) return;         gatesOpened = true;          doors.classList.add("open");         openButton.disabled = true;         openButton.textContent = "Welcome!";          setTimeout(function () {             palace.classList.add("hide");             invitation.classList.add("show");             startFlowers();         }, 2700);      });      // FLOWER SHOWER     function startFlowers() {          if (flowerInterval) return;          flowerInterval = setInterval(function () {              const flower = document.createElement("div");             flower.className = "flower";              const flowerTypes = ["🌸", "🌺", "🌼", "🌷", "💮"];              flower.textContent =                 flowerTypes[Math.floor(Math.random() \* flowerTypes.length)];              flower.style.left = Math.random() \* 100 + "vw";             flower.style.fontSize = (16 + Math.random() \* 20) + "px";             flower.style.animationDuration = (5 + Math.random() \* 5) + "s";              flowers.appendChild(flower);              setTimeout(function () {                 flower.remove();             }, 11000);          }, 350);          setTimeout(function () {             clearInterval(flowerInterval);             flowerInterval = null;         }, 12000);      }      // INVITATION IMAGE ERROR CHECK     const invitationImage = document.getElementById("invitationImage");     const imageError = document.getElementById("imageError");      invitationImage.addEventListener("error", function () {         invitationImage.style.display = "none";         imageError.style.display = "block";     });  }); \</script>
 
 \</body> \</html>
