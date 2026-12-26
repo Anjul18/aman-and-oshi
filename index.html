@@ -11,6 +11,10 @@
 
 <style>
 
+/* =================================
+   GENERAL
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -28,7 +32,7 @@ body {
 }
 
 /* =================================
-   REALISTIC PALACE OPENING SCREEN
+   PALACE OPENING SCREEN
 ================================= */
 
 .palace {
@@ -61,19 +65,13 @@ body {
         transform 3s cubic-bezier(.75, 0, .25, 1);
 }
 
-/* LEFT HALF */
-
 .left-door {
     background-position: left center;
 }
 
-/* RIGHT HALF */
-
 .right-door {
     background-position: right center;
 }
-
-/* OPENING ANIMATION */
 
 .doors.open .left-door {
     transform: translateX(-100%);
@@ -181,7 +179,7 @@ body {
 }
 
 /* =================================
-   ROYAL WEDDING WELCOME
+   ROYAL WELCOME
 ================================= */
 
 .royal-welcome {
@@ -325,28 +323,140 @@ body {
 }
 
 /* =================================
-   FLOWER SHOWER
+   INTERACTIVE FLOWER SHOWER
 ================================= */
 
 #flowers {
     position: fixed;
     inset: 0;
+
     overflow: hidden;
     pointer-events: none;
+
     z-index: 200;
 }
 
-.petal {
+/* FLOWER BUTTON */
+
+#flowerButton {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    z-index: 300;
+
+    display: none;
+
+    padding: 15px 23px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe2a0,
+        #d98ba8,
+        #c58a38
+    );
+
+    color: #64152b;
+
+    border: 2px solid #ffe2a0;
+    border-radius: 35px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.4),
+        0 0 15px rgba(255,210,140,.3);
+
+    transition: transform .3s, box-shadow .3s;
+}
+
+#flowerButton:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,.5),
+        0 0 25px #e9c477;
+}
+
+#flowerButton.visible {
+    display: block;
+}
+
+/* =================================
+   3D FLOWER DESIGN
+================================= */
+
+.flower {
     position: absolute;
-    top: -40px;
+    top: -70px;
+
+    width: 40px;
+    height: 40px;
+
+    pointer-events: none;
+
     animation: falling linear forwards;
+
+    filter:
+        drop-shadow(3px 5px 5px rgba(0,0,0,.35));
+
     will-change: transform;
 }
+
+.flower-petal {
+    position: absolute;
+
+    width: 19px;
+    height: 25px;
+
+    left: 10px;
+    top: 1px;
+
+    border-radius: 70% 70% 45% 45%;
+
+    transform-origin: 50% 100%;
+
+    box-shadow:
+        inset 2px 2px 4px rgba(255,255,255,.45),
+        inset -3px -3px 5px rgba(0,0,0,.2);
+}
+
+.flower-center {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    top: 15px;
+    left: 14px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff8c5,
+        #f2b72c 60%,
+        #a96b10
+    );
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,.4),
+        inset 1px 1px 3px white;
+}
+
+/* FLOWER FALLING ANIMATION */
 
 @keyframes falling {
 
     0% {
-        transform: translateY(-40px) rotate(0deg);
+        transform:
+            translate3d(0, -60px, 0)
+            rotate(0deg);
+
         opacity: 0;
     }
 
@@ -354,8 +464,17 @@ body {
         opacity: 1;
     }
 
+    50% {
+        transform:
+            translate3d(35px, 50vh, 0)
+            rotate(300deg);
+    }
+
     100% {
-        transform: translateY(110vh) rotate(720deg);
+        transform:
+            translate3d(-25px, 110vh, 0)
+            rotate(720deg);
+
         opacity: 0;
     }
 
@@ -415,7 +534,19 @@ body {
         font-size: 9px;
     }
 
+    #flowerButton {
+        bottom: 15px;
+        right: 15px;
+
+        font-size: 12px;
+        padding: 12px 17px;
+    }
+
 }
+
+/* =================================
+   REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -547,9 +678,21 @@ body {
 </section>
 
 
-<!-- FLOWER SHOWER -->
+<!-- FLOWER CONTAINER -->
 
 <div id="flowers"></div>
+
+
+<!-- FLOWER BUTTON -->
+
+<button
+    id="flowerButton"
+    onclick="toggleFlowerShower()"
+    aria-label="Start or stop flower shower">
+
+    🌸 SHOWER FLOWERS
+
+</button>
 
 
 <!-- =================================
@@ -586,7 +729,6 @@ body {
 ================================= */
 
 let opened = false;
-let flowerInterval = null;
 
 function openInvitation() {
 
@@ -595,9 +737,14 @@ function openInvitation() {
     opened = true;
 
     const doors = document.getElementById("doors");
+
     const button = document.getElementById("openButton");
+
     const palace = document.getElementById("palace");
+
     const invitation = document.getElementById("invitation");
+
+    const flowerButton = document.getElementById("flowerButton");
 
     button.classList.add("hide");
 
@@ -611,7 +758,7 @@ function openInvitation() {
 
         invitation.classList.add("show");
 
-        startFlowerShower();
+        flowerButton.classList.add("visible");
 
     }, 3000);
 
@@ -619,7 +766,36 @@ function openInvitation() {
 
 
 /* =================================
-   FLOWER SHOWER
+   INTERACTIVE FLOWER SHOWER
+================================= */
+
+let flowerInterval = null;
+
+function toggleFlowerShower() {
+
+    const button = document.getElementById("flowerButton");
+
+    if (flowerInterval) {
+
+        clearInterval(flowerInterval);
+
+        flowerInterval = null;
+
+        button.textContent = "🌸 SHOWER FLOWERS";
+
+    } else {
+
+        startFlowerShower();
+
+        button.textContent = "✋ STOP FLOWERS";
+
+    }
+
+}
+
+
+/* =================================
+   CREATE 3D FLOWERS
 ================================= */
 
 function startFlowerShower() {
@@ -628,39 +804,101 @@ function startFlowerShower() {
 
     const container = document.getElementById("flowers");
 
-    const flowers = [
-        "🌸",
-        "🌺",
-        "🌷",
-        "🪷",
-        "💮"
+    const colors = [
+
+        {
+            light: "#ff8fa3",
+            main: "#ff1744",
+            dark: "#a80026"
+        },
+
+        {
+            light: "#8ed8ff",
+            main: "#2196f3",
+            dark: "#083c91"
+        },
+
+        {
+            light: "#ffc0e0",
+            main: "#ff69b4",
+            dark: "#b51b65"
+        }
+
     ];
 
     flowerInterval = setInterval(function() {
 
-        const flower = document.createElement("span");
+        const flower = document.createElement("div");
 
-        flower.className = "petal";
+        flower.className = "flower";
 
-        flower.textContent =
-            flowers[Math.floor(Math.random() * flowers.length)];
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
 
-        flower.style.left = Math.random() * 100 + "vw";
+        /* CREATE FIVE PETALS */
+
+        for (let i = 0; i < 5; i++) {
+
+            const petal = document.createElement("span");
+
+            petal.className = "flower-petal";
+
+            petal.style.background = `
+                radial-gradient(
+                    circle at 35% 25%,
+                    ${color.light},
+                    ${color.main} 45%,
+                    ${color.dark}
+                )
+            `;
+
+            petal.style.transform =
+                `rotate(${i * 72}deg)`;
+
+            flower.appendChild(petal);
+
+        }
+
+        /* FLOWER CENTRE */
+
+        const center = document.createElement("span");
+
+        center.className = "flower-center";
+
+        flower.appendChild(center);
+
+        /* RANDOM POSITION */
+
+        flower.style.left =
+            Math.random() * 100 + "vw";
+
+        /* RANDOM FALLING SPEED */
 
         const duration = 5 + Math.random() * 4;
 
-        flower.style.animationDuration = duration + "s";
+        flower.style.animationDuration =
+            duration + "s";
 
-        flower.style.fontSize =
-            (15 + Math.random() * 20) + "px";
+        /* RANDOM SIZE */
+
+        const size = 25 + Math.random() * 25;
+
+        flower.style.width = size + "px";
+
+        flower.style.height = size + "px";
 
         container.appendChild(flower);
 
+        /* REMOVE FLOWER AFTER ANIMATION */
+
         setTimeout(function() {
+
             flower.remove();
+
         }, duration * 1000);
 
-    }, 350);
+    }, 220);
 
 }
 
@@ -695,8 +933,11 @@ function updateCountdown() {
     if (difference <= 0) {
 
         document.getElementById("days").textContent = "00";
+
         document.getElementById("hours").textContent = "00";
+
         document.getElementById("minutes").textContent = "00";
+
         document.getElementById("seconds").textContent = "00";
 
         return;
@@ -720,11 +961,17 @@ function updateCountdown() {
     );
 
     document.getElementById("days").textContent = days;
+
     document.getElementById("hours").textContent = hours;
+
     document.getElementById("minutes").textContent = minutes;
+
     document.getElementById("seconds").textContent = seconds;
 
 }
+
+
+/* START COUNTDOWN */
 
 updateCountdown();
 
