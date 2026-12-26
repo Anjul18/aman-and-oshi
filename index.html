@@ -2,626 +2,656 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Royal Wedding | Mishra & Dwivedi</title>
-
-    <style>
-
-        /* GENERAL */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #350707;
-            font-family: Georgia, serif;
-            color: #f8df9b;
-            overflow-x: hidden;
-        }
-
-        /* MAIN PALACE SCREEN */
-
-        .palace {
-            width: 100%;
-            min-height: 100vh;
-            min-height: 100svh;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-
-            background:
-                radial-gradient(
-                    circle,
-                    #a83222,
-                    #650d0b 65%,
-                    #200303
-                );
-        }
-
-        /* GOLDEN BORDER */
-
-        .palace::before {
-            content: "";
-            position: absolute;
-            inset: 15px;
-            border: 3px solid #d9ac53;
-            outline: 1px solid #d9ac53;
-            outline-offset: 5px;
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        /* WELCOME CONTENT */
-
-        .welcome {
-            width: 100%;
-            max-width: 750px;
-            padding: 35px 25px 130px;
-            position: relative;
-            z-index: 4;
-            text-align: center;
-
-            opacity: 0;
-            visibility: hidden;
-
-            transition:
-                opacity 2s ease,
-                visibility 0s linear 2s;
-        }
-
-        .welcome.show {
-            opacity: 1;
-            visibility: visible;
-            transition:
-                opacity 2s ease,
-                visibility 0s;
-        }
-
-        .om {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        .divider {
-            color: #e9bd64;
-            font-size: 30px;
-            margin: 20px;
-        }
-
-        .family {
-            font-size: 22px;
-            letter-spacing: 3px;
-            color: #ffe0a0;
-        }
-
-        .welcome h1 {
-            font-size: clamp(32px, 6vw, 55px);
-            color: #ffdc8a;
-            line-height: 1.35;
-            margin: 25px 0;
-            text-shadow: 0 0 15px #d49b35;
-        }
-
-        .welcome p {
-            font-size: 18px;
-            line-height: 1.9;
-            margin: 20px 0;
-        }
-
-        .footer {
-            color: #d9b76f;
-            letter-spacing: 3px;
-            margin-top: 35px;
-            font-size: 13px;
-        }
-
-        /* PALACE DOORS */
-
-        .doors {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            z-index: 10;
-            visibility: visible;
-
-            transition: visibility 0s linear 2.5s;
-        }
-
-        .doors.open {
-            visibility: hidden;
-        }
-
-        .door {
-            width: 50%;
-            height: 100%;
-            position: relative;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #360505,
-                    #841b12,
-                    #4b0909
-                );
-
-            border: 8px solid #b88735;
-            box-shadow: inset 0 0 35px #170202;
-
-            transition:
-                transform 2.5s cubic-bezier(.75, 0, .25, 1);
-        }
-
-        .left-door {
-            border-right: 4px solid #e2bd69;
-        }
-
-        .right-door {
-            border-left: 4px solid #e2bd69;
-        }
-
-        /* DOOR OPENING */
-
-        .doors.open .left-door {
-            transform: translateX(-100%);
-        }
-
-        .doors.open .right-door {
-            transform: translateX(100%);
-        }
-
-        /* GOLDEN DOOR DECORATION */
-
-        .door::before {
-            content: "";
-            position: absolute;
-            inset: 15px;
-            border: 3px double #edc36c;
-            box-shadow:
-                inset 0 0 20px #c08a36,
-                0 0 15px #d9a84d;
-        }
-
-        .door::after {
-            content: "❀";
-            position: absolute;
-            top: 15%;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: clamp(35px, 7vw, 75px);
-            color: #f5d27f;
-            text-shadow: 0 0 15px #f4c35c;
-        }
-
-        .door-pattern {
-            position: absolute;
-            inset: 25%;
-            border: 2px solid #e5bb67;
-            border-radius: 150px 150px 20px 20px;
-            box-shadow:
-                inset 0 0 20px #c18a36,
-                0 0 15px #c18a36;
-        }
-
-        .door-pattern::before {
-            content: "✦";
-            position: absolute;
-            top: 35%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #ffdc89;
-            font-size: clamp(30px, 5vw, 60px);
-        }
-
-        .door-pattern::after {
-            content: "❖";
-            position: absolute;
-            bottom: 20%;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: clamp(25px, 4vw, 45px);
-            color: #f5d27f;
-        }
-
-        /* DOOR HANDLES */
-
-        .handle {
-            position: absolute;
-            top: 50%;
-            width: 15px;
-            height: 75px;
-            background: linear-gradient(#ffdf91, #a76c1d);
-            border: 2px solid #f6d68d;
-            border-radius: 10px;
-        }
-
-        .left-door .handle {
-            right: 12px;
-        }
-
-        .right-door .handle {
-            left: 12px;
-        }
-
-        /* OPEN INVITATION BUTTON */
-
-        .open-button {
-            position: absolute;
-            z-index: 20;
-            top: 50%;
-            left: 50%;
-
-            transform: translate(-50%, -50%);
-
-            padding: 18px 35px;
-            border: 2px solid #ffe4a0;
-
-            background:
-                linear-gradient(135deg, #e9c36e, #a96d20);
-
-            color: #450707;
-            font-family: Georgia, serif;
-            font-size: 16px;
-            font-weight: bold;
-            letter-spacing: 2px;
-
-            cursor: pointer;
-            white-space: nowrap;
-
-            box-shadow: 0 0 30px #d5a64b;
-
-            transition:
-                opacity .5s,
-                box-shadow .3s,
-                transform .3s;
-        }
-
-        .open-button:hover {
-            box-shadow: 0 0 45px #ffe09a;
-            transform: translate(-50%, -50%) scale(1.06);
-        }
-
-        .open-button.hide {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* FLOWER SHOWER */
-
-        #flowerContainer {
-            position: absolute;
-            inset: 0;
-            z-index: 15;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .petal {
-            position: absolute;
-            top: -40px;
-            animation: falling linear forwards;
-            opacity: 0;
-            will-change: transform, opacity;
-        }
-
-        @keyframes falling {
-
-            0% {
-                transform: translate3d(0, -40px, 0) rotate(0deg);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            100% {
-                transform: translate3d(35px, 110vh, 0) rotate(720deg);
-                opacity: 0;
-            }
-
-        }
-
-        /* FLYING BIRDS */
-
-        .bird {
-            position: absolute;
-            left: -100px;
-            top: 15%;
-            font-size: 35px;
-            z-index: 3;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .bird.fly {
-            animation: birdFly 12s linear infinite;
-        }
-
-        #bird2 {
-            top: 25%;
-        }
-
-        #bird2.fly {
-            animation-delay: 3s;
-        }
-
-        @keyframes birdFly {
-
-            0% {
-                left: -100px;
-                transform: translateY(0);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            50% {
-                transform: translateY(-60px);
-            }
-
-            100% {
-                left: 110%;
-                transform: translateY(20px);
-                opacity: 0;
-            }
-
-        }
-
-        /* DANCING PEACOCK */
-
-        .peacock {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-
-            font-size: 85px;
-            z-index: 3;
-
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .peacock.dance {
-            opacity: 1;
-            animation: peacockDance 2s ease-in-out infinite;
-        }
-
-        @keyframes peacockDance {
-
-            0%, 100% {
-                transform: translateX(-50%) rotate(-8deg) scale(1);
-            }
-
-            50% {
-                transform: translateX(-50%) rotate(8deg) scale(1.12);
-            }
-
-        }
-
-        /* MOBILE RESPONSIVE */
-
-        @media (max-width: 600px) {
-
-            .welcome {
-                padding: 20px 20px 110px;
-            }
-
-            .welcome p {
-                font-size: 15px;
-            }
-
-            .family {
-                font-size: 16px;
-                letter-spacing: 2px;
-            }
-
-            .door {
-                border-width: 5px;
-            }
-
-            .door-pattern {
-                inset: 20%;
-            }
-
-            .open-button {
-                font-size: 13px;
-                padding: 15px 22px;
-            }
-
-            .peacock {
-                font-size: 65px;
-            }
-
-        }
-
-        /* REDUCED MOTION ACCESSIBILITY */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Wedding | Mishra & Dwivedi</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #350707;
+    font-family: Georgia, serif;
+    color: #ffe6bd;
+    overflow-x: hidden;
+}
+
+/* MAIN PALACE */
+
+.palace {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at center,
+        #d65c69,
+        #7e172d 65%,
+        #300510);
+}
+
+/* GOLDEN FRAME */
+
+.palace::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 3px solid #e9c477;
+    outline: 1px solid #e9c477;
+    outline-offset: 5px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* WELCOME CONTENT */
+
+.welcome {
+    width: 100%;
+    max-width: 750px;
+    padding: 35px 25px 130px;
+    position: relative;
+    z-index: 4;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 2s ease, visibility 0s linear 2s;
+}
+
+.welcome.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 2s ease;
+}
+
+.om {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.divider {
+    color: #ffd58b;
+    font-size: 30px;
+    margin: 20px;
+}
+
+.family {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: #ffe6b0;
+}
+
+.welcome h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #ffe2a0;
+    line-height: 1.35;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #a94c35;
+}
+
+.welcome p {
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.footer {
+    color: #ffd58b;
+    letter-spacing: 3px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* ROYAL PALACE GATES */
+
+.doors {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 10;
+    visibility: visible;
+    transition: visibility 0s linear 2.5s;
+}
+
+.doors.open {
+    visibility: hidden;
+}
+
+/* INDIVIDUAL GATES */
+
+.door {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #5b1028 0%,
+            #a52d4c 15%,
+            #d76c80 35%,
+            #a52d4c 65%,
+            #67152e 100%
+        );
+
+    border: 9px solid #c99b51;
+
+    box-shadow:
+        inset 0 0 35px #350615,
+        inset 0 0 10px #ffe0a0,
+        0 0 25px #25020c;
+
+    transition:
+        transform 2.5s cubic-bezier(.75, 0, .25, 1);
+}
+
+/* LEFT AND RIGHT GATES */
+
+.left-door {
+    border-right: 4px solid #f5d28a;
+}
+
+.right-door {
+    border-left: 4px solid #f5d28a;
+}
+
+/* OPENING ANIMATION */
+
+.doors.open .left-door {
+    transform: translateX(-100%);
+}
+
+.doors.open .right-door {
+    transform: translateX(100%);
+}
+
+/* GOLDEN INNER CARVING */
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+
+    border: 4px double #f5d28a;
+    border-radius: 180px 180px 15px 15px;
+
+    box-shadow:
+        inset 0 0 25px #f1c46c,
+        0 0 15px #e7bd70;
+}
+
+/* CENTRAL FLORAL ORNAMENT */
+
+.door::after {
+    content: "❀";
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(40px, 7vw, 80px);
+    color: #ffe0a0;
+
+    text-shadow:
+        0 0 10px #f9d58d,
+        0 0 25px #d99b43;
+}
+
+/* DECORATIVE ARCH PANEL */
+
+.door-pattern {
+    position: absolute;
+    inset: 27% 20% 15%;
+
+    border: 3px double #f5d28a;
+    border-radius: 150px 150px 20px 20px;
+
+    box-shadow:
+        inset 0 0 25px #d49b55,
+        0 0 15px #eac27d;
+}
+
+.door-pattern::before {
+    content: "✥";
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: clamp(35px, 5vw, 65px);
+    color: #ffe3a3;
+}
+
+.door-pattern::after {
+    content: "❖  ✦  ❖";
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+    font-size: clamp(20px, 3vw, 35px);
+    color: #ffe3a3;
+}
+
+/* GOLDEN HANDLES */
+
+.handle {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 85px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8a541e,
+            #ffe2a0,
+            #b47b32
+        );
+
+    border: 2px solid #ffe0a0;
+    border-radius: 12px;
+
+    box-shadow: 0 0 12px #e6bd70;
+}
+
+.left-door .handle {
+    right: 12px;
+}
+
+.right-door .handle {
+    left: 12px;
+}
+
+/* OPEN INVITATION BUTTON */
+
+.open-button {
+    position: absolute;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    padding: 18px 35px;
+    border: 2px solid #ffe4a0;
+
+    background:
+        linear-gradient(135deg, #ffe1a0, #c58a38);
+
+    color: #64152b;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 0 30px #e5b75e;
+
+    transition: opacity .5s, box-shadow .3s, transform .3s;
+}
+
+.open-button:hover {
+    box-shadow: 0 0 45px #ffe09a;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.open-button.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* PINK AND RED FLOWER SHOWER */
+
+#flowerContainer {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+    animation: falling linear forwards;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+@keyframes falling {
+
+    0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(35px, 110vh, 0) rotate(720deg);
+        opacity: 0;
+    }
+
+}
+
+/* FLYING BIRDS */
+
+.bird {
+    position: absolute;
+    left: -100px;
+    top: 15%;
+    font-size: 35px;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bird.fly {
+    animation: birdFly 12s linear infinite;
+}
+
+#bird2 {
+    top: 25%;
+}
+
+#bird2.fly {
+    animation-delay: 3s;
+}
+
+@keyframes birdFly {
+
+    0% {
+        left: -100px;
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-60px);
+    }
+
+    100% {
+        left: 110%;
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+}
+
+/* DANCING PEACOCK */
+
+.peacock {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 85px;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.peacock.dance {
+    opacity: 1;
+    animation: peacockDance 2s ease-in-out infinite;
+}
+
+@keyframes peacockDance {
+
+    0%, 100% {
+        transform: translateX(-50%) rotate(-8deg) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(8deg) scale(1.12);
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .welcome {
+        padding: 20px 20px 110px;
+    }
+
+    .welcome p {
+        font-size: 15px;
+    }
+
+    .family {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .door {
+        border-width: 5px;
+    }
+
+    .door-pattern {
+        inset: 27% 15% 15%;
+    }
+
+    .open-button {
+        font-size: 13px;
+        padding: 15px 22px;
+    }
+
+    .peacock {
+        font-size: 65px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <main class="palace">
+<main class="palace">
 
-        <!-- WELCOME CONTENT -->
+    <!-- WELCOME CONTENT -->
 
-        <section class="welcome" id="welcome">
+    <section class="welcome" id="welcome">
 
-            <div class="om">॥ ॐ ॥</div>
+        <div class="om">॥ ॐ ॥</div>
 
-            <div class="divider">❀ ✦ ❀</div>
+        <div class="divider">❀ ✦ ❀</div>
 
-            <p class="family">
-                MISHRA & DWIVEDI FAMILIES
-            </p>
+        <p class="family">
+            MISHRA & DWIVEDI FAMILIES
+        </p>
 
-            <h1>
-                A Royal Celebration<br>
-                Of Love & Togetherness
-            </h1>
+        <h1>
+            A Royal Celebration<br>
+            Of Love & Togetherness
+        </h1>
 
-            <div class="divider">❖ ❀ ❖</div>
+        <div class="divider">❖ ❀ ❖</div>
 
-            <p>
-                With immense joy and love, the Mishra and
-                Dwivedi families warmly welcome you!
+        <p>
+            With immense joy and love, the Mishra and
+            Dwivedi families warmly welcome you!
 
-                Your gracious presence, heartfelt blessings
-                and good wishes will make our celebration
-                truly special.
-            </p>
+            Your gracious presence, heartfelt blessings
+            and good wishes will make our celebration
+            truly special.
+        </p>
 
-            <div class="footer">
-                WITH LOVE & BLESSINGS
-            </div>
-
-        </section>
-
-        <!-- FLYING BIRDS -->
-
-        <div class="bird" id="bird1">🕊️</div>
-        <div class="bird" id="bird2">🕊️</div>
-
-        <!-- DANCING PEACOCK -->
-
-        <div class="peacock" id="peacock">🦚</div>
-
-        <!-- FLOWER SHOWER -->
-
-        <div id="flowerContainer"></div>
-
-        <!-- PALACE DOORS -->
-
-        <div class="doors" id="doors">
-
-            <div class="door left-door">
-                <div class="door-pattern"></div>
-                <div class="handle"></div>
-            </div>
-
-            <div class="door right-door">
-                <div class="door-pattern"></div>
-                <div class="handle"></div>
-            </div>
-
+        <div class="footer">
+            WITH LOVE & BLESSINGS
         </div>
 
-        <!-- OPEN BUTTON -->
+    </section>
 
-        <button
-            class="open-button"
-            id="openButton"
-            type="button"
-            onclick="openPalace()">
+    <!-- FLYING BIRDS -->
 
-            OPEN INVITATION ✨
+    <div class="bird" id="bird1">🕊️</div>
+    <div class="bird" id="bird2">🕊️</div>
 
-        </button>
+    <!-- PEACOCK -->
 
-    </main>
+    <div class="peacock" id="peacock">🦚</div>
 
-    <script>
+    <!-- FLOWERS -->
 
-        /* PREVENT REPEATED OPENING */
+    <div id="flowerContainer"></div>
 
-        let invitationOpened = false;
-        let flowerInterval = null;
+    <!-- PALACE GATES -->
 
-        /* OPEN PALACE */
+    <div class="doors" id="doors">
 
-        function openPalace() {
+        <div class="door left-door">
+            <div class="door-pattern"></div>
+            <div class="handle"></div>
+        </div>
 
-            if (invitationOpened) return;
+        <div class="door right-door">
+            <div class="door-pattern"></div>
+            <div class="handle"></div>
+        </div>
 
-            invitationOpened = true;
+    </div>
 
-            const doors = document.getElementById("doors");
-            const button = document.getElementById("openButton");
-            const welcome = document.getElementById("welcome");
+    <!-- BUTTON -->
 
-            button.classList.add("hide");
-            button.disabled = true;
+    <button
+        class="open-button"
+        id="openButton"
+        type="button"
+        onclick="openPalace()">
 
-            doors.classList.add("open");
+        OPEN INVITATION ✨
 
-            setTimeout(function () {
+    </button>
 
-                welcome.classList.add("show");
+</main>
 
-                document.getElementById("bird1").classList.add("fly");
-                document.getElementById("bird2").classList.add("fly");
+<script>
 
-                document.getElementById("peacock").classList.add("dance");
+/* PREVENT REPEATED OPENING */
 
-                startFlowerShower();
+let invitationOpened = false;
+let flowerInterval = null;
 
-            }, 1300);
+/* OPEN PALACE */
 
-        }
+function openPalace() {
 
-        /* FLOWER SHOWER */
+    if (invitationOpened) return;
 
-        function startFlowerShower() {
+    invitationOpened = true;
 
-            if (flowerInterval) return;
+    const doors = document.getElementById("doors");
+    const button = document.getElementById("openButton");
+    const welcome = document.getElementById("welcome");
 
-            const container = document.getElementById("flowerContainer");
+    button.classList.add("hide");
+    button.disabled = true;
 
-            const flowers = ["🌸", "🌺", "🌼", "🌷"];
+    doors.classList.add("open");
 
-            flowerInterval = setInterval(function () {
+    setTimeout(function() {
 
-                const flower = document.createElement("div");
+        welcome.classList.add("show");
 
-                flower.className = "petal";
+        document.getElementById("bird1").classList.add("fly");
+        document.getElementById("bird2").classList.add("fly");
 
-                flower.textContent =
-                    flowers[Math.floor(Math.random() * flowers.length)];
+        document.getElementById("peacock").classList.add("dance");
 
-                flower.style.left = Math.random() * 100 + "vw";
+        startFlowerShower();
 
-                const duration = 5 + Math.random() * 4;
+    }, 1300);
 
-                flower.style.animationDuration = duration + "s";
+}
 
-                flower.style.fontSize =
-                    (15 + Math.random() * 20) + "px";
+/* PINK AND RED FLOWER SHOWER */
 
-                container.appendChild(flower);
+function startFlowerShower() {
 
-                setTimeout(function () {
-                    flower.remove();
-                }, duration * 1000);
+    if (flowerInterval) return;
 
-            }, 500);
+    const container = document.getElementById("flowerContainer");
 
-        }
+    const flowers = [
+        "🌸",
+        "🌺",
+        "🌷",
+        "🪷",
+        "💮"
+    ];
 
-    </script>
+    flowerInterval = setInterval(function() {
+
+        const flower = document.createElement("div");
+
+        flower.className = "petal";
+
+        flower.textContent =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+
+        const duration = 5 + Math.random() * 4;
+
+        flower.style.animationDuration = duration + "s";
+
+        flower.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        container.appendChild(flower);
+
+        setTimeout(function() {
+            flower.remove();
+        }, duration * 1000);
+
+    }, 350);
+
+}
+
+</script>
 
 </body>
-
 </html>
