@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -273,6 +272,34 @@ body {
     font-size: 18px;
 }
 
+/* WEDDING LOCATION BUTTON */
+
+.location-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 30px;
+
+    background: linear-gradient(135deg, #ffe2a0, #c58a38);
+    color: #64152b;
+
+    border: 2px solid #ffe2a0;
+    border-radius: 35px;
+
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.location-button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #e9c477;
+}
+
 /* FLOWER CONTAINER */
 
 #flowers {
@@ -474,6 +501,11 @@ body {
         font-size: 9px;
     }
 
+    .location-button {
+        font-size: 12px;
+        padding: 13px 20px;
+    }
+
     #flowerButton {
         bottom: 15px;
         right: 15px;
@@ -609,6 +641,18 @@ body {
                 <p>Sadashiv Banquet Hall</p>
 
                 <p>Shivrajpur, Kanpur</p>
+
+                <br>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Sadashiv+Banquet+Hall+Shivrajpur+Kanpur"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="location-button">
+
+                    📍 VIEW WEDDING LOCATION
+
+                </a>
 
             </div>
 
@@ -1049,4 +1093,3 @@ setInterval(updateCountdown, 1000);
 
 </body>
 </html>
-```
