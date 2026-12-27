@@ -243,7 +243,7 @@ button {
     z-index: 15;
 }
 
-/* FIXED GATE BUTTON */
+/* GATE BUTTON */
 
 .open-button {
     position: absolute;
@@ -798,6 +798,159 @@ button {
     background: linear-gradient(135deg, #e9c477, #b47729);
 }
 
+/* 7. ROYAL COUPLE GALLERY */
+
+.royal-couple-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 90px auto 55px;
+    padding: 45px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle, #791d35, #300710 85%);
+    border: 1px solid rgba(214,173,98,.5);
+    border-radius: 12px;
+}
+
+.royal-couple-section::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #d6ad62;
+    pointer-events: none;
+}
+
+.couple-gallery-subtitle {
+    color: #e9c477;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.couple-gallery-title {
+    color: #ffe6b0;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.couple-photo-frame {
+    position: relative;
+    width: min(85%, 540px);
+    margin: auto;
+    padding: 12px;
+    background: linear-gradient(
+        135deg,
+        #fff0b5,
+        #c58a38,
+        #ffe6a0,
+        #81501c,
+        #e9c477
+    );
+    border: 2px solid #ffe6a0;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(233,196,119,.5);
+    animation: royalFrameGlow 4s ease-in-out infinite alternate;
+}
+
+.couple-photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #81501c;
+    border-radius: 3px;
+}
+
+@keyframes royalFrameGlow {
+    from {
+        box-shadow: 0 0 18px rgba(233,196,119,.35);
+    }
+    to {
+        box-shadow: 0 0 38px rgba(233,196,119,.75);
+    }
+}
+
+.couple-gallery-names {
+    color: #e9c477;
+    font-size: clamp(38px, 6vw, 60px);
+    font-style: italic;
+    font-weight: normal;
+    margin-top: 35px;
+    text-shadow: 0 0 15px rgba(233,196,119,.35);
+}
+
+.couple-gallery-caption {
+    color: #f8e4ce;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.couple-gallery-divider {
+    width: 150px;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #e9c477,
+        transparent
+    );
+}
+
+.gallery-petal {
+    position: absolute;
+    top: -35px;
+    width: 13px;
+    height: 19px;
+    border-radius: 80% 15% 80% 15%;
+    background: #e58ba7;
+    opacity: 0;
+    pointer-events: none;
+    animation: galleryPetalFall 7s linear infinite;
+}
+
+.gallery-petal:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.gallery-petal:nth-child(2) {
+    left: 22%;
+    animation-delay: 2s;
+}
+
+.gallery-petal:nth-child(3) {
+    left: 42%;
+    animation-delay: 4s;
+}
+
+.gallery-petal:nth-child(4) {
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.gallery-petal:nth-child(5) {
+    left: 85%;
+    animation-delay: 3s;
+}
+
+@keyframes galleryPetalFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .9;
+    }
+    100% {
+        transform: translateY(550px) rotate(420deg);
+        opacity: 0;
+    }
+}
+
 /* GOOGLE MAPS */
 
 .location-button {
@@ -816,7 +969,12 @@ button {
     transition: .3s;
 }
 
-/* 7. FLOWER SHOWER */
+.location-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #e9c477;
+}
+
+/* 8. FLOWER SHOWER */
 
 #flowers {
     position: fixed;
@@ -893,7 +1051,7 @@ button {
     }
 }
 
-/* 8. MUSIC */
+/* 9. MUSIC */
 
 #musicButton {
     position: fixed;
@@ -906,11 +1064,6 @@ button {
 #musicButton.visible {
     display: block;
 }
-
-/*
-Keep the YouTube iframe loaded even when it is
-not visible. This allows muted autoplay to be attempted.
-*/
 
 #youtubePlayerContainer {
     position: fixed;
@@ -1063,6 +1216,25 @@ not visible. This allows muted autoplay to be attempted.
 
     .scroll-person {
         font-size: 15px;
+    }
+
+    .royal-couple-section {
+        margin: 65px auto 40px;
+        padding: 40px 12px;
+    }
+
+    .couple-photo-frame {
+        width: 94%;
+        padding: 7px;
+    }
+
+    .couple-gallery-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .couple-gallery-caption {
+        font-size: 14px;
     }
 
     #flowerButton {
@@ -1413,6 +1585,47 @@ not visible. This allows muted autoplay to be attempted.
             </div>
 
 
+            <!-- ROYAL COUPLE GALLERY -->
+
+            <section class="royal-couple-section" id="royalCoupleGallery">
+
+                <span class="gallery-petal"></span>
+                <span class="gallery-petal"></span>
+                <span class="gallery-petal"></span>
+                <span class="gallery-petal"></span>
+                <span class="gallery-petal"></span>
+
+                <p class="couple-gallery-subtitle">
+                    A CELEBRATION OF LOVE
+                </p>
+
+                <h2 class="couple-gallery-title">
+                    The Royal Couple
+                </h2>
+
+                <div class="couple-photo-frame">
+
+                    <img
+                        src="aman-oshi-royal-couple.png"
+                        alt="Aman and Oshi - Royal Couple Portrait"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="couple-gallery-divider"></div>
+
+                <h2 class="couple-gallery-names">
+                    Aman ♥ Oshi
+                </h2>
+
+                <p class="couple-gallery-caption">
+                    Two Souls, One Beautiful Journey.
+                </p>
+
+            </section>
+
+
             <!-- GOOGLE MAPS -->
 
             <a
@@ -1539,11 +1752,6 @@ function createYouTubePlayer() {
                 event.target.mute();
                 event.target.playVideo();
 
-                /*
-                If the visitor has already interacted
-                with the invitation, enable sound.
-                */
-
                 if (visitorOpenedInvitation || musicRequested) {
 
                     event.target.unMute();
@@ -1606,10 +1814,6 @@ loadYouTubeAPI();
 envelopeButton.addEventListener("click", function() {
 
     visitorOpenedInvitation = true;
-
-    /*
-    Sound is enabled after the visitor's click.
-    */
 
     if (playerReady) {
 
@@ -1889,11 +2093,6 @@ let musicLoadingTimer = null;
 musicButton.addEventListener("click", function() {
 
     musicRequested = true;
-
-    /*
-    If the player has not loaded yet,
-    request the API and wait for it.
-    */
 
     if (!playerReady) {
 
