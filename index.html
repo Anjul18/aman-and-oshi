@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,8 +40,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background:
-        radial-gradient(circle at center, #791d35, #300710 75%);
+    background: radial-gradient(circle at center, #791d35, #300710 75%);
     transition: opacity 1s ease, visibility 1s ease;
 }
 
@@ -86,9 +86,8 @@ body {
     background: linear-gradient(145deg, #a52d4c, #64152b);
     border: 2px solid #e9c477;
     border-radius: 5px;
-    box-shadow:
-        0 0 25px rgba(233,196,119,.35),
-        0 20px 45px rgba(0,0,0,.4);
+    box-shadow: 0 0 25px rgba(233,196,119,.35),
+                0 20px 45px rgba(0,0,0,.4);
     perspective: 1000px;
 }
 
@@ -304,7 +303,7 @@ body {
     visibility: visible;
 }
 
-.invitation img {
+#invitationImage {
     width: 100%;
     max-width: 1600px;
     height: auto;
@@ -318,6 +317,274 @@ body {
     text-align: center;
     padding: 40px 15px;
     line-height: 1.8;
+}
+
+/* =================================
+   CINEMATIC BRIDE & GROOM ENTRY
+================================= */
+
+.entry-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    max-height: 950px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #300710;
+    border: 3px solid #d6ad62;
+    box-shadow: 0 0 35px rgba(0,0,0,.5);
+}
+
+.entry-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+}
+
+.entry-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        to bottom,
+        rgba(30,5,12,.12),
+        rgba(30,5,12,.15) 55%,
+        rgba(30,5,12,.65)
+    );
+}
+
+.entry-heading {
+    position: absolute;
+    top: 5%;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    text-align: center;
+    color: #ffe7ae;
+    text-shadow: 0 3px 12px #300710;
+    padding: 0 15px;
+}
+
+.entry-heading p {
+    font-size: clamp(10px, 1.5vw, 15px);
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.entry-heading h2 {
+    font-weight: normal;
+    font-size: clamp(25px, 4vw, 48px);
+    color: #ffe2a0;
+}
+
+/* BALCONY DIVINE FIGURES */
+
+.balcony-figure {
+    position: absolute;
+    top: 16%;
+    width: clamp(110px, 17vw, 230px);
+    height: 35%;
+    object-fit: contain;
+    z-index: 5;
+    opacity: 0;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,.65));
+}
+
+.shiva-figure {
+    left: 3%;
+    object-position: center bottom;
+}
+
+.parvati-figure {
+    right: 3%;
+    object-position: center bottom;
+}
+
+.entry-scene.play .balcony-figure {
+    animation: divineReveal 2s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes divineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DANCERS */
+
+.dancers-figure {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%) scale(.85);
+    width: clamp(220px, 38vw, 500px);
+    max-height: 48%;
+    height: auto;
+    object-fit: contain;
+    z-index: 8;
+    opacity: 0;
+    filter: drop-shadow(0 7px 12px rgba(0,0,0,.65));
+}
+
+.entry-scene.play .dancers-figure {
+    animation: dancersWelcome 1.8s ease forwards;
+    animation-delay: .5s;
+}
+
+@keyframes dancersWelcome {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* GROOM AND BRIDE */
+
+.entry-person {
+    position: absolute;
+    bottom: 5%;
+    width: clamp(150px, 23vw, 300px);
+    height: 58%;
+    object-fit: contain;
+    object-position: center bottom;
+    z-index: 12;
+    opacity: 0;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,.65));
+}
+
+.groom-figure {
+    left: -35%;
+}
+
+.bride-figure {
+    right: -35%;
+}
+
+.entry-scene.play .groom-figure {
+    animation: groomArrival 4s cubic-bezier(.2,.7,.3,1) 2.2s forwards;
+}
+
+.entry-scene.play .bride-figure {
+    animation: brideArrival 4s cubic-bezier(.2,.7,.3,1) 2.2s forwards;
+}
+
+@keyframes groomArrival {
+    0% {
+        left: -35%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        left: 31%;
+        opacity: 1;
+    }
+}
+
+@keyframes brideArrival {
+    0% {
+        right: -35%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        right: 31%;
+        opacity: 1;
+    }
+}
+
+/* PETALS IN ENTRY SCENE */
+
+.entry-petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.entry-petal {
+    position: absolute;
+    top: -30px;
+    width: 13px;
+    height: 19px;
+    border-radius: 80% 15% 80% 15%;
+    opacity: 0;
+    animation: entryPetalFall linear infinite;
+}
+
+@keyframes entryPetalFall {
+    0% {
+        transform: translate3d(0,-30px,0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: .95;
+    }
+    50% {
+        transform: translate3d(45px,50vh,0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-30px,105vh,0) rotate(400deg);
+        opacity: 0;
+    }
+}
+
+/* ENTRY CONTINUE BUTTON */
+
+.entry-continue {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    padding: 14px 28px;
+    border: 2px solid #fff0c0;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ffe2a0, #c58a38);
+    color: #64152b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255,226,160,.55);
+    opacity: 0;
+    transition: transform .3s, box-shadow .3s, opacity 1s;
+}
+
+.entry-scene.play .entry-continue {
+    animation: buttonReveal 1s ease 6.5s forwards;
+}
+
+.entry-continue:hover {
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 0 35px #e9c477;
+}
+
+@keyframes buttonReveal {
+    to {
+        opacity: 1;
+    }
 }
 
 /* =================================
@@ -453,8 +720,6 @@ body {
     font-size: 18px;
 }
 
-/* WEDDING LOCATION BUTTON */
-
 .location-button {
     display: inline-block;
     margin-top: 25px;
@@ -478,7 +743,7 @@ body {
 }
 
 /* =================================
-   FLOWER CONTAINER
+   EXISTING FLOWER CONTAINER
 ================================= */
 
 #flowers {
@@ -488,8 +753,6 @@ body {
     pointer-events: none;
     z-index: 200;
 }
-
-/* FLOWER BUTTON */
 
 #flowerButton {
     position: fixed;
@@ -572,7 +835,7 @@ body {
 }
 
 /* =================================
-   FLOWER DESIGN
+   EXISTING 3D FLOWER DESIGN
 ================================= */
 
 .flower {
@@ -594,9 +857,8 @@ body {
     top: 1px;
     border-radius: 70% 70% 45% 45%;
     transform-origin: 50% 100%;
-    box-shadow:
-        inset 2px 2px 4px rgba(255,255,255,.45),
-        inset -3px -3px 5px rgba(0,0,0,.2);
+    box-shadow: inset 2px 2px 4px rgba(255,255,255,.45),
+                inset -3px -3px 5px rgba(0,0,0,.2);
 }
 
 .flower-center {
@@ -611,25 +873,20 @@ body {
 }
 
 @keyframes falling {
-
     0% {
         transform: translate3d(0, -60px, 0) rotate(0deg);
         opacity: 0;
     }
-
     10% {
         opacity: 1;
     }
-
     50% {
         transform: translate3d(35px, 50vh, 0) rotate(300deg);
     }
-
     100% {
         transform: translate3d(-25px, 110vh, 0) rotate(720deg);
         opacity: 0;
     }
-
 }
 
 /* =================================
@@ -731,17 +988,86 @@ body {
         height: 102px;
     }
 
+    .entry-scene {
+        min-height: 600px;
+    }
+
+    .entry-heading {
+        top: 4%;
+    }
+
+    .entry-heading p {
+        letter-spacing: 3px;
+    }
+
+    .balcony-figure {
+        top: 17%;
+        width: 27%;
+        height: 28%;
+    }
+
+    .shiva-figure {
+        left: 1%;
+    }
+
+    .parvati-figure {
+        right: 1%;
+    }
+
+    .dancers-figure {
+        width: 48%;
+        max-height: 40%;
+        bottom: 10%;
+    }
+
+    .entry-person {
+        width: 40%;
+        height: 46%;
+        bottom: 8%;
+    }
+
+    @keyframes groomArrival {
+        0% {
+            left: -35%;
+            opacity: 0;
+        }
+        15% {
+            opacity: 1;
+        }
+        100% {
+            left: 21%;
+            opacity: 1;
+        }
+    }
+
+    @keyframes brideArrival {
+        0% {
+            right: -35%;
+            opacity: 0;
+        }
+        15% {
+            opacity: 1;
+        }
+        100% {
+            right: 21%;
+            opacity: 1;
+        }
+    }
+
+    .entry-continue {
+        bottom: 2%;
+        padding: 12px 18px;
+        font-size: 11px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
-
 }
 
 </style>
@@ -773,16 +1099,11 @@ body {
         <div class="envelope">
 
             <div class="envelope-flap"></div>
-
             <div class="envelope-left"></div>
-
             <div class="envelope-right"></div>
-
             <div class="envelope-bottom"></div>
 
-            <div class="envelope-seal">
-                A
-            </div>
+            <div class="envelope-seal">A</div>
 
         </div>
 
@@ -810,6 +1131,8 @@ body {
 
 <section class="invitation" id="invitation">
 
+    <!-- EXISTING INVITATION IMAGE -->
+
     <img
         id="invitationImage"
         src="Royal Rose Palace Wedding Invitation main.png"
@@ -823,7 +1146,103 @@ body {
         Please check the PNG filename in your GitHub repository.
     </div>
 
-    <section class="royal-welcome">
+
+    <!-- =================================
+         NEW CINEMATIC ENTRY SCENE
+    ================================= -->
+
+    <section class="entry-scene" id="entryScene">
+
+        <!-- PALACE COURTYARD BACKGROUND -->
+
+        <img
+            class="entry-background"
+            src="royal-palace-courtyard.png.png"
+            alt="Royal palace courtyard"
+        >
+
+        <div class="entry-overlay"></div>
+
+
+        <!-- SCENE HEADING -->
+
+        <div class="entry-heading">
+
+            <p>A ROYAL WELCOME</p>
+
+            <h2>The Grand Wedding Entry</h2>
+
+        </div>
+
+
+        <!-- LORD SHIVA -->
+
+        <img
+            class="balcony-figure shiva-figure"
+            src="lord-shiva.png.png"
+            alt="Lord Shiva"
+        >
+
+
+        <!-- GODDESS PARVATI -->
+
+        <img
+            class="balcony-figure parvati-figure"
+            src="goddess-parvati.png.png"
+            alt="Goddess Parvati"
+        >
+
+
+        <!-- RAJASTHANI DANCERS -->
+
+        <img
+            class="dancers-figure"
+            src="rajasthani-dancers.png.png"
+            alt="Rajasthani dancers welcoming the couple"
+        >
+
+
+        <!-- GROOM -->
+
+        <img
+            class="entry-person groom-figure"
+            src="royal-groom.png.png"
+            alt="Groom Aman"
+        >
+
+
+        <!-- BRIDE -->
+
+        <img
+            class="entry-person bride-figure"
+            src="royal-bride.png.png"
+            alt="Bride Oshi"
+        >
+
+
+        <!-- ANIMATED PETALS -->
+
+        <div class="entry-petals" id="entryPetals"></div>
+
+
+        <!-- CONTINUE BUTTON -->
+
+        <button
+            class="entry-continue"
+            onclick="continueToDetails()">
+
+            CONTINUE TO WEDDING DETAILS ✨
+
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         EXISTING ROYAL WELCOME
+    ================================= -->
+
+    <section class="royal-welcome" id="weddingDetails">
 
         <div class="welcome-content">
 
@@ -925,7 +1344,7 @@ body {
 
 
 <!-- =================================
-     FLOWERS
+     EXISTING FLOWERS
 ================================= -->
 
 <div id="flowers"></div>
@@ -955,7 +1374,7 @@ body {
 </button>
 
 
-<!-- VISIBLE YOUTUBE PLAYER -->
+<!-- YOUTUBE PLAYER -->
 
 <div id="youtubePlayerContainer">
 
@@ -973,7 +1392,6 @@ body {
     <div class="doors" id="doors">
 
         <div class="door left-door"></div>
-
         <div class="door right-door"></div>
 
     </div>
@@ -1005,14 +1423,13 @@ function openEnvelope() {
 
     envelopeOpened = true;
 
-    const envelopeScreen = document.getElementById("envelopeScreen");
+    const envelopeScreen =
+        document.getElementById("envelopeScreen");
 
     envelopeScreen.classList.add("opening");
 
     setTimeout(function() {
-
         envelopeScreen.classList.add("hide");
-
     }, 1300);
 
 }
@@ -1054,7 +1471,8 @@ function onYouTubeIframeAPIReady() {
 
             onStateChange: function(event) {
 
-                const button = document.getElementById("musicButton");
+                const button =
+                    document.getElementById("musicButton");
 
                 if (event.data === YT.PlayerState.PLAYING) {
 
@@ -1126,13 +1544,9 @@ function pauseMusic() {
 function toggleMusic() {
 
     if (musicPlaying) {
-
         pauseMusic();
-
     } else {
-
         playMusic();
-
     }
 
 }
@@ -1151,18 +1565,18 @@ function openInvitation() {
     opened = true;
 
     const doors = document.getElementById("doors");
-
     const button = document.getElementById("openButton");
-
     const palace = document.getElementById("palace");
-
     const invitation = document.getElementById("invitation");
 
-    const flowerButton = document.getElementById("flowerButton");
+    const flowerButton =
+        document.getElementById("flowerButton");
 
-    const musicButton = document.getElementById("musicButton");
+    const musicButton =
+        document.getElementById("musicButton");
 
-    const youtubeContainer = document.getElementById("youtubePlayerContainer");
+    const youtubeContainer =
+        document.getElementById("youtubePlayerContainer");
 
     button.classList.add("hide");
 
@@ -1171,7 +1585,6 @@ function openInvitation() {
     /* START MUSIC AFTER USER INTERACTION */
 
     musicShouldPlay = true;
-
     playMusic();
 
     setTimeout(function() {
@@ -1181,10 +1594,12 @@ function openInvitation() {
         invitation.classList.add("show");
 
         flowerButton.classList.add("visible");
-
         musicButton.classList.add("visible");
-
         youtubeContainer.classList.add("visible");
+
+        /* START NEW ENTRY SCENE */
+
+        startEntryScene();
 
     }, 3000);
 
@@ -1192,14 +1607,99 @@ function openInvitation() {
 
 
 /* =================================
-   INTERACTIVE FLOWER SHOWER
+   START CINEMATIC ENTRY SCENE
+================================= */
+
+let entrySceneStarted = false;
+
+function startEntryScene() {
+
+    if (entrySceneStarted) return;
+
+    entrySceneStarted = true;
+
+    const scene = document.getElementById("entryScene");
+
+    scene.classList.add("play");
+
+    createEntryPetals();
+
+}
+
+
+/* =================================
+   CREATE REALISTIC-STYLE PETAL EFFECT
+================================= */
+
+function createEntryPetals() {
+
+    const container =
+        document.getElementById("entryPetals");
+
+    const petalColors = [
+        "#e83e63",
+        "#ff8fa3",
+        "#ffd0dc",
+        "#f5b942",
+        "#f27c38"
+    ];
+
+    for (let i = 0; i < 38; i++) {
+
+        const petal = document.createElement("span");
+
+        petal.className = "entry-petal";
+
+        petal.style.left = Math.random() * 100 + "%";
+
+        petal.style.background =
+            petalColors[
+                Math.floor(Math.random() * petalColors.length)
+            ];
+
+        petal.style.animationDuration =
+            (5 + Math.random() * 6) + "s";
+
+        petal.style.animationDelay =
+            (Math.random() * 7) + "s";
+
+        petal.style.width =
+            (9 + Math.random() * 10) + "px";
+
+        petal.style.height =
+            (12 + Math.random() * 12) + "px";
+
+        container.appendChild(petal);
+
+    }
+
+}
+
+
+/* =================================
+   CONTINUE TO WEDDING DETAILS
+================================= */
+
+function continueToDetails() {
+
+    document.getElementById("weddingDetails").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* =================================
+   INTERACTIVE EXISTING FLOWER SHOWER
 ================================= */
 
 let flowerInterval = null;
 
 function toggleFlowerShower() {
 
-    const button = document.getElementById("flowerButton");
+    const button =
+        document.getElementById("flowerButton");
 
     if (flowerInterval) {
 
@@ -1221,7 +1721,7 @@ function toggleFlowerShower() {
 
 
 /* =================================
-   CREATE 3D FLOWERS
+   CREATE EXISTING 3D FLOWERS
 ================================= */
 
 function startFlowerShower() {
@@ -1277,7 +1777,8 @@ function startFlowerShower() {
                 )
             `;
 
-            petal.style.transform = `rotate(${i * 72}deg)`;
+            petal.style.transform =
+                `rotate(${i * 72}deg)`;
 
             flower.appendChild(petal);
 
@@ -1289,24 +1790,23 @@ function startFlowerShower() {
 
         flower.appendChild(center);
 
-        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.left =
+            Math.random() * 100 + "vw";
 
         const duration = 5 + Math.random() * 4;
 
-        flower.style.animationDuration = duration + "s";
+        flower.style.animationDuration =
+            duration + "s";
 
         const size = 25 + Math.random() * 25;
 
         flower.style.width = size + "px";
-
         flower.style.height = size + "px";
 
         container.appendChild(flower);
 
         setTimeout(function() {
-
             flower.remove();
-
         }, duration * 1000);
 
     }, 220);
@@ -1344,11 +1844,8 @@ function updateCountdown() {
     if (difference <= 0) {
 
         document.getElementById("days").textContent = "00";
-
         document.getElementById("hours").textContent = "00";
-
         document.getElementById("minutes").textContent = "00";
-
         document.getElementById("seconds").textContent = "00";
 
         return;
@@ -1372,11 +1869,8 @@ function updateCountdown() {
     );
 
     document.getElementById("days").textContent = days;
-
     document.getElementById("hours").textContent = hours;
-
     document.getElementById("minutes").textContent = minutes;
-
     document.getElementById("seconds").textContent = seconds;
 
 }
@@ -1389,4 +1883,4 @@ setInterval(updateCountdown, 1000);
 
 </body>
 </html>
-     thats the current code of index.html
+```
