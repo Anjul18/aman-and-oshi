@@ -11,9 +11,7 @@
 
 <style>
 
-/* =========================
-   GENERAL
-========================= */
+/* GENERAL */
 
 * {
     margin: 0;
@@ -36,9 +34,7 @@ button {
     font-family: Georgia, serif;
 }
 
-/* =========================
-   COMMON BUTTON
-========================= */
+/* COMMON BUTTON */
 
 .gold-button {
     padding: 15px 28px;
@@ -59,9 +55,7 @@ button {
     box-shadow: 0 0 30px #e9c477;
 }
 
-/* =========================
-   1. ENVELOPE
-========================= */
+/* 1. ENVELOPE */
 
 .envelope-screen {
     position: fixed;
@@ -191,9 +185,7 @@ button {
     letter-spacing: 2px;
 }
 
-/* =========================
-   2. GOLDEN PALACE GATE
-========================= */
+/* 2. GOLDEN PALACE GATE */
 
 .palace {
     position: fixed;
@@ -251,6 +243,8 @@ button {
     z-index: 15;
 }
 
+/* FIXED GATE BUTTON */
+
 .open-button {
     position: absolute;
     top: 50%;
@@ -258,11 +252,20 @@ button {
     transform: translate(-50%, -50%);
     z-index: 20;
     white-space: nowrap;
+    transition: opacity .5s ease, visibility .5s ease;
 }
 
-/* =========================
-   MAIN INVITATION
-========================= */
+.open-button:hover {
+    transform: translate(-50%, -50%);
+}
+
+.open-button.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* MAIN INVITATION */
 
 .invitation {
     display: none;
@@ -276,9 +279,7 @@ button {
     display: flex;
 }
 
-/* =========================
-   3. CINEMATIC ENTRY
-========================= */
+/* 3. CINEMATIC ENTRY */
 
 .entry-scene {
     position: relative;
@@ -504,9 +505,7 @@ button {
     }
 }
 
-/* =========================
-   4. INVITATION IMAGE
-========================= */
+/* 4. INVITATION IMAGE */
 
 #invitationCard {
     width: 100%;
@@ -529,9 +528,11 @@ button {
     color: #ffe2a0;
 }
 
-/* =========================
-   5. WELCOME AND DETAILS
-========================= */
+.invitation-next {
+    margin-top: 25px;
+}
+
+/* 5. WELCOME AND DETAILS */
 
 .royal-welcome {
     position: relative;
@@ -653,9 +654,7 @@ button {
     font-size: 18px;
 }
 
-/* =========================
-   6. VEDIC FAMILY SCROLL
-========================= */
+/* 6. VEDIC FAMILY SCROLL */
 
 .family-scroll-section {
     margin: 75px auto 20px;
@@ -799,9 +798,7 @@ button {
     background: linear-gradient(135deg, #e9c477, #b47729);
 }
 
-/* =========================
-   GOOGLE MAPS
-========================= */
+/* GOOGLE MAPS */
 
 .location-button {
     display: inline-block;
@@ -819,9 +816,7 @@ button {
     transition: .3s;
 }
 
-/* =========================
-   7. FLOWER SHOWER
-========================= */
+/* 7. FLOWER SHOWER */
 
 #flowers {
     position: fixed;
@@ -898,9 +893,7 @@ button {
     }
 }
 
-/* =========================
-   8. MUSIC
-========================= */
+/* 8. MUSIC */
 
 #musicButton {
     position: fixed;
@@ -914,6 +907,11 @@ button {
     display: block;
 }
 
+/*
+Keep the YouTube iframe loaded even when it is
+not visible. This allows muted autoplay to be attempted.
+*/
+
 #youtubePlayerContainer {
     position: fixed;
     bottom: 85px;
@@ -921,15 +919,20 @@ button {
     width: 200px;
     height: 113px;
     z-index: 250;
-    display: none;
+    display: block;
     overflow: hidden;
     border: 2px solid #d6ad62;
     border-radius: 8px;
     background: #000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 #youtubePlayerContainer.visible {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 #youtubePlayer {
@@ -937,9 +940,7 @@ button {
     height: 100%;
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -1077,6 +1078,13 @@ button {
         padding: 12px 15px;
         font-size: 12px;
     }
+
+    .open-button {
+        max-width: 90%;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.5;
+    }
 }
 
 </style>
@@ -1145,7 +1153,6 @@ button {
 
 <main class="invitation" id="invitation">
 
-
     <!-- CINEMATIC ENTRY -->
 
     <section class="entry-scene" id="entryScene">
@@ -1166,17 +1173,11 @@ button {
 
         </div>
 
-
-        <!-- SHIVA JI -->
-
         <img
             src="lord-shiva.png.png"
             class="balcony-figure shiva-figure"
             alt="Lord Shiva"
         >
-
-
-        <!-- PARVATI MAA -->
 
         <img
             src="goddess-parvati.png.png"
@@ -1184,17 +1185,11 @@ button {
             alt="Goddess Parvati"
         >
 
-
-        <!-- DANCERS -->
-
         <img
             src="rajasthani-dancers.png.png"
             class="dancers-figure"
             alt="Rajasthani Dancers"
         >
-
-
-        <!-- GROOM -->
 
         <img
             src="royal-groom.png.png"
@@ -1202,18 +1197,13 @@ button {
             alt="Groom"
         >
 
-
-        <!-- BRIDE -->
-
         <img
             src="royal-bride.png.png"
             class="entry-person bride-figure"
             alt="Bride"
         >
 
-
         <div class="entry-petals" id="entryPetals"></div>
-
 
         <button
             class="gold-button entry-continue"
@@ -1310,7 +1300,6 @@ button {
                 </div>
 
             </div>
-
 
             <!-- WEDDING DETAILS -->
 
@@ -1464,9 +1453,7 @@ button {
 
 <script>
 
-/* =========================
-   ELEMENTS
-========================= */
+/* ELEMENTS */
 
 const envelopeScreen = document.getElementById("envelopeScreen");
 const envelopeButton = document.getElementById("envelopeButton");
@@ -1491,11 +1478,145 @@ const musicButton = document.getElementById("musicButton");
 const youtubePlayerContainer = document.getElementById("youtubePlayerContainer");
 
 
-/* =========================
-   1. ENVELOPE OPENING
-========================= */
+/* 1. YOUTUBE MUSIC */
+
+let youtubePlayer = null;
+let playerReady = false;
+let musicPlaying = false;
+let visitorOpenedInvitation = false;
+let musicRequested = false;
+
+const videoID = "x9l2VRJ5-3k";
+
+
+function loadYouTubeAPI() {
+
+    if (window.YT && window.YT.Player) {
+        createYouTubePlayer();
+        return;
+    }
+
+    if (document.getElementById("youtube-api-script")) {
+        return;
+    }
+
+    const script = document.createElement("script");
+
+    script.id = "youtube-api-script";
+    script.src = "https://www.youtube.com/iframe_api";
+
+    document.body.appendChild(script);
+
+}
+
+
+function createYouTubePlayer() {
+
+    if (youtubePlayer || !window.YT || !window.YT.Player) {
+        return;
+    }
+
+    youtubePlayer = new YT.Player("youtubePlayer", {
+
+        height: "113",
+        width: "200",
+        videoId: videoID,
+
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            playsinline: 1,
+            mute: 1,
+            rel: 0
+        },
+
+        events: {
+
+            onReady: function(event) {
+
+                playerReady = true;
+
+                event.target.mute();
+                event.target.playVideo();
+
+                /*
+                If the visitor has already interacted
+                with the invitation, enable sound.
+                */
+
+                if (visitorOpenedInvitation || musicRequested) {
+
+                    event.target.unMute();
+                    event.target.playVideo();
+
+                    if (musicRequested) {
+                        youtubePlayerContainer.classList.add("visible");
+                    }
+
+                }
+
+            },
+
+            onStateChange: function(event) {
+
+                if (event.data === YT.PlayerState.PLAYING) {
+
+                    musicPlaying = true;
+                    musicButton.textContent = "⏸ PAUSE MUSIC";
+
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+
+                    musicPlaying = false;
+                    musicButton.textContent = "🎵 PLAY MUSIC";
+
+                }
+
+            },
+
+            onError: function() {
+
+                musicPlaying = false;
+                musicButton.textContent = "🎵 PLAY MUSIC";
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* LOAD MUSIC WHEN WEBSITE OPENS */
+
+window.onYouTubeIframeAPIReady = function() {
+    createYouTubePlayer();
+};
+
+loadYouTubeAPI();
+
+
+/* 2. ENVELOPE OPENING */
 
 envelopeButton.addEventListener("click", function() {
+
+    visitorOpenedInvitation = true;
+
+    /*
+    Sound is enabled after the visitor's click.
+    */
+
+    if (playerReady) {
+
+        youtubePlayer.unMute();
+        youtubePlayer.playVideo();
+
+    }
 
     envelopeScreen.classList.add("opening");
 
@@ -1510,11 +1631,17 @@ envelopeButton.addEventListener("click", function() {
 });
 
 
-/* =========================
-   2. PALACE GATE OPENING
-========================= */
+/* 3. PALACE GATE OPENING */
+
+let gateOpened = false;
 
 openGateButton.addEventListener("click", function() {
+
+    if (gateOpened) {
+        return;
+    }
+
+    gateOpened = true;
 
     doors.classList.add("open");
 
@@ -1539,9 +1666,7 @@ openGateButton.addEventListener("click", function() {
 });
 
 
-/* =========================
-   3. ENTRY PETALS
-========================= */
+/* 4. ENTRY PETALS */
 
 function createEntryPetals() {
 
@@ -1578,9 +1703,7 @@ function createEntryPetals() {
 }
 
 
-/* =========================
-   4. ENTRY TO INVITATION
-========================= */
+/* 5. ENTRY TO INVITATION */
 
 entryContinue.addEventListener("click", function() {
 
@@ -1591,9 +1714,7 @@ entryContinue.addEventListener("click", function() {
 });
 
 
-/* =========================
-   5. INVITATION TO DETAILS
-========================= */
+/* 6. INVITATION TO DETAILS */
 
 detailsButton.addEventListener("click", function() {
 
@@ -1604,9 +1725,7 @@ detailsButton.addEventListener("click", function() {
 });
 
 
-/* =========================
-   6. FAMILY SCROLL
-========================= */
+/* 7. FAMILY SCROLL */
 
 scrollButton.addEventListener("click", function() {
 
@@ -1631,9 +1750,7 @@ scrollButton.addEventListener("click", function() {
 });
 
 
-/* =========================
-   7. COUNTDOWN
-========================= */
+/* 8. COUNTDOWN */
 
 const weddingDate = new Date("2027-01-28T17:00:00+05:30").getTime();
 
@@ -1654,7 +1771,9 @@ function updateCountdown() {
 
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
 
     const hours = Math.floor(
         (difference / (1000 * 60 * 60)) % 24
@@ -1686,9 +1805,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* =========================
-   8. FLOWER SHOWER
-========================= */
+/* 9. FLOWER SHOWER */
 
 function createFlower() {
 
@@ -1736,9 +1853,7 @@ function createFlower() {
     flowersContainer.appendChild(flower);
 
     setTimeout(function() {
-
         flower.remove();
-
     }, duration * 1000);
 
 }
@@ -1767,123 +1882,37 @@ flowerButton.addEventListener("click", function() {
 });
 
 
-/* =========================
-   9. YOUTUBE MUSIC
-========================= */
+/* 10. MUSIC BUTTON */
 
-let youtubePlayer = null;
-
-let playerReady = false;
-
-let musicPlaying = false;
-
-const videoID = "x9l2VRJ5-3k";
-
-
-function loadYouTubeAPI() {
-
-    if (window.YT && window.YT.Player) {
-
-        createYouTubePlayer();
-
-        return;
-
-    }
-
-    if (document.getElementById("youtube-api-script")) {
-        return;
-    }
-
-    const script = document.createElement("script");
-
-    script.id = "youtube-api-script";
-
-    script.src = "https://www.youtube.com/iframe_api";
-
-    document.body.appendChild(script);
-
-}
-
-
-window.onYouTubeIframeAPIReady = function() {
-
-    createYouTubePlayer();
-
-};
-
-
-function createYouTubePlayer() {
-
-    if (youtubePlayer) {
-        return;
-    }
-
-    youtubePlayer = new YT.Player("youtubePlayer", {
-
-        height: "113",
-        width: "200",
-
-        videoId: videoID,
-
-        playerVars: {
-            autoplay: 0,
-            controls: 1,
-            playsinline: 1,
-            rel: 0
-        },
-
-        events: {
-
-            onReady: function() {
-
-                playerReady = true;
-
-            },
-
-            onStateChange: function(event) {
-
-                if (event.data === YT.PlayerState.PLAYING) {
-
-                    musicPlaying = true;
-
-                    musicButton.textContent = "⏸ PAUSE MUSIC";
-
-                    youtubePlayerContainer.classList.add("visible");
-
-                }
-
-                if (event.data === YT.PlayerState.PAUSED ||
-                    event.data === YT.PlayerState.ENDED) {
-
-                    musicPlaying = false;
-
-                    musicButton.textContent = "🎵 PLAY MUSIC";
-
-                }
-
-            }
-
-        }
-
-    });
-
-}
-
+let musicLoadingTimer = null;
 
 musicButton.addEventListener("click", function() {
 
-    loadYouTubeAPI();
+    musicRequested = true;
+
+    /*
+    If the player has not loaded yet,
+    request the API and wait for it.
+    */
 
     if (!playerReady) {
 
         musicButton.textContent = "LOADING MUSIC...";
 
-        const checkPlayer = setInterval(function() {
+        loadYouTubeAPI();
+
+        if (musicLoadingTimer) {
+            clearInterval(musicLoadingTimer);
+        }
+
+        musicLoadingTimer = setInterval(function() {
 
             if (playerReady) {
 
-                clearInterval(checkPlayer);
+                clearInterval(musicLoadingTimer);
+                musicLoadingTimer = null;
 
+                youtubePlayer.unMute();
                 youtubePlayer.playVideo();
 
                 youtubePlayerContainer.classList.add("visible");
@@ -1894,17 +1923,16 @@ musicButton.addEventListener("click", function() {
 
         setTimeout(function() {
 
-            clearInterval(checkPlayer);
+            if (!playerReady && musicLoadingTimer) {
 
-            if (!playerReady) {
+                clearInterval(musicLoadingTimer);
+                musicLoadingTimer = null;
 
                 musicButton.textContent = "🎵 PLAY MUSIC";
 
-                alert("Music could not be loaded. Please try again.");
-
             }
 
-        }, 12000);
+        }, 15000);
 
         return;
 
@@ -1916,6 +1944,7 @@ musicButton.addEventListener("click", function() {
 
     } else {
 
+        youtubePlayer.unMute();
         youtubePlayer.playVideo();
 
         youtubePlayerContainer.classList.add("visible");
@@ -1923,7 +1952,6 @@ musicButton.addEventListener("click", function() {
     }
 
 });
-
 
 </script>
 
