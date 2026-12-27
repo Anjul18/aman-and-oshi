@@ -835,40 +835,42 @@ button {
     margin-bottom: 35px;
 }
 
+/* NEW SIMPLE GOLDEN 4:5 PHOTO FRAME */
+
 .couple-photo-frame {
     position: relative;
-    width: min(85%, 540px);
+    width: min(90%, 540px);
+    aspect-ratio: 4 / 5;
     margin: auto;
-    padding: 12px;
+    padding: 10px;
+
     background: linear-gradient(
         135deg,
-        #fff0b5,
+        #fff1bd,
         #c58a38,
         #ffe6a0,
-        #81501c,
+        #a66b25,
         #e9c477
     );
-    border: 2px solid #ffe6a0;
-    border-radius: 8px;
-    box-shadow: 0 0 20px rgba(233,196,119,.5);
-    animation: royalFrameGlow 4s ease-in-out infinite alternate;
+
+    border: 3px solid #ffe6a0;
+
+    box-shadow:
+        0 0 15px rgba(233,196,119,.45),
+        0 0 35px rgba(233,196,119,.2);
+
+    outline: 1px solid #d6ad62;
+    outline-offset: 5px;
 }
 
 .couple-photo-frame img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #300710;
     border: 2px solid #81501c;
-    border-radius: 3px;
-}
-
-@keyframes royalFrameGlow {
-    from {
-        box-shadow: 0 0 18px rgba(233,196,119,.35);
-    }
-    to {
-        box-shadow: 0 0 38px rgba(233,196,119,.75);
-    }
 }
 
 .couple-gallery-names {
@@ -1223,9 +1225,12 @@ button {
         padding: 40px 12px;
     }
 
+    /* UPDATED MOBILE GOLDEN FRAME */
+
     .couple-photo-frame {
         width: 94%;
         padding: 7px;
+        aspect-ratio: 4 / 5;
     }
 
     .couple-gallery-subtitle {
@@ -1602,6 +1607,8 @@ button {
                 <h2 class="couple-gallery-title">
                     The Royal Couple
                 </h2>
+
+                <!-- NEW GOLDEN PHOTO FRAME -->
 
                 <div class="couple-photo-frame">
 
