@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -835,42 +836,36 @@ button {
     margin-bottom: 35px;
 }
 
-/* NEW SIMPLE GOLDEN 4:5 PHOTO FRAME */
+/* UPDATED SIMPLE GOLDEN FRAME - AUTO HEIGHT */
 
 .couple-photo-frame {
     position: relative;
-    width: min(90%, 540px);
-    aspect-ratio: 4 / 5;
+    width: min(85%, 480px);
     margin: auto;
-    padding: 10px;
+    padding: 9px;
 
     background: linear-gradient(
         135deg,
         #fff1bd,
         #c58a38,
         #ffe6a0,
-        #a66b25,
-        #e9c477
+        #9b6826,
+        #f4d58d
     );
 
-    border: 3px solid #ffe6a0;
+    border: 2px solid #ffe6a0;
+    border-radius: 3px;
 
-    box-shadow:
-        0 0 15px rgba(233,196,119,.45),
-        0 0 35px rgba(233,196,119,.2);
-
-    outline: 1px solid #d6ad62;
-    outline-offset: 5px;
+    box-shadow: 0 5px 22px rgba(233,196,119,.35);
 }
 
 .couple-photo-frame img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: contain;
-    object-position: center;
-    background: #300710;
-    border: 2px solid #81501c;
+    border: 1px solid #81501c;
+    border-radius: 0;
 }
 
 .couple-gallery-names {
@@ -1225,12 +1220,11 @@ button {
         padding: 40px 12px;
     }
 
-    /* UPDATED MOBILE GOLDEN FRAME */
+    /* MOBILE PHOTO FRAME - AUTOMATIC HEIGHT */
 
     .couple-photo-frame {
         width: 94%;
         padding: 7px;
-        aspect-ratio: 4 / 5;
     }
 
     .couple-gallery-subtitle {
@@ -1607,8 +1601,6 @@ button {
                 <h2 class="couple-gallery-title">
                     The Royal Couple
                 </h2>
-
-                <!-- NEW GOLDEN PHOTO FRAME -->
 
                 <div class="couple-photo-frame">
 
@@ -2163,3 +2155,4 @@ musicButton.addEventListener("click", function() {
 
 </body>
 </html>
+```
